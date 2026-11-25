@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.1"
     },
-    "CreationDate": "2026-10-19T20:12:07+08:00"
+    "CreationDate": "2026-10-30T04:20:36+08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -39,16 +39,6 @@
     {
       "Path": "nfc_antenna_fpc-B_Cu.gbl",
       "FileFunction": "Copper,L2,Bot",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "nfc_antenna_fpc-F_Adhesive.gta",
-      "FileFunction": "Glue,Top",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "nfc_antenna_fpc-B_Adhesive.gba",
-      "FileFunction": "Glue,Bot",
       "FilePolarity": "Positive"
     },
     {
@@ -94,6 +84,11 @@
     {
       "Path": "nfc_antenna_fpc-B_Fab.gbr",
       "FileFunction": "AssemblyDrawing,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "nfc_antenna_fpc-Stiffener.gbr",
+      "FileFunction": "Other,User",
       "FilePolarity": "Positive"
     }
   ],
