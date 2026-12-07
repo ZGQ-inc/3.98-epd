@@ -11,8 +11,8 @@
 MBR0540,"D1,D3,D4",Diode_SMD:D_SOD-123F,C77337
 Type-C_16P_MidMount,J1,Connector_USB:USB_C_Receptacle_Palconn_UTC16-G,C2765186
 SH1.0mm_2P_Battery,J2,Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,C41431902
-FPC_0.5mm_4P,J_NFC,Connector_FFC-FPC:FPC_0.5mm_4P_Horizontal,C510961
-MicroSD_MidMount,J_TF,Connector_Card:microSD_HC_Hirose_DM3D-SF,C719027
+FPC_0.5mm_4P,J_NFC1,Connector_FFC-FPC:FPC_0.5mm_4P_Horizontal,C510961
+MicroSD_MidMount,J_TF1,Connector_Card:microSD_HC_Hirose_DM3D-SF,C719027
 68uH,L1,Inductor_SMD:L_3012_3x3mm,C497561
 1.0uH,L2,Inductor_SMD:L_2520_2.5x2mm,C98348
 SK6805-EC15,LED1,LED_SMD:LED_SK6805_1515,C2890035
