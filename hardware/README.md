@@ -1,6 +1,6 @@
 # 3D 打印外壳与硬件结构设计指南 (Hardware & Enclosure)
 
-本目录包含 **3.98 英寸四色电子墨水屏随身伴侣 (`SlimBadge-C6`)** 的全部 PCB/FPC KiCad 工程、**嘉立创 EDA 专业版一键导入工程包 (`eda_pro/`)**、生产用 Gerber/BOM/CPL、V2.8 即用型 3D 打印外壳 STL (`stl/`)、CAD 源码与历史 v1 归档 (`3d_models/`)。
+本目录包含 **3.98 英寸四色电子墨水屏随身伴侣 (`SlimBadge-C6`)** 的全部 PCB/FPC KiCad 工程、生产用 Gerber/BOM/CPL、V2.8 即用型 3D 打印外壳 STL (`stl/`)、CAD 源码与历史 v1 归档 (`3d_models/`)。
 
 ---
 
@@ -10,7 +10,6 @@
 hardware/
 ├── README.md                   # 本指南（目录索引、3D 打印参数、历史 v1 接线及组装）
 ├── BOM.md                      # v2 硬件物料清单与 Pro / Std / Lite 差异对照
-├── eda_pro/                    # 🧩 嘉立创 EDA 专业版一键导入工程包 (*_EasyEDA_Pro_Import.zip)
 ├── pcb_pro/                    # SlimBadge-C6 Pro 旗舰顶配版 (4 层主板 + Gerber_PCB_pro.zip + gerber/)
 ├── pcb_std/                    # SlimBadge-C6 Standard 标准版 (国产平替全功能 + Gerber_PCB_std.zip + gerber/)
 ├── pcb_lite/                   # SlimBadge-C6 Lite 极致精简版 (裁剪传感/TF/NFC + Gerber_PCB_lite.zip + gerber/)

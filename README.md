@@ -55,7 +55,6 @@
 ├── hardware/                 # 全部硬件工程、3D 打印 STL、嘉立创打样与 EDA Pro 导入包
 │   ├── README.md             # 硬件总览、3D 打印参数与三明治组装指南
 │   ├── BOM.md                # v2 SlimBadge-C6 物料清单与版本选型索引 (v1 归档见 3d_models/v1_legacy/)
-│   ├── eda_pro/              # 嘉立创 EDA 专业版一键导入工程包 (*_EasyEDA_Pro_Import.zip + 指南)
 │   ├── pcb_pro/              # SlimBadge-C6 Pro 旗舰版 KiCad 工程、BOM/CPL 与 Gerber 包
 │   ├── pcb_std/              # SlimBadge-C6 Standard 标准版 KiCad 工程、BOM/CPL 与 Gerber 包
 │   ├── pcb_lite/             # SlimBadge-C6 Lite 精简版 KiCad 工程、BOM/CPL 与 Gerber 包
