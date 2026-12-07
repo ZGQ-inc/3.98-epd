@@ -63,7 +63,7 @@
     "ssh_key": ""
   },
   "meta": {
-    "filename": "epd_c6_slimbadge.kicad_prl",
+    "filename": "epd_c6_slimbadge_std.kicad_prl",
     "version": 5
   },
   "net_inspector_panel": {

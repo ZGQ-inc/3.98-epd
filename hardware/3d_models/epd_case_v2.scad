@@ -1,6 +1,6 @@
 // =============================================================================
 // Project SlimBadge C6: Complete Mechanical Enclosure (V2.8 Ultra-Slim Precision Edition)
-// Master Mechanical CAD Model for 0.80mm epd_c6_slimbadge.kicad_pcb & Dual-Coil NFC FPC
+// Master Mechanical CAD Model for 0.80mm epd_c6_slimbadge_{pro,std,lite}.kicad_pcb & Dual-Coil NFC FPC
 // Outer Dimensions: 103.0 mm x 74.0 mm x 6.40 mm (Ultra-Slim Form-Fitting Sandwich)
 // Designed by ZGQ Inc.
 //

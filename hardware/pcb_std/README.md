@@ -18,7 +18,7 @@
    - 绑定物理 SOIC-8 3D 模型，3D 视图与渲染图均完整呈现元器件实体。
 
 ## 3. 生产文件
-- PCB: `epd_c6_slimbadge.kicad_pcb`
-- SCH: `epd_c6_slimbadge.kicad_sch`
-- SMT BOM: `BOM_JLCSMT_SlimBadge_C6.csv`
-- CPL: `CPL_JLCSMT_SlimBadge_C6.csv`
+- PCB: `epd_c6_slimbadge_std.kicad_pcb`
+- SCH: `epd_c6_slimbadge_std.kicad_sch`
+- SMT BOM: `BOM_JLCSMT_SlimBadge_C6_std.csv`
+- CPL: `CPL_JLCSMT_SlimBadge_C6_std.csv`

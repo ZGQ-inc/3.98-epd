@@ -5,11 +5,11 @@
       "Application": "Pcbnew",
       "Version": "10.0.1"
     },
-    "CreationDate": "2026-12-07T18:56:22+08:00"
+    "CreationDate": "2026-12-07T21:26:57+08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
-      "Name": "epd_c6_slimbadge",
+      "Name": "epd_c6_slimbadge_std",
       "GUID": "6570645f-6336-45f7-936c-696d62616467",
       "Revision": "rev?"
     },
@@ -44,87 +44,87 @@
   ],
   "FilesAttributes": [
     {
-      "Path": "epd_c6_slimbadge-F_Cu.gtl",
+      "Path": "epd_c6_slimbadge_std-F_Cu.gtl",
       "FileFunction": "Copper,L1,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-GND_Plane.g1",
+      "Path": "epd_c6_slimbadge_std-GND_Plane.g1",
       "FileFunction": "Copper,L2,Inr",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-PWR_Plane.g2",
+      "Path": "epd_c6_slimbadge_std-PWR_Plane.g2",
       "FileFunction": "Copper,L3,Inr",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-B_Cu.gbl",
+      "Path": "epd_c6_slimbadge_std-B_Cu.gbl",
       "FileFunction": "Copper,L4,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-F_Adhesive.gta",
+      "Path": "epd_c6_slimbadge_std-F_Adhesive.gta",
       "FileFunction": "Glue,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-B_Adhesive.gba",
+      "Path": "epd_c6_slimbadge_std-B_Adhesive.gba",
       "FileFunction": "Glue,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-F_Paste.gtp",
+      "Path": "epd_c6_slimbadge_std-F_Paste.gtp",
       "FileFunction": "SolderPaste,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-B_Paste.gbp",
+      "Path": "epd_c6_slimbadge_std-B_Paste.gbp",
       "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-F_Silkscreen.gto",
+      "Path": "epd_c6_slimbadge_std-F_Silkscreen.gto",
       "FileFunction": "Legend,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-B_Silkscreen.gbo",
+      "Path": "epd_c6_slimbadge_std-B_Silkscreen.gbo",
       "FileFunction": "Legend,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-F_Mask.gts",
+      "Path": "epd_c6_slimbadge_std-F_Mask.gts",
       "FileFunction": "SolderMask,Top",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "epd_c6_slimbadge-B_Mask.gbs",
+      "Path": "epd_c6_slimbadge_std-B_Mask.gbs",
       "FileFunction": "SolderMask,Bot",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "epd_c6_slimbadge-User_Drawings.gbr",
+      "Path": "epd_c6_slimbadge_std-User_Drawings.gbr",
       "FileFunction": "Other,User",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-User_Comments.gbr",
+      "Path": "epd_c6_slimbadge_std-User_Comments.gbr",
       "FileFunction": "Other,User",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-Edge_Cuts.gm1",
+      "Path": "epd_c6_slimbadge_std-Edge_Cuts.gm1",
       "FileFunction": "Profile",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-F_Fab.gbr",
+      "Path": "epd_c6_slimbadge_std-F_Fab.gbr",
       "FileFunction": "AssemblyDrawing,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "epd_c6_slimbadge-B_Fab.gbr",
+      "Path": "epd_c6_slimbadge_std-B_Fab.gbr",
       "FileFunction": "AssemblyDrawing,Bot",
       "FilePolarity": "Positive"
     }

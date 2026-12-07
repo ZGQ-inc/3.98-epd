@@ -25,7 +25,7 @@
    - 完备 3D 封装与物理元器件渲染 (SOIC-8)。
 
 ## 3. 生产文件
-- PCB: `epd_c6_slimbadge.kicad_pcb`
-- SCH: `epd_c6_slimbadge.kicad_sch`
-- SMT BOM: `BOM_JLCSMT_SlimBadge_C6.csv`
-- CPL: `CPL_JLCSMT_SlimBadge_C6.csv`
+- PCB: `epd_c6_slimbadge_lite.kicad_pcb`
+- SCH: `epd_c6_slimbadge_lite.kicad_sch`
+- SMT BOM: `BOM_JLCSMT_SlimBadge_C6_lite.csv`
+- CPL: `CPL_JLCSMT_SlimBadge_C6_lite.csv`

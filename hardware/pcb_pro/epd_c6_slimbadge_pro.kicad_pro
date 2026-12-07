@@ -472,7 +472,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "epd_c6_slimbadge.kicad_pro",
+    "filename": "epd_c6_slimbadge_pro.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -627,8 +627,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "epd_c6_slimbadge.kicad_sch",
-        "name": "epd_c6_slimbadge",
+        "filename": "epd_c6_slimbadge_pro.kicad_sch",
+        "name": "epd_c6_slimbadge_pro",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ],
