@@ -1,6 +1,6 @@
 # 3D 打印外壳与硬件结构设计指南 (Hardware & Enclosure)
 
-本目录包含 3.98 英寸四色电子墨水屏随身工牌 & 兽聚痛卡的全部 3D 打印外壳 STL 模型、OpenSCAD 参数化源码、Python 网格构建脚本以及 FPC 屏幕转接板工程。
+本目录包含 **3.98 英寸四色电子墨水屏随身伴侣 (`SlimBadge-C6`)** 的全部 PCB/FPC KiCad 工程、**嘉立创 EDA 专业版一键导入工程包 (`eda_pro/`)**、生产用 Gerber/BOM/CPL、V2.8 即用型 3D 打印外壳 STL (`stl/`)、CAD 源码与历史 v1 归档 (`3d_models/`)。
 
 ---
 
@@ -8,44 +8,51 @@
 
 ```text
 hardware/
-├── pcb_pro/                    -> SlimBadge-C6 Pro 旗舰顶配版 (全功能、高规格进口物料，附 NFC FPC)
-├── pcb_std/                    -> SlimBadge-C6 Standard 普通版 (全功能保留、成熟国产平替，附 NFC FPC)
-├── pcb_lite/                   -> SlimBadge-C6 Lite 极致精简版 (裁剪非必要传感器/TF/NFC，直降至¥40)
-│   ├── epd_c6_slimbadge.*      -> ESP32-C6 精简主控板 KiCad 工程/原理图/PCB
-│   ├── BOM_JLCSMT_*.csv        -> 嘉立创 SMT 贴片清单 (精简 32 行物料)
-│   ├── CPL_JLCSMT_*.csv        -> 嘉立创 SMT 贴片坐标清单
-│   ├── gerber_slimbadge/       -> 主控板无压缩光绘与钻孔文件目录 (22项 Gerber + Drill)
-│   └── README.md               -> Lite 精简版规格与元器件裁剪明细说明
-├── 3d_models_v1/               -> 3D 打印外壳 STL 模型、3MF 打印配置、OpenSCAD 参数化源码
-│   ├── case_front_0.7glass.stl -> 0.7mm 强化玻璃视窗专用窄边前框
-│   ├── case_middle_L_frame.stl -> 沉金一体中框主体 (双向挂绳孔、NFC槽、双Type-C开孔)
-│   ├── case_back_slim.stl      -> 超薄磁吸后盖 (4沉头磁铁位)
-│   ├── switch_cap_slim.stl     -> 微型防脱落滑动按键推钮
-│   ├── epd_case_v2.scad        -> OpenSCAD 参数化建模源码
-│   ├── 398epd_bambulab.3mf     -> 拓竹 (Bambu Lab) 多色打印工程配置
-│   └── FPC_0.5mm_4P_Horizontal.wrl -> 元器件 3D 渲染模型
-├── 3d_models_v2/               -> 适用于PCB的 3D 打印外壳
-├── renders/                    -> 高清 3D 硬件外观渲染图
-└── fpc_adapter/                -> 屏幕供应商 0.8mm 转 0.5mm 45° 辅助转接板参考资料
+├── README.md                   # 本指南（目录索引、3D 打印参数、历史 v1 接线及组装）
+├── BOM.md                      # v2 硬件物料清单与 Pro / Std / Lite 差异对照
+├── eda_pro/                    # 🧩 嘉立创 EDA 专业版一键导入工程包 (*_EasyEDA_Pro_Import.zip)
+├── pcb_pro/                    # SlimBadge-C6 Pro 旗舰顶配版 (4 层主板 + Gerber_PCB_pro.zip + gerber/)
+├── pcb_std/                    # SlimBadge-C6 Standard 标准版 (国产平替全功能 + Gerber_PCB_std.zip + gerber/)
+├── pcb_lite/                   # SlimBadge-C6 Lite 极致精简版 (裁剪传感/TF/NFC + Gerber_PCB_lite.zip + gerber/)
+├── nfc_fpc/                    # 独立 2 层 NFC 柔性天线软板 (62.0 × 44.0 × 0.12mm + U_KEY NTAG216)
+├── stl/                        # 🎯 独立即打 V2.8 水密 STL (平放 Z>=0，共 7 个零件)
+│   ├── case_front_0.7glass.stl # 0.7mm 强化玻璃视窗专用窄边前框 (带下沉传感器光窗与 LED1 导光孔)
+│   ├── case_middle_L_frame.stl # 一体 L 形中框主体 (侧边隐藏挂绳孔、双 Type-C/TF 开口)
+│   ├── case_back_slim.stl      # 超薄磁吸后盖 (4 沉头磁铁避让位 + 后盖导光安装位)
+│   ├── button_cap_sw2.stl      # 圆润弧顶 SW2 功能按键帽
+│   ├── switch_cap_slim.stl     # 圆润微型防脱落电源滑动推钮
+│   ├── light_pipe_front_led1.stl # 正面 LED1 (SK6805) 透明 PETG 导光柱
+│   └── light_pipe_rear_leds.stl  # 背面三颗状态灯透明 PETG 一体三柱导光柱
+├── 3d_models/                  # V2.8 MultiPart 3MF / OpenSCAD 源码 / 预览模型 / v1 历史归档
+│   ├── SlimBadge_C6_MultiPart.3mf
+│   ├── epd_case_v2.scad
+│   ├── assembly/               # 装配坐标对齐参考 STL
+│   ├── preview/                # 整机/爆炸预览 STL
+│   └── v1_legacy/              # v1 分体开发板方案旧版 STL、3MF、SCAD 与 BOM_v1.md
+├── renders/                    # 高清 PCB / NFC FPC 3D 硬件渲染图
+└── fpc_adapter/                # 屏幕供应商 0.8mm 转 0.5mm 45° 辅助转接板归档资料 (含 EasyEDA Pro 导入包)
 ```
 
 > ⚠️ **关于转接板作废归档说明**：  
-> 原自制 45° FPC 转接排线工程仅完成物理引脚间距转换（0.8mm 转 0.5mm），而 3.98" 四色屏（`SE0398NZ07`）需要高达 +22V / -20V / +15V 物理驱动偏压，普通驱动板无法正常工作。因此自制转接板已作废归档，硬件推荐采用立创开源硬件平台 [@flamj0 的墨水屏 FPC 转接板](https://oshwhub.com/flamj0/mo-shui-ping-fpc-zhuan-jie-ban)。
+> 原自制 45° FPC 转接排线工程仅完成物理引脚间距转换（0.8mm 转 0.5mm），而 3.98" 四色屏（`SE0398NZ07`）需要高达 +22V / -20V / +15V 物理驱动偏压，普通驱动板无法正常工作。因此自制转接板已归档至 [`fpc_adapter/`](fpc_adapter/)，新版整机推荐使用自带完整高压升压电路的 [`pcb_pro/`](pcb_pro/README.md) / [`pcb_std/`](pcb_std/README.md) / [`pcb_lite/`](pcb_lite/README.md)，分体手焊方案可参考立创开源硬件平台 [@flamj0 的墨水屏 FPC 转接板](https://oshwhub.com/flamj0/mo-shui-ping-fpc-zhuan-jie-ban)。
 
 ---
 
-## 🖨️ 3D 打印参数推荐
+## 🖨️ V2.8 主线外壳 3D 打印参数推荐 ([`hardware/stl/`](stl/))
 
-| 打印部件 | 推荐层高 | 填充率 | 支撑设置 | 推荐材料 | 打印建议与方向 |
+| 打印部件 | 尺寸 (`X × Y × Z mm`) | 推荐层高 | 填充率 | 支撑设置 | 推荐材料与打印方向 |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **`case_front.stl`** | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂 | 外表面朝下贴紧热床，使用纹理 PEI 板可获得磨砂质感 |
-| **`case_middle.stl`**| 0.12 - 0.16 mm | 100% | 局部轻微树状支撑 | PETG / ABS / 树脂 | 底部朝下平放，Type-C 开孔处开启少量支撑即可 |
-| **`case_back.stl`**  | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂 | 外背面朝下贴紧热床 |
-| **`switch_cap.stl`** | 0.08 - 0.12 mm | 100% | 无需支撑 | PETG / 高韧性光敏树脂 | 竖直或侧放打印，确保拔销孔尺寸精确 |
+| [`case_front_0.7glass.stl`](stl/case_front_0.7glass.stl) | `103.0 × 74.0 × 1.6` | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂；正面朝下贴紧纹理 PEI 板 |
+| [`case_middle_L_frame.stl`](stl/case_middle_L_frame.stl) | `103.0 × 74.0 × 4.0` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | PETG / ABS / 树脂；底面平放，顶部开孔少量树状支撑 |
+| [`case_back_slim.stl`](stl/case_back_slim.stl) | `103.0 × 74.0 × 2.95` | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂；外背面朝下平放 |
+| [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) / [`button_cap_sw2.stl`](stl/button_cap_sw2.stl) | `9.8×3.05×5.14` / `9.9×2.87×3.35` | 0.08 - 0.12 mm | 100% | 无需支撑 | PETG / 高韧性树脂；直接按预设平放方向打印 |
+| [`light_pipe_front_led1.stl`](stl/light_pipe_front_led1.stl) / [`light_pipe_rear_leds.stl`](stl/light_pipe_rear_leds.stl) | `3.2×3.2×1.53` / `4.4×10.8×2.78` | 0.08 - 0.12 mm | 100% (无气隙) | 无需支撑 | **须使用透明 PETG** 打印，卡入对应指示灯位；`OPT3001` 光照窗口为纯下沉斜坡不装导光柱 |
+
+> 若打印 **v1 历史分体方案外壳**（`3d_models/v1_legacy/case_front.stl` 等，尺寸 103×74×11mm 搭配 1.5mm 亚克力视窗），可同样采用外表面朝下、0.12–0.16 mm 层高与 100% 填充，按下方 v1 飞线及组装步骤制作。
 
 ---
 
-## 🔌 电气接线与焊接工艺指南 (Wiring & Soldering Guide)
+## 🔌 v1 分体手焊电气接线指南 (Legacy Wiring & Soldering Guide, 见 [`3d_models/v1_legacy/`](3d_models/v1_legacy/))
 
 整机电气系统由 **3.98" 四色墨水屏**、**高压转接驱动板**、**ESP32-C3 SuperMini 核心板**、**TP4056 充电保护板**、**3.7V 聚合物锂电池** 以及 **微型滑动开关** 组成。
 
@@ -192,18 +199,18 @@ flowchart TD
 
 ---
 
-## 🔧 装配步骤示意
+## 🔧 v1 分体手焊装配步骤示意 (`3d_models/v1_legacy/`)
 
 1. **热熔螺母安装**:
-   - 取 8 颗 M2 铜螺母（外径 3.2mm，高 3.0~3.5mm），使用电烙铁压头（温度 260~280℃）分别垂直压入 `case_front.stl` 背面的 4 个定位孔与 `case_middle.stl` 背面的 4 个沉孔座，轻压热熔至与塑料表面平齐。
+   - 取 8 颗 M2 铜螺母（外径 3.2mm，高 3.0~3.5mm），使用电烙铁压头（温度 260~280℃）分别垂直压入 `3d_models/v1_legacy/case_front.stl` 背面的 4 个定位孔与 `3d_models/v1_legacy/case_middle.stl` 背面的 4 个沉孔座，轻压热熔至与塑料表面平齐。
 2. **安装保护视窗与墨水屏**:
-   - 依据 `acrylic_template.stl` 切割好 91.0×64.0×1.5mm 的透明亚克力板，嵌入口框内；
+   - 依据 `3d_models/v1_legacy/acrylic_template.stl` 切割好 91.0×64.0×1.5mm 的透明亚克力板，嵌入口框内；
    - 按照前文工艺完成墨水屏 24-Pin FPC 与高压驱动板的贴片焊接；
    - 将 3.98" 墨水屏正面四周贴好 0.3mm 超薄双面胶（9448A 或 VHB），滑入中框开槽，居中粘合在中框正面；
    - 将驱动板 FPC 背面贴好双面胶粘合在限位槽内。
 3. **电气焊接与中框组件安装**:
    - 参照【电气接线与焊接工艺指南】，用细飞线完成 ESP32-C3、驱动板、TP4056、微型滑动开关与锂电池的全部焊线；
-   - 将微型滑动开关卡入中框顶部开关位，同时将 3D 打印推钮 `switch_cap.stl` 套在开关手柄上；
+   - 将微型滑动开关卡入中框顶部开关位，同时将 3D 打印推钮 `3d_models/v1_legacy/switch_cap.stl` 套在开关手柄上；
    - 固定 ESP32-C3 SuperMini 与 TP4056 充电板，背面贴好薄双面胶卡入限位槽并粘合，确保两个 Type-C 接口分别居中露出；
    - 用万用表排查短路后，拨开开关完成首次上电亮屏测试。
 4. **NFC 贴片与磁铁装配**:

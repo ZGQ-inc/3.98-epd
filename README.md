@@ -48,25 +48,22 @@
 
 ```text
 .
-├── README.md               # 项目主说明文档 (功能概览 / 快速编译与刷机指引)
-├── BOM.md                  # 详尽硬件物料选型、采购单价与硬核避坑总结 (单一事实来源)
-├── LICENSE                 # MIT 开源授权协议
-├── .gitignore              # Git 忽略规则 (过滤 target/、编译缓存及临时文件)
+├── README.md                 # 项目主说明文档 (功能概览 / 快速编译与刷机指引)
+├── LICENSE                   # MIT 开源授权协议
+├── .gitignore                # Git 忽略规则 (排除 target/、hardware/scripts/ 及临时文件)
 │
-├── hardware/               # 硬件与 3D 打印外壳工程
-│   ├── README.md           # 3D 打印参数推荐与三明治全套组装指导
-│   ├── enclosure_vector_mockup.svg # 外壳 1:1 矢量设计展示图
-│   ├── 3d_models/          # 即用型 3D 打印 STL 模型与 OpenSCAD 源码
-│   │   ├── case_front.stl  # 前框 (正面 6.9mm 窄边框，M2 铜螺母预埋孔)
-│   │   ├── case_middle.stl # 中框 (双挂绳孔 1.5mm，正面 25mm NFC 槽，双 Type-C，'O'/`|` 开关标识)
-│   │   ├── case_back.stl   # 标准后盖 (FPC 侧居中 25mm NFC 槽，4 个磁铁沉孔，电池防挤压圆角)
-│   │   ├── case_back_logo.stl # 定制后盖 (带 "Made by ZGQ Inc." 凹刻文字)
-│   │   ├── switch_cap.stl  # 防脱滑动推钮 (外露 1.5mm，卡紧后盖限位槽，4 道防滑齿)
-│   │   ├── acrylic_template.stl # 91.0×64.0×1.5mm 亚克力视窗 1:1 划线切割模板
-│   │   └── epd_case.scad   # 完整的 OpenSCAD 参数化建模源码
-│   ├── scripts/
-│   │   └── build_epd_case.py # Python 3D 网格生成脚本 (纯数学算法 + Delaunay 三角剖分)
-│   └── fpc_adapter/        # 24-Pin 0.8mm 转 0.5mm 45° 转接板历史归档工程
+├── hardware/                 # 全部硬件工程、3D 打印 STL、嘉立创打样与 EDA Pro 导入包
+│   ├── README.md             # 硬件总览、3D 打印参数与三明治组装指南
+│   ├── BOM.md                # v2 SlimBadge-C6 物料清单与版本选型索引 (v1 归档见 3d_models/v1_legacy/)
+│   ├── eda_pro/              # 嘉立创 EDA 专业版一键导入工程包 (*_EasyEDA_Pro_Import.zip + 指南)
+│   ├── pcb_pro/              # SlimBadge-C6 Pro 旗舰版 KiCad 工程、BOM/CPL 与 Gerber 包
+│   ├── pcb_std/              # SlimBadge-C6 Standard 标准版 KiCad 工程、BOM/CPL 与 Gerber 包
+│   ├── pcb_lite/             # SlimBadge-C6 Lite 精简版 KiCad 工程、BOM/CPL 与 Gerber 包
+│   ├── nfc_fpc/              # 独立 2 层 NFC 天线 FPC 软板 KiCad 工程、SMT 清单与 Gerber 包
+│   ├── stl/                  # 独立即打水密 STL 目录 (7 个平放 Z>=0 可切片模型)
+│   ├── 3d_models/            # v2 MultiPart 3MF / OpenSCAD 源码 / 预览装配模型与 v1_legacy/ 归档
+│   ├── renders/              # KiCad PCB / NFC FPC 3D 硬件渲染图
+│   └── fpc_adapter/          # v1 屏幕 0.8mm 转 0.5mm 45° 转接板历史归档工程 (含 .epro / 导入包)
 │
 ├── cf_pages/               # 部署至 Cloudflare Pages 的 100% 离线独立 PWA 控制端
 │   ├── README.md           # Cloudflare Pages 部署说明
