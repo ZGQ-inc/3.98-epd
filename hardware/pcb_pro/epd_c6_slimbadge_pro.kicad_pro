@@ -110,7 +110,7 @@
         "through_hole_pad_without_hole": "error",
         "too_many_vias": "error",
         "track_angle": "error",
-        "track_dangling": "warning",
+        "track_dangling": "error",
         "track_not_centered_on_via": "ignore",
         "track_on_post_machined_layer": "error",
         "track_segment_length": "error",
@@ -119,7 +119,7 @@
         "tuning_profile_track_geometries": "ignore",
         "unconnected_items": "error",
         "unresolved_variable": "error",
-        "via_dangling": "warning",
+        "via_dangling": "error",
         "zones_intersect": "error"
       },
       "rules": {
@@ -589,7 +589,7 @@
       "include_excluded_from_bom": true,
       "name": "Default Editing",
       "sort_asc": true,
-      "sort_field": "位号"
+      "sort_field": "\u4f4d\u53f7"
     },
     "bus_aliases": {},
     "connection_grid_size": 50.0,
@@ -635,7 +635,12 @@
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "4597a5e6-55c0-4ee7-a57c-cf007ba9b4d8",
+      ""
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {

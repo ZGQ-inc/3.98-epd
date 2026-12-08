@@ -21,7 +21,7 @@
 | [`BOM_JLCSMT_NFC_FPC.csv`](BOM_JLCSMT_NFC_FPC.csv) | 嘉立创 SMT 物料清单（含 `U_KEY` NTAG216） |
 | [`CPL_JLCSMT_NFC_FPC.csv`](CPL_JLCSMT_NFC_FPC.csv) | 嘉立创 SMT 元件贴片坐标 |
 | [`Gerber_NFC_FPC.zip`](Gerber_NFC_FPC.zip) / [`gerber/`](gerber/) | 嘉立创 FPC 下单用 Gerber、钻孔与 PI 补强层 |
-| [`../eda_pro/nfc_antenna_398_EasyEDA_Pro_Import.zip`](../eda_pro/nfc_antenna_398_EasyEDA_Pro_Import.zip) | 嘉立创 EDA 专业版一键导入压缩包 |
+| [`nfc_antenna_fpc.zip`](nfc_antenna_fpc.zip) | KiCad / 嘉立创 EDA 专业版完整工程打包（含 Gerber 与工程文件） |
 
 ---
 
