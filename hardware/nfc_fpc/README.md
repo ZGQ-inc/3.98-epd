@@ -9,7 +9,7 @@
 - **尺寸**：`62.0 × 44.0 mm`
 - **层数与厚度**：2 层 FPC（`F.Cu` / `B.Cu`），基材厚 **`0.12 mm`**，金手指端背面带 **`0.20 mm`** PI 补强（`Stiffener`）
 - **接口**：`J_COIL` — `0.5 mm` 间距 4-Pin 金手指排线尾（接入主板 `J_NFC1`）
-- **板载芯片**：`U_KEY` — **NTAG216** (`DFN-2 1.2×0.8mm`, LCSC: `C2836262`)，用于手机贴近碰一碰快速识别与扩展双天线功能
+- **板载芯片**：`U_KEY` — **NTAG216** (`DFN-2 1.2×0.8mm`；**注意**：立创通用 SMT 库无直配 2-Pin DFN 封装，原 `C2836262` 为误填 IMU 料号已从 BOM 清除，打样 SMT 时请勿贴或自备对应 DFN-2 芯片)，用于手机贴近碰一碰快速识别与扩展双天线功能
 
 ---
 
@@ -17,7 +17,7 @@
 
 | 文件 / 目录 | 说明 |
 | :--- | :--- |
-| [`nfc_antenna_fpc.kicad_pcb`](nfc_antenna_fpc.kicad_pcb) / [`.kicad_pro`](nfc_antenna_fpc.kicad_pro) | KiCad 8 (`20240108`) 原始 FPC 工程文件 |
+| [`nfc_antenna_fpc.kicad_pcb`](nfc_antenna_fpc.kicad_pcb) / [`.kicad_pro`](nfc_antenna_fpc.kicad_pro) | KiCad 10 (`20260206`) FPC 工程文件 |
 | [`BOM_JLCSMT_NFC_FPC.csv`](BOM_JLCSMT_NFC_FPC.csv) | 嘉立创 SMT 物料清单（含 `U_KEY` NTAG216） |
 | [`CPL_JLCSMT_NFC_FPC.csv`](CPL_JLCSMT_NFC_FPC.csv) | 嘉立创 SMT 元件贴片坐标 |
 | [`Gerber_NFC_FPC.zip`](Gerber_NFC_FPC.zip) / [`gerber/`](gerber/) | 嘉立创 FPC 下单用 Gerber、钻孔与 PI 补强层 |

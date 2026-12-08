@@ -1,6 +1,6 @@
 #VRML V2.0 utf8
 Shape {
-  appearance Appearance { material Material { diffuseColor 0.950 0.950 0.930 specularColor 0.25 0.25 0.25 shininess 0.35 } }
+  appearance Appearance { material Material { diffuseColor 0.950 0.950 0.930 specularColor 0.50 0.50 0.50 shininess 0.60 } }
   geometry IndexedFaceSet {
     coord Coordinate { point [
       -0.26378 -0.29528 0.00787,
@@ -797,7 +797,7 @@ Shape {
   }
 }
 Shape {
-  appearance Appearance { material Material { diffuseColor 0.920 0.850 0.250 specularColor 0.25 0.25 0.25 shininess 0.35 } }
+  appearance Appearance { material Material { diffuseColor 0.920 0.850 0.250 specularColor 0.50 0.50 0.50 shininess 0.60 } }
   geometry IndexedFaceSet {
     coord Coordinate { point [
       0.18874 0.00942 0.27559,
@@ -1558,7 +1558,7 @@ Shape {
   }
 }
 Shape {
-  appearance Appearance { material Material { diffuseColor 0.880 0.740 0.220 specularColor 0.25 0.25 0.25 shininess 0.35 } }
+  appearance Appearance { material Material { diffuseColor 0.880 0.740 0.220 specularColor 0.50 0.50 0.50 shininess 0.60 } }
   geometry IndexedFaceSet {
     coord Coordinate { point [
       -0.29134 -0.30315 0.00000,
