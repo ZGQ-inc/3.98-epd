@@ -17,7 +17,8 @@
 
 | 文件 / 目录 | 说明 |
 | :--- | :--- |
-| [`nfc_antenna_fpc.kicad_pcb`](nfc_antenna_fpc.kicad_pcb) / [`.kicad_pro`](nfc_antenna_fpc.kicad_pro) | KiCad 10 (`20260206`) FPC 工程文件 |
+| [`nfc_antenna_fpc.kicad_pcb`](nfc_antenna_fpc.kicad_pcb) / [`.kicad_pro`](nfc_antenna_fpc.kicad_pro) | KiCad 10 (`20260206`) FPC 工程文件（`Polyimide` 基材） |
+| [`nfc_antenna_fpc.epro2`](nfc_antenna_fpc.epro2) | **嘉立创 EDA 专业版工程（推荐直接打开用于领券下单）**：已将补强迁移至官方 `Top Stiffener Layer (layer 58, 0.20mm Polyimide)`、修正 `Polyimide` 叠层并移出 `J_COIL` 金手指 BOM 占用 |
 | [`BOM_JLCSMT_NFC_FPC.csv`](BOM_JLCSMT_NFC_FPC.csv) | 嘉立创 SMT 物料清单（含 `U_KEY` NTAG216） |
 | [`CPL_JLCSMT_NFC_FPC.csv`](CPL_JLCSMT_NFC_FPC.csv) | 嘉立创 SMT 元件贴片坐标 |
 | [`Gerber_NFC_FPC.zip`](Gerber_NFC_FPC.zip) / [`gerber/`](gerber/) | 嘉立创 FPC 下单用 Gerber、钻孔与 PI 补强层 |
@@ -27,6 +28,7 @@
 
 ## 🏭 嘉立创 FPC 下单建议
 
-1. 工艺选择 **FPC 软板**，层数 **2 层**，完成板厚 **`0.12 mm`**，覆盖膜建议黑色或黄色 PI。
-2. 补强选择：**仅金手指区域添加 `0.20 mm` PI 补强**（已包含在 `Stiffener` Gerber 层中，确保排线插拔厚度达到 `0.30 mm` 左右以便锁紧 0.5mm 翻盖底座）。
-3. 表面处理：**沉金（ENIG）**；如选 SMT，仅需贴装 1 颗 `U_KEY`（NTAG216）。
+1. **省钱避坑**：务必使用嘉立创 EDA 专业版打开 [`nfc_antenna_fpc.epro2`](nfc_antenna_fpc.epro2) 下单（直接传 KiCad Gerber 会被拒用券），并将**数量选为 `5片`**以叠加 **`FPC 1-2层 5片 0元体验券 / 免费券`**（实测选 `20片` 会失去免费券资格并产生 ¥105 喷镀费 + 板费共 ¥144.74）。
+2. 工艺选择 **FPC 软板**，层数 **2 层**，基材 **Polyimide**，成品板厚 **`0.12 mm`**，铜厚 **`1/3 oz`**，覆盖膜建议黄色 (`Amber`) 或黑色 (`Black`) PI。
+3. 补强选择：**仅金手指区域添加 `0.20 mm` PI 补强**（`J_COIL` 位于 Bottom 层，`.epro2` 已内置在 `Top Stiffener Layer` `2.50 × 3.50 mm` 区域，压合总厚约 `0.32 mm` 刚好锁紧 0.5mm 翻盖座）。
+4. 表面处理：**沉金（ENIG）**；如选 SMT，仅 `U_KEY`（NTAG216）需贴装（立创库暂无该 DFN-2 芯片时可取消贴片并手焊）。

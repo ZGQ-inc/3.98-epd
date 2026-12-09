@@ -33,7 +33,7 @@
 			(layer "F.Paste" (type "Top Solder Paste"))
 			(layer "F.Mask" (type "Top Solder Mask") (thickness 0.015))
 			(layer "F.Cu" (type "copper") (thickness 0.018))
-			(layer "dielectric 1" (type "core") (thickness 0.084) (material "FR4") (epsilon_r 3.5))
+			(layer "dielectric 1" (type "core") (thickness 0.084) (material "Polyimide") (epsilon_r 3.5))
 			(layer "B.Cu" (type "copper") (thickness 0.018))
 			(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.015))
 			(layer "B.Paste" (type "Bottom Solder Paste"))

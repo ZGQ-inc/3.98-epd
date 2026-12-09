@@ -10,10 +10,10 @@
 hardware/
 ├── README.md                   # 本指南（目录索引、3D 打印参数、历史 v1 接线及组装）
 ├── BOM.md                      # v2 硬件物料清单与 Pro / Std / Lite 差异对照
-├── pcb_pro/                    # SlimBadge-C6 Pro 旗舰顶配版 (4 层主板 + Gerber_PCB_pro.zip + gerber/)
-├── pcb_std/                    # SlimBadge-C6 Standard 标准版 (国产平替全功能 + Gerber_PCB_std.zip + gerber/)
-├── pcb_lite/                   # SlimBadge-C6 Lite 极致精简版 (裁剪传感/TF/NFC + Gerber_PCB_lite.zip + gerber/)
-├── nfc_fpc/                    # 独立 2 层 NFC 柔性天线软板 (62.0 × 44.0 × 0.12mm + U_KEY NTAG216)
+├── pcb_pro/                    # SlimBadge-C6 Pro 旗舰顶配版 (4 层主板 + .epro2 + Gerber_PCB_pro.zip)
+├── pcb_std/                    # SlimBadge-C6 Standard 标准版 (国产平替全功能 + Gerber_PCB_std.zip)
+├── pcb_lite/                   # SlimBadge-C6 Lite 极致精简版 (裁剪传感/TF/NFC + Gerber_PCB_lite.zip)
+├── nfc_fpc/                    # 独立 2 层 NFC 天线 FPC 软板 (62.0 × 44.0 × 0.12mm + .epro2 + U_KEY NTAG216)
 ├── stl/                        # 🎯 独立即打 V2.8 水密 STL (平放 Z>=0，共 7 个零件)
 │   ├── case_front_0.7glass.stl # 0.7mm 强化玻璃视窗专用窄边前框 (带下沉传感器光窗与 LED1 导光孔)
 │   ├── case_middle_L_frame.stl # 一体 L 形中框主体 (侧边隐藏挂绳孔、双 Type-C/TF 开口)
@@ -48,6 +48,38 @@ hardware/
 | [`light_pipe_front_led1.stl`](stl/light_pipe_front_led1.stl) / [`light_pipe_rear_leds.stl`](stl/light_pipe_rear_leds.stl) | `3.2×3.2×1.53` / `4.4×10.8×2.78` | 0.08 - 0.12 mm | 100% (无气隙) | 无需支撑 | **须使用透明 PETG** 打印，卡入对应指示灯位；`OPT3001` 光照窗口为纯下沉斜坡不装导光柱 |
 
 > 若打印 **v1 历史分体方案外壳**（`3d_models/v1_legacy/case_front.stl` 等，尺寸 103×74×11mm 搭配 1.5mm 亚克力视窗），可同样采用外表面朝下、0.12–0.16 mm 层高与 100% 填充，按下方 v1 飞线及组装步骤制作。
+
+---
+
+## 🏭 嘉立创 PCB / FPC 打样与省钱下单指南 (JLCPCB / JLCEDA Ordering Guide)
+
+> [!TIP]
+> **用 `.epro2` 领 EDA 优惠券 vs 直接传 Gerber ZIP**
+>
+> 直接上传第三方 KiCad `Gerber_PCB_*.zip` 到嘉立创下单会提示 **`-27（非 EDA 设计文件）`**，无法使用 EDA 免费打样券 / FPC 0 元体验券。目前 **`pcb_pro`** ([`epd_c6_slimbadge_pro.epro2`](pcb_pro/epd_c6_slimbadge_pro.epro2)) 与 **`nfc_fpc`** ([`nfc_antenna_fpc.epro2`](nfc_fpc/nfc_antenna_fpc.epro2)) 已在嘉立创 EDA 专业版工程中完成全量审计与修复，可直接打开并一键领券下单；**`pcb_std` / `pcb_lite`** 可上传 `Gerber_PCB_*.zip` 打样或从各自目录的 KiCad `.zip` 导入。
+
+### 1. 4 层主控板下单参数（`pcb_pro` / `pcb_std` / `pcb_lite`）
+
+| 参数项 | 推荐选项 | 说明 / 省钱避坑 |
+| :--- | :--- | :--- |
+| **EDA 工程 / Gerber** | [`epd_c6_slimbadge_pro.epro2`](pcb_pro/epd_c6_slimbadge_pro.epro2) 或 `Gerber_PCB_{pro,std,lite}.zip` | Pro 版 `.epro2` 已补齐 `SW1 (MSK12C02)` 两颗 `0.85 mm` NPTH 定位孔，并将 `TP1..TP6`、`PAD_BAT1..2`、`J_EPD1` 裸焊盘移出 BOM |
+| **板子层数 / 尺寸** | **4 层**（`99.0 × 62.0 mm`） | 满足 `< 100×100 mm` 4 层免费券尺寸上限；层序 `F.Cu / In1.Cu(GND) / In2.Cu(PWR) / B.Cu` |
+| **层压顺序 / 结构** | **我的文件中已有层压顺序** · **`JLC04081H-7628 (免费)`** | 免费 `0.8 mm` 板厚阻抗层压结构 |
+| **成品板厚** | **`0.8 mm`** | ⚠️ 必须选 `0.8 mm` 以匹配 V2.8 超薄中框装配公差 |
+| **最小孔径 / 外径** | **`0.3mm (免费) (外径 0.4/0.45)`** | V2.8 全系列 (`Pro/Std/Lite`) 过孔已统一升级为 `0.30 mm` 钻孔（`0.55 mm` 外径）；⚠️ **切勿误选 `0.25mm`**，否则系统会强制加收高难度工艺费与「四线低阻全部测试」费 |
+| **焊盘喷镀** | **`无铅 OSP (免费)`** / **`有铅喷锡 (免费)`** / **`沉金 (ENIG)`** | `无铅 OSP (免费)` 最省钱；因主板边缘带 `J_EPD1` 0.8mm 24P 屏幕焊接金手指，若配合 `.epro2` + EDA 沉金优惠券则推荐 `沉金 (ENIG)`（防氧化、更易平整回流焊） |
+| **SMT 贴片** | 对应版本 `BOM_JLCSMT_*.csv` + `CPL_JLCSMT_*.csv` | 推荐使用 `Pro` 或国产高性价比 `Std`（含全部功能且物料更便宜） |
+
+### 2. 2 层 NFC 天线 FPC 下单参数（`nfc_fpc/nfc_antenna_fpc.epro2`）
+
+| 参数项 | 推荐选项 | 说明 / 省钱避坑 |
+| :--- | :--- | :--- |
+| **EDA 工程** | [`nfc_antenna_fpc.epro2`](nfc_fpc/nfc_antenna_fpc.epro2) | 已将原本误放在普通图层 `77` 的尾部补强迁移至官方 **`Top Stiffener Layer` (Layer 58, `0.20mm Polyimide`)**（对应 `J_COIL` 金手指位于 Bottom 层）、将基材从 `FR4` 更正为 **`Polyimide` (`0.12 mm`)** 并排除 `J_COIL` 金手指进 BOM |
+| **工艺 / 层数 / 数量** | **FPC 软板 · 2 层 · `5 片`** | ⚠️ **务必选 `5 片`**：实测选 `20 片` 会失去体验券资格并叠加 `喷镀费 ¥105.46 + 板费 ¥39.28 = ¥144.74`；打开 `.epro2` 选 `5 片` 可叠加 **`FPC 1-2 层 5 片 0 元体验券 / 免费券`** |
+| **基材 / 板厚 / 铜厚** | **Polyimide · `0.12 mm` · `1/3 oz`** | `.epro2` 叠层 `0.018 + 0.084 + 0.018 = 0.120 mm`；`1/3 oz` 为免费常规铜厚 |
+| **覆盖膜颜色** | **黄色 (Amber)** 或黑色 PI | 仅开窗露出 Bottom 侧 4P 金手指与 Top 侧 `U_KEY` 双焊盘 |
+| **补强（关键）** | **仅金手指处 `0.20 mm` PI 聚酰亚胺补强** | 补强尺寸 `2.50 × 3.50 mm` 已设置于 `Top Stiffener Layer`，压合后尾部总厚约 `0.32 mm` 刚好锁紧主板 `J_NFC1` 0.5mm 翻盖座 |
+| **表面处理 / SMT** | **`ENIG 沉金`** · 手工自焊 `U_KEY` | 立创基础库暂无 `NTAG216` (`DFN-2 1.2×0.8mm`)，贴片下单时建议取消 `U_KEY` 或仅空板打样后自行焊接 |
 
 ---
 

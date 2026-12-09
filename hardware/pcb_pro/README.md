@@ -20,5 +20,6 @@
 ## 3. 生产文件
 - PCB: `epd_c6_slimbadge_pro.kicad_pcb`
 - SCH: `epd_c6_slimbadge_pro.kicad_sch`
+- EasyEDA Pro 工程: [`epd_c6_slimbadge_pro.epro2`](epd_c6_slimbadge_pro.epro2)（已补齐 `SW1 MSK12C02` 两颗 `0.85 mm` NPTH 定位孔、全板 `0.30 mm` 免费过孔并排除裸铜测试/直焊盘进 BOM，可直接在嘉立创 EDA 专业版打开领券下单）
 - SMT BOM: `BOM_JLCSMT_SlimBadge_C6_pro.csv`
 - CPL: `CPL_JLCSMT_SlimBadge_C6_pro.csv`
