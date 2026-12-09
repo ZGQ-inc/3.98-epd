@@ -194,7 +194,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C7519"
+		(property "LCSC" "C2687116"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5020,7 +5020,7 @@
 				)
 			)
 		)
-		(property "Value" "XT25F128BSSIGU"
+		(property "Value" "GD25Q128ESIGR"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "c9bb0c1d-0b58-4adb-92b3-1ea5c6c14e15")
@@ -5055,7 +5055,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C558845"
+		(property "LCSC" "C2928891"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6672,7 +6672,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22939"
+		(property "LCSC" "C2907006"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10528,7 +10528,7 @@
 				)
 			)
 		)
-		(property "Value" "BM8563"
+		(property "Value" "BM8563EHA"
 			(at 0 2.2 0)
 			(layer "F.Fab")
 			(uuid "b7788d95-5e27-401b-84ee-0b5e8d8104aa")
@@ -10563,7 +10563,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C194063"
+		(property "LCSC" "C21390375"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
