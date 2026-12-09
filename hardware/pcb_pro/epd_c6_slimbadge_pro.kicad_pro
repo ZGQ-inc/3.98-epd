@@ -84,8 +84,8 @@
         "item_on_disabled_layer": "error",
         "items_not_allowed": "error",
         "length_out_of_range": "error",
-        "lib_footprint_issues": "warning",
-        "lib_footprint_mismatch": "warning",
+        "lib_footprint_issues": "ignore",
+        "lib_footprint_mismatch": "ignore",
         "malformed_courtyard": "error",
         "microvia_drill_out_of_range": "error",
         "mirrored_text_on_front_layer": "warning",
@@ -628,8 +628,8 @@
     "top_level_sheets": [
       {
         "filename": "epd_c6_slimbadge_pro.kicad_sch",
-        "name": "epd_c6_slimbadge_pro",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "name": "Root",
+        "uuid": "4597a5e6-55c0-4ee7-a57c-cf007ba9b4d8"
       }
     ],
     "used_designators": "",
@@ -638,7 +638,7 @@
   "sheets": [
     [
       "4597a5e6-55c0-4ee7-a57c-cf007ba9b4d8",
-      ""
+      "Root"
     ]
   ],
   "text_variables": {},
