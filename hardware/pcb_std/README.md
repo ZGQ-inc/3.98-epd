@@ -19,6 +19,7 @@
    - `U12` Flash：`GD25Q128ESIGR`（兆易创新 `SOP-8-208mil`，`C2928891`，替代已停售 `XT25F128BSSIGU`）
    - `U9` RTC：`BM8563EHA`（捷茂微 `TSSOP-8`，`C21390375`，修正原无效编码 `C194063`）
    - `U7` 温湿度：`GXHT40AD`（中科银河芯 `DFN-4`，`C48887140`）
+   - `U8` 环境光强：`LTR-303ALS-01`（LITEON 光宝 `DFN-6 2×2mm`，`C364577`，I2C `0x29`）
    - `U2` USB ESD：`USBLC6-2SC6`（UMW 友台 `SOT-23-6`，`C2687116`，已核对 `Pin2=GND, Pin5=VBUS` 完全兼容）
    - `R12` 采样电阻：`FRC0603F2R20TS`（富捷 `0603 2.2Ω`，`C2907006`）
 

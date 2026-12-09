@@ -18,7 +18,7 @@ pub mod i2c_bus {
     pub const ADDR_SY6970: u8 = 0x6B;   // 15W Buck Fast Charger & Power Path
     pub const ADDR_QMI8658: u8 = 0x6A;  // 6-Axis IMU (AD0=GND)
     pub const ADDR_SHT40: u8 = 0x44;    // High-Precision Temp & Humidity Sensor
-    pub const ADDR_OPT3001: u8 = 0x45;  // Ambient Light Sensor (ADDR=VDD)
+    pub const ADDR_LTR303: u8 = 0x29;   // LTR-303ALS-01 Ambient Light Sensor (I2C 0x29)
     pub const ADDR_PCF8563: u8 = 0x51;  // Ultra-Low Power Real-Time Clock
     pub const ADDR_ST25DV: u8 = 0x53;   // Dynamic NFC Tag (System EEPROM)
 }

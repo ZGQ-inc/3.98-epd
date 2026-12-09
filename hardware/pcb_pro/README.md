@@ -16,11 +16,13 @@
    - 布局 6 个 1.2mm 镀金测试点：`VBUS`、`3V3`、`BAT`、`BOOT` 及双 `GND`。
 4. **板载 SPI Flash (U12) 3D 模型渲染**：
    - 绑定物理 SOIC-8 3D 模型，元器件实体在全角度 3D 图中均完整渲染。
+5. **环境光传感全面切换 `LTR-303ALS-01` (`C364577`, I2C `0x29`)**：
+   - `U8` 环境光强采用光宝 **`LTR-303ALS-01`**（`C364577`, DFN-6 `2×2mm`, I2C `0x29`, `9,153` 现货 / MOQ=1 / ~¥3.34），PCB 已同步采用 `0.65×0.30` `roundrect` 焊盘并悬空 Pin 2 `NC`。
 
 ## 3. 生产文件
 - PCB: `epd_c6_slimbadge_pro.kicad_pcb`
 - SCH: `epd_c6_slimbadge_pro.kicad_sch`
 - EasyEDA Pro 工程: [`epd_c6_slimbadge_pro.epro2`](epd_c6_slimbadge_pro.epro2)（已补齐 `SW1 MSK12C02` 两颗 `0.85 mm` NPTH 定位孔、全板 `0.30 mm` 免费过孔并排除裸铜测试/直焊盘进 BOM，可直接在嘉立创 EDA 专业版打开领券下单）
-- SMT BOM (嘉立创 SMT): [`BOM_JLCSMT_SlimBadge_C6_pro.csv`](BOM_JLCSMT_SlimBadge_C6_pro.csv)（已升级最高规格 **`ESP32-C6-MINI-1-H8` 8MB/-40~105℃ `C42403058`**，并切换现货 `SHT40-AD1B-R3 C2848306`、基础库 `W25Q128JVSIQ C97521` 与 `2.2Ω C2907006`）
+- SMT BOM (嘉立创 SMT): [`BOM_JLCSMT_SlimBadge_C6_pro.csv`](BOM_JLCSMT_SlimBadge_C6_pro.csv)（已升级 **`ESP32-C6-MINI-1-H8` `C42403058`**，传感器含现货 `SHT40-AD1B-R3 C2848306` + `LTR-303ALS-01 C364577`，基础库 `W25Q128JVSIQ C97521` 与 `2.2Ω C2907006`）
 - SZLCSC BOM (立创配单 / 手焊采购): [`BOM_SZLCSC_SlimBadge_C6_pro.csv`](BOM_SZLCSC_SlimBadge_C6_pro.csv)（UTF-8 BOM 编码，可直接上传立创 BOM 工具零报错全匹配）
 - CPL: [`CPL_JLCSMT_SlimBadge_C6_pro.csv`](CPL_JLCSMT_SlimBadge_C6_pro.csv)

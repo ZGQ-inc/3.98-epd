@@ -46,7 +46,7 @@ fn main() -> anyhow::Result<()> {
     bsp.set_act_led(false)?;
 
     // 5. Probe and report all on-board I2C peripherals:
-    //    SY6970 (0x6B), QMI8658C (0x6A), SHT40 (0x44), OPT3001 (0x45), PCF8563 (0x51), ST25DV04K (0x53)
+    //    SY6970 (0x6B), QMI8658C (0x6A), SHT40 (0x44), LTR-303ALS-01 (0x29), PCF8563 (0x51), ST25DV04K (0x53)
     let scan_report = bsp.scan_and_report_i2c();
     info!("[SYSTEM] I2C Bus Scan completed. {} devices acknowledged.", scan_report.total_devices_found);
 

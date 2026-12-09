@@ -16,7 +16,7 @@ pub struct I2cScanReport {
     pub sy6970_found: bool,
     pub qmi8658_found: bool,
     pub sht40_found: bool,
-    pub opt3001_found: bool,
+    pub ltr303_found: bool,
     pub pcf8563_found: bool,
     pub st25dv_found: bool,
     pub total_devices_found: usize,
@@ -184,14 +184,14 @@ impl<'d> Bsp<'d> {
             if res_sht { "  DETECTED [✓]   " } else { "  NOT DETECTED   " }
         );
 
-        // Check OPT3001
-        let res_opt = self.i2c.write(pins::i2c_bus::ADDR_OPT3001, &[], timeout).is_ok();
-        report.opt3001_found = res_opt;
-        if res_opt { report.total_devices_found += 1; }
+        // Check LTR-303ALS-01
+        let res_als = self.i2c.write(pins::i2c_bus::ADDR_LTR303, &[], timeout).is_ok();
+        report.ltr303_found = res_als;
+        if res_als { report.total_devices_found += 1; }
         println!(
-            "|  0x{:02X}   | OPT3001 Ambient Light Sensor   | {} |",
-            pins::i2c_bus::ADDR_OPT3001,
-            if res_opt { "  DETECTED [✓]   " } else { "  NOT DETECTED   " }
+            "|  0x{:02X}   | LTR-303ALS-01 Light Sensor     | {} |",
+            pins::i2c_bus::ADDR_LTR303,
+            if res_als { "  DETECTED [✓]   " } else { "  NOT DETECTED   " }
         );
 
         // Check PCF8563

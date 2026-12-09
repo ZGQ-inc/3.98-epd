@@ -80,7 +80,7 @@ switch_x =  27.80;   // Top edge slide switch center (PCB X=74.0)
 tf_x     =   8.80;   // Top edge Push-Push TF card slot center (PCB X=55.0)
 sw2_x    = -32.70;   // Top edge Boot/User tactile button center (PCB X=13.5, Y=1.7)
 
-// Front Sensor Capsule Window (Covering U8 OPT3001 & U7 SHT40 at bottom-left)
+// Front Sensor Capsule Window (Covering U8 LTR-303ALS-01 & U7 SHT40 at bottom-left)
 sensor_x = -47.40;   // PCB X = -1.20
 sensor_y = -15.90;   // Midpoint between U8 (Y=-14.60) and U7 (Y=-17.20)
 sensor_l = 7.50;     // Capsule length along Y
@@ -164,7 +164,7 @@ module case_front_0_7glass() {
             linear_extrude(height = epd_d + 0.01)
                 rounded_rect_2d(epd_w, epd_h, epd_r);
 
-        // 4. Aesthetic Sensor Capsule Grille Window on Bottom-Left (OPT3001 & SHT40)
+        // 4. Aesthetic Sensor Capsule Grille Window on Bottom-Left (LTR-303ALS-01 & SHT40)
         translate([sensor_x, sensor_y, -0.1])
             linear_extrude(height = t_front + 0.2)
                 capsule_2d(sensor_w, sensor_l);

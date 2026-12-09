@@ -45,7 +45,7 @@ hardware/
 | [`case_middle_L_frame.stl`](stl/case_middle_L_frame.stl) | `103.0 × 74.0 × 4.0` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | PETG / ABS / 树脂；底面平放，顶部开孔少量树状支撑 |
 | [`case_back_slim.stl`](stl/case_back_slim.stl) | `103.0 × 74.0 × 2.95` | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂；外背面朝下平放 |
 | [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) / [`button_cap_sw2.stl`](stl/button_cap_sw2.stl) | `9.8×3.05×5.14` / `9.9×2.87×3.35` | 0.08 - 0.12 mm | 100% | 无需支撑 | PETG / 高韧性树脂；直接按预设平放方向打印 |
-| [`light_pipe_front_led1.stl`](stl/light_pipe_front_led1.stl) / [`light_pipe_rear_leds.stl`](stl/light_pipe_rear_leds.stl) | `3.2×3.2×1.53` / `4.4×10.8×2.78` | 0.08 - 0.12 mm | 100% (无气隙) | 无需支撑 | **须使用透明 PETG** 打印，卡入对应指示灯位；`OPT3001` 光照窗口为纯下沉斜坡不装导光柱 |
+| [`light_pipe_front_led1.stl`](stl/light_pipe_front_led1.stl) / [`light_pipe_rear_leds.stl`](stl/light_pipe_rear_leds.stl) | `3.2×3.2×1.53` / `4.4×10.8×2.78` | 0.08 - 0.12 mm | 100% (无气隙) | 无需支撑 | **须使用透明 PETG** 打印，卡入对应指示灯位；`LTR-303ALS-01` 光照窗口为纯下沉斜坡不装导光柱 |
 
 > 若打印 **v1 历史分体方案外壳**（`3d_models/v1_legacy/case_front.stl` 等，尺寸 103×74×11mm 搭配 1.5mm 亚克力视窗），可同样采用外表面朝下、0.12–0.16 mm 层高与 100% 填充，按下方 v1 飞线及组装步骤制作。
 
