@@ -55,8 +55,7 @@
 ├── hardware/                 # 全部硬件工程、3D 打印 STL、嘉立创打样与 EDA Pro 导入包
 │   ├── README.md             # 硬件总览、嘉立创打样/省钱下单指南、3D 打印与组装教程
 │   ├── BOM.md                # v2 SlimBadge-C6 物料清单与版本选型索引 (v1 归档见 3d_models/v1_legacy/)
-│   ├── pcb_pro/              # SlimBadge-C6 Pro 旗舰版 KiCad / .epro2 工程、BOM/CPL 与 Gerber 包
-│   ├── pcb_std/              # SlimBadge-C6 Standard 标准版 KiCad 工程、BOM/CPL 与 Gerber 包
+│   ├── pcb_pro/              # SlimBadge-C6 Pro 纯国产全功能旗舰版 KiCad / .epro2 工程、BOM/CPL 与 Gerber 包
 │   ├── pcb_lite/             # SlimBadge-C6 Lite 精简版 KiCad 工程、BOM/CPL 与 Gerber 包
 │   ├── nfc_fpc/              # 独立 2 层 NFC 天线 FPC 软板 KiCad / .epro2 工程、SMT 清单与 Gerber 包
 │   ├── stl/                  # 独立即打水密 STL 目录 (7 个平放 Z>=0 可切片模型)

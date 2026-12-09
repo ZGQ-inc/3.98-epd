@@ -9,9 +9,9 @@
 ```text
 hardware/
 ├── README.md                   # 本指南（目录索引、3D 打印参数、历史 v1 接线及组装）
-├── BOM.md                      # v2 硬件物料清单与 Pro / Std / Lite 差异对照
-├── pcb_pro/                    # SlimBadge-C6 Pro 旗舰顶配版 (4 层主板 + .epro2 + Gerber_PCB_pro.zip)
-├── pcb_std/                    # SlimBadge-C6 Standard 标准版 (国产平替全功能 + Gerber_PCB_std.zip)
+├── BOM.md                      # v2 硬件物料清单与 Pro / Lite 差异对照（已移除 Std 档位）
+├── PCB_TODO.md                 # 下周 PCB 封装/原理图/外壳同步改版精确尺寸清单
+├── pcb_pro/                    # SlimBadge-C6 Pro 纯国产全功能旗舰版 (4 层主板 + .epro2 + Gerber_PCB_pro.zip)
 ├── pcb_lite/                   # SlimBadge-C6 Lite 极致精简版 (裁剪传感/TF/NFC + Gerber_PCB_lite.zip)
 ├── nfc_fpc/                    # 独立 2 层 NFC 天线 FPC 软板 (62.0 × 44.0 × 0.12mm + .epro2 + U_KEY NTAG216)
 ├── stl/                        # 🎯 独立即打 V2.8 水密 STL (平放 Z>=0，共 7 个零件)
@@ -33,7 +33,7 @@ hardware/
 ```
 
 > ⚠️ **关于转接板作废归档说明**：  
-> 原自制 45° FPC 转接排线工程仅完成物理引脚间距转换（0.8mm 转 0.5mm），而 3.98" 四色屏（`SE0398NZ07`）需要高达 +22V / -20V / +15V 物理驱动偏压，普通驱动板无法正常工作。因此自制转接板已归档至 [`fpc_adapter/`](fpc_adapter/)，新版整机推荐使用自带完整高压升压电路的 [`pcb_pro/`](pcb_pro/README.md) / [`pcb_std/`](pcb_std/README.md) / [`pcb_lite/`](pcb_lite/README.md)，分体手焊方案可参考立创开源硬件平台 [@flamj0 的墨水屏 FPC 转接板](https://oshwhub.com/flamj0/mo-shui-ping-fpc-zhuan-jie-ban)。
+> 原自制 45° FPC 转接排线工程仅完成物理引脚间距转换（0.8mm 转 0.5mm），而 3.98" 四色屏（`SE0398NZ07`）需要高达 +22V / -20V / +15V 物理驱动偏压，普通驱动板无法正常工作。因此自制转接板已归档至 [`fpc_adapter/`](fpc_adapter/)，新版整机推荐使用自带完整高压升压电路的 [`pcb_pro/`](pcb_pro/README.md) / [`pcb_lite/`](pcb_lite/README.md)，分体手焊方案可参考立创开源硬件平台 [@flamj0 的墨水屏 FPC 转接板](https://oshwhub.com/flamj0/mo-shui-ping-fpc-zhuan-jie-ban)。
 
 ---
 
@@ -56,19 +56,19 @@ hardware/
 > [!TIP]
 > **用 `.epro2` 领 EDA 优惠券 vs 直接传 Gerber ZIP**
 >
-> 直接上传第三方 KiCad `Gerber_PCB_*.zip` 到嘉立创下单会提示 **`-27（非 EDA 设计文件）`**，无法使用 EDA 免费打样券 / FPC 0 元体验券。目前 **`pcb_pro`** ([`epd_c6_slimbadge_pro.epro2`](pcb_pro/epd_c6_slimbadge_pro.epro2)) 与 **`nfc_fpc`** ([`nfc_antenna_fpc.epro2`](nfc_fpc/nfc_antenna_fpc.epro2)) 已在嘉立创 EDA 专业版工程中完成全量审计与修复，可直接打开并一键领券下单；**`pcb_std` / `pcb_lite`** 可上传 `Gerber_PCB_*.zip` 打样或从各自目录的 KiCad `.zip` 导入。
+> 直接上传第三方 KiCad `Gerber_PCB_*.zip` 到嘉立创下单会提示 **`-27（非 EDA 设计文件）`**，无法使用 EDA 免费打样券 / FPC 0 元体验券。**进度说明**：`BOM_JLCSMT_*.csv` 与 `BOM_SZLCSC_*.csv` 已按纯国产降本方案更新（已移除 `Std`）；下周将按 [`PCB_TODO.md`](PCB_TODO.md) 同步更新 KiCad PCB 封装 (`J_TF1`/`U10`/`U7`/`SW2`) 与外壳槽位，并重新导出最新 `.epro2` 与 `Gerber_PCB_{pro,lite}.zip`。
 
-### 1. 4 层主控板下单参数（`pcb_pro` / `pcb_std` / `pcb_lite`）
+### 1. 4 层主控板下单参数（`pcb_pro` / `pcb_lite`）
 
 | 参数项 | 推荐选项 | 说明 / 省钱避坑 |
 | :--- | :--- | :--- |
-| **EDA 工程 / Gerber** | [`epd_c6_slimbadge_pro.epro2`](pcb_pro/epd_c6_slimbadge_pro.epro2) 或 `Gerber_PCB_{pro,std,lite}.zip` | Pro 版 `.epro2` 已补齐 `SW1 (MSK12C02)` 两颗 `0.85 mm` NPTH 定位孔，并将 `TP1..TP6`、`PAD_BAT1..2`、`J_EPD1` 裸焊盘移出 BOM |
+| **EDA 工程 / Gerber** | [`epd_c6_slimbadge_pro.epro2`](pcb_pro/epd_c6_slimbadge_pro.epro2) 或 `Gerber_PCB_{pro,lite}.zip` | Pro 版 `.epro2` 下周改版重编后同步导出（当前 `.epro2` 仍为改封装前版本，请待下周同步后再下单） |
 | **板子层数 / 尺寸** | **4 层**（`99.0 × 62.0 mm`） | 满足 `< 100×100 mm` 4 层免费券尺寸上限；层序 `F.Cu / In1.Cu(GND) / In2.Cu(PWR) / B.Cu` |
 | **层压顺序 / 结构** | **我的文件中已有层压顺序** · **`JLC04081H-7628 (免费)`** | 免费 `0.8 mm` 板厚阻抗层压结构 |
 | **成品板厚** | **`0.8 mm`** | ⚠️ 必须选 `0.8 mm` 以匹配 V2.8 超薄中框装配公差 |
-| **最小孔径 / 外径** | **`0.3mm (免费) (外径 0.4/0.45)`** | V2.8 全系列 (`Pro/Std/Lite`) 过孔已统一升级为 `0.30 mm` 钻孔（`0.55 mm` 外径）；⚠️ **切勿误选 `0.25mm`**，否则系统会强制加收高难度工艺费与「四线低阻全部测试」费 |
+| **最小孔径 / 外径** | **`0.3mm (免费) (外径 0.4/0.45)`** | V2.8 全系列 (`Pro/Lite`) 过孔已统一升级为 `0.30 mm` 钻孔（`0.55 mm` 外径）；⚠️ **切勿误选 `0.25mm`**，否则系统会强制加收高难度工艺费与「四线低阻全部测试」费 |
 | **焊盘喷镀** | **`无铅 OSP (免费)`** / **`有铅喷锡 (免费)`** / **`沉金 (ENIG)`** | `无铅 OSP (免费)` 最省钱；因主板边缘带 `J_EPD1` 0.8mm 24P 屏幕焊接金手指，若配合 `.epro2` + EDA 沉金优惠券则推荐 `沉金 (ENIG)`（防氧化、更易平整回流焊） |
-| **SMT 贴片** | 对应版本 `BOM_JLCSMT_*.csv` + `CPL_JLCSMT_*.csv` | 推荐使用 `Pro` 或国产高性价比 `Std`（含全部功能且物料更便宜） |
+| **SMT 贴片** | 对应版本 `BOM_JLCSMT_*.csv` + `CPL_JLCSMT_*.csv` | 推荐使用 **Pro**（已全面采用低成本纯国产核心器件与 Push-Push TF 卡座） |
 
 ### 2. 2 层 NFC 天线 FPC 下单参数（`nfc_fpc/nfc_antenna_fpc.epro2`）
 

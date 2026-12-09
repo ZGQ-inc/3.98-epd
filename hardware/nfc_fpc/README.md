@@ -1,6 +1,6 @@
 # 3.98" NFC 天线柔性软板 (`hardware/nfc_fpc`)
 
-本目录存放 **3.98-EPD SlimBadge C6** 使用的独立 2 层聚酰亚胺（Polyimide）NFC 天线软板工程与贴片生产文件，兼容 **Pro** 与 **Std** 主板上的 `J_NFC1` 接口（Lite 版已裁剪 NFC 相关电路）。
+本目录存放 **3.98-EPD SlimBadge C6** 使用的独立 2 层聚酰亚胺（Polyimide）NFC 天线软板工程与贴片生产文件，适配 **Pro** 主板上的 `J_NFC1` 接口（Lite 版已裁剪 NFC 相关电路）。
 
 ---
 
