@@ -21,6 +21,6 @@
 - PCB: `epd_c6_slimbadge_pro.kicad_pcb`
 - SCH: `epd_c6_slimbadge_pro.kicad_sch`
 - EasyEDA Pro 工程: [`epd_c6_slimbadge_pro.epro2`](epd_c6_slimbadge_pro.epro2)（已补齐 `SW1 MSK12C02` 两颗 `0.85 mm` NPTH 定位孔、全板 `0.30 mm` 免费过孔并排除裸铜测试/直焊盘进 BOM，可直接在嘉立创 EDA 专业版打开领券下单）
-- SMT BOM (嘉立创 SMT): [`BOM_JLCSMT_SlimBadge_C6_pro.csv`](BOM_JLCSMT_SlimBadge_C6_pro.csv)（已切换现货 `SHT40-AD1B-R3 C2848306`、基础库 `W25Q128JVSIQ C97521` 与 `2.2Ω C2907006`）
+- SMT BOM (嘉立创 SMT): [`BOM_JLCSMT_SlimBadge_C6_pro.csv`](BOM_JLCSMT_SlimBadge_C6_pro.csv)（已升级最高规格 **`ESP32-C6-MINI-1-H8` 8MB/-40~105℃ `C42403058`**，并切换现货 `SHT40-AD1B-R3 C2848306`、基础库 `W25Q128JVSIQ C97521` 与 `2.2Ω C2907006`）
 - SZLCSC BOM (立创配单 / 手焊采购): [`BOM_SZLCSC_SlimBadge_C6_pro.csv`](BOM_SZLCSC_SlimBadge_C6_pro.csv)（UTF-8 BOM 编码，可直接上传立创 BOM 工具零报错全匹配）
 - CPL: [`CPL_JLCSMT_SlimBadge_C6_pro.csv`](CPL_JLCSMT_SlimBadge_C6_pro.csv)
