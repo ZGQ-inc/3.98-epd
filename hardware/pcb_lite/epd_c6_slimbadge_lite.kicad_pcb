@@ -5826,7 +5826,7 @@
 				)
 			)
 		)
-		(property "Value" "ESP32-C6-MINI-1-N4"
+		(property "Value" "ESP32-C6-MINI-1-H4"
 			(at 0 6.9 270)
 			(layer "F.Fab")
 			(uuid "7fbcefc8-996d-45e1-bdb9-f2606bd9a3bc")
@@ -5861,7 +5861,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5736265"
+		(property "LCSC" "C6553337"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

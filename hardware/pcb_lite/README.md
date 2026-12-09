@@ -21,8 +21,8 @@
      - `TP4`: GND (地)
      - `TP5`: BAT (电池端电压)
      - `TP6`: BOOT / GPIO9 (调试引导)
-4. **精简传感器与 Flash（DNP 不贴片）**：
-   - `BOM_JLCSMT_SlimBadge_C6_lite.csv` 与 `BOM_SZLCSC_SlimBadge_C6_lite.csv` 已裁剪 `U6~U10`、`U12`、`Y1`、`J_NFC1` 与 `J_TF1`，`R12 (2.2Ω)` 已更新为立创现货富捷 `C2907006`。
+4. **主控与精简传感器配置（DNP 不贴片）**：
+   - `U1` 主控模组已选用宽温版 `ESP32-C6-MINI-1-H4`（`4MB / -40~105℃`, `C6553337`，可与 `-N4` `C5736265` 互换）；`BOM_JLCSMT_SlimBadge_C6_lite.csv` 与 `BOM_SZLCSC_SlimBadge_C6_lite.csv` 已裁剪 `U6~U10`、`U12`、`Y1`、`J_NFC1` 与 `J_TF1`，`R12 (2.2Ω)` 已更新为立创现货富捷 `C2907006`。
 
 ## 3. 生产文件
 - PCB: [`epd_c6_slimbadge_lite.kicad_pcb`](epd_c6_slimbadge_lite.kicad_pcb)
