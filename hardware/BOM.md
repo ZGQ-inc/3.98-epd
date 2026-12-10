@@ -2,6 +2,7 @@
 
 > **当前主线版本**: **SlimBadge-C6 v2 (`pcb_pro` / `pcb_lite` + V2.8 超薄三明治外壳 · 已移除 `Std` 档位)**<br>
 > **历史 v1 参考**: 分体式 ESP32-C3 SuperMini + TP4056 + 45° 转接板方案已归档至 [`3d_models/v1_legacy/BOM_v1.md`](3d_models/v1_legacy/BOM_v1.md)<br>
+> 💰 **成本参考**：顶配 (`Pro`) 单套/整单采购价格与 MOQ 明细详见 [`PRICE_REFERENCE.md`](PRICE_REFERENCE.md)。<br>
 > ⚠️ **进度提示**：`BOM_JLCSMT_*.csv` 与 `BOM_SZLCSC_*.csv` 已更新为纯国产低成本料号；下周将按 [`PCB_TODO.md`](PCB_TODO.md) 同步重构 PCB 新封装 (`JBL-102316832`、`FSV8023`、`CHT40MEMS`、`TSC4A`) 及中框 TF/按键开口。
 
 ---

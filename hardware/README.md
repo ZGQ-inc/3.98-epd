@@ -10,6 +10,7 @@
 hardware/
 ├── README.md                   # 本指南（目录索引、3D 打印参数、历史 v1 接线及组装）
 ├── BOM.md                      # v2 硬件物料清单与 Pro / Lite 差异对照（已移除 Std 档位）
+├── PRICE_REFERENCE.md          # 顶配 (Pro) 硬件成本与单套采购参考价格 (含逐行 BOM 报价)
 ├── PCB_TODO.md                 # 下周 PCB 封装/原理图/外壳同步改版精确尺寸清单
 ├── pcb_pro/                    # SlimBadge-C6 Pro 纯国产全功能旗舰版 (4 层主板 + .epro2 + Gerber_PCB_pro.zip)
 ├── pcb_lite/                   # SlimBadge-C6 Lite 极致精简版 (裁剪传感/TF/NFC + Gerber_PCB_lite.zip)

@@ -55,6 +55,8 @@
 ├── hardware/                 # 全部硬件工程、3D 打印 STL、嘉立创打样与 EDA Pro 导入包
 │   ├── README.md             # 硬件总览、嘉立创打样/省钱下单指南、3D 打印与组装教程
 │   ├── BOM.md                # v2 SlimBadge-C6 物料清单与版本选型索引 (v1 归档见 3d_models/v1_legacy/)
+│   ├── PRICE_REFERENCE.md    # 顶配 (Pro) 单套硬件成本与立创/淘宝逐行报价参考
+│   ├── PCB_TODO.md           # 下周 PCB 封装/原理图/外壳改版规格书核对清单
 │   ├── pcb_pro/              # SlimBadge-C6 Pro 纯国产全功能旗舰版 KiCad / .epro2 工程、BOM/CPL 与 Gerber 包
 │   ├── pcb_lite/             # SlimBadge-C6 Lite 精简版 KiCad 工程、BOM/CPL 与 Gerber 包
 │   ├── nfc_fpc/              # 独立 2 层 NFC 天线 FPC 软板 KiCad / .epro2 工程、SMT 清单与 Gerber 包
@@ -105,7 +107,7 @@
 
 关于器件的具体选型背景（**20~25 元华为生态四色墨水屏手机壳尾货捡漏实录**、高压驱动电压避坑、**663032 750mAh 锂电池**选型、**三明治 8 颗 M2 铜螺母锁固**及 NTAG216 智能名片细节），请直接参阅独立的硬件物料清单文档：
 
-👉 **[硬件物料README](hardware/README.md)**
+👉 **[硬件物料README](hardware/README.md)** · **[BOM 选型清单 (`hardware/BOM.md`)](hardware/BOM.md)** · **[顶配 (`Pro`) 单套价格参考 (`hardware/PRICE_REFERENCE.md`)](hardware/PRICE_REFERENCE.md)**
 
 ---
 
