@@ -78,7 +78,7 @@ hardware/
 
 | 参数项 | 推荐选项 | 说明 / 省钱避坑 |
 | :--- | :--- | :--- |
-| **EDA 导入包 / Gerber** | [`eda_pro/nfc_antenna_fpc_EasyEDA_Pro_Import.zip`](eda_pro/nfc_antenna_fpc_EasyEDA_Pro_Import.zip) 或 [`Gerber_NFC_FPC.zip`](nfc_fpc/Gerber_NFC_FPC.zip) | **旧 `nfc_antenna_fpc.epro2`（2026-12-09）含已淘汰的 `U_KEY` 双线圈，切勿下单**；新版为 `NT3H2111` 单线圈无源 FPC（0 贴片，Clean 10 文件 Gerber，`DRC 0/0/0`） |
+| **EDA 工程 / Gerber** | [`nfc_fpc/nfc_antenna_fpc.epro2`](nfc_fpc/nfc_antenna_fpc.epro2) 或 [`eda_pro/nfc_antenna_fpc_EasyEDA_Pro_Import.zip`](eda_pro/nfc_antenna_fpc_EasyEDA_Pro_Import.zip) 或 [`Gerber_NFC_FPC.zip`](nfc_fpc/Gerber_NFC_FPC.zip) | **推荐使用最新 `.epro2`（2026-12-16）**：已为 `NT3H2111` 单线圈无源 FPC 并内置 **`Top Stiffener Layer` `0.20 mm PI` 补强**（与 `B.Cu` 金手指异面），0 贴片，Clean 10 文件 Gerber，`DRC 0/0/0` |
 | **工艺 / 层数 / 数量** | **FPC 软板 · 2 层 · `5 片`** | ⚠️ **务必选 `5 片`**：选 `20 片` 会失去免费体验券资格并产生百元以上喷镀与板费；导入专业版选 `5 片` 可叠加 **`FPC 1-2 层 5 片 0 元体验券 / 免费券`** |
 | **基材 / 板厚 / 铜厚** | **Polyimide · `0.12 mm` · `1/3 oz`** | 叠层 `0.018 + 0.084 + 0.018 = 0.120 mm`；`1/3 oz` 为免费常规铜厚 |
 | **覆盖膜颜色** | **黄色 (Amber)** 或黑色 PI | 仅开窗露出 Bottom 侧 4P 金手指（`Pin 1-2: AC0 / 3-4: AC1`） |

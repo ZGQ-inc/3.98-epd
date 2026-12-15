@@ -26,7 +26,7 @@
 ## 3. 生产文件
 - KiCad 10 工程: [`epd_c6_slimbadge_pro.kicad_pcb`](epd_c6_slimbadge_pro.kicad_pcb) · [`epd_c6_slimbadge_pro.kicad_sch`](epd_c6_slimbadge_pro.kicad_sch) · [`epd_c6_slimbadge_pro.kicad_pro`](epd_c6_slimbadge_pro.kicad_pro)
 - Gerber 生产包: [`Gerber_PCB_pro.zip`](Gerber_PCB_pro.zip)（14 文件完整 Gerber + 钻孔）
-- EasyEDA Pro 导入包: [`../eda_pro/epd_c6_slimbadge_pro_EasyEDA_Pro_Import.zip`](../eda_pro/epd_c6_slimbadge_pro_EasyEDA_Pro_Import.zip)（KiCad 8 清洗兼容包，立创导入 **`SCH ERC=0 / DRC Unconn=0, Errors=0`**；**领券打样请使用本压缩包**，旧 [`epd_c6_slimbadge_pro.epro2`](epd_c6_slimbadge_pro.epro2) 为 `2026-12-10` 档案，切勿用于下单）
+- EasyEDA Pro 直开工程: [`epd_c6_slimbadge_pro.epro2`](epd_c6_slimbadge_pro.epro2)（2026-12-16 新版：已同步最新背面丝印并完成 4 层铺铜重建，天线禁布区零侵入，可直接领券下单）；KiCad-8 兼容导入包见 [`../eda_pro/epd_c6_slimbadge_pro_EasyEDA_Pro_Import.zip`](../eda_pro/epd_c6_slimbadge_pro_EasyEDA_Pro_Import.zip)（**`SCH ERC=0 / DRC Unconn=0, Errors=0`**）
 - SMT BOM (嘉立创 SMT): [`BOM_JLCSMT_SlimBadge_C6_pro.csv`](BOM_JLCSMT_SlimBadge_C6_pro.csv)（49 行 / 120 颗，下单时请跳过手焊 `M1`）
 - SZLCSC BOM (立创配单 / 手焊采购): [`BOM_SZLCSC_SlimBadge_C6_pro.csv`](BOM_SZLCSC_SlimBadge_C6_pro.csv)（UTF-8 with BOM 编码）
 - CPL: [`CPL_JLCSMT_SlimBadge_C6_pro.csv`](CPL_JLCSMT_SlimBadge_C6_pro.csv)（119 颗贴片坐标）

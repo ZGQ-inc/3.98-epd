@@ -23,7 +23,7 @@
 | :--- | :--- |
 | [`nfc_antenna_fpc.kicad_pcb`](nfc_antenna_fpc.kicad_pcb) / [`.kicad_pro`](nfc_antenna_fpc.kicad_pro) | KiCad 10 (`20260206`) FPC 工程文件（`Polyimide` 基材） |
 | [`../eda_pro/nfc_antenna_fpc_EasyEDA_Pro_Import.zip`](../eda_pro/nfc_antenna_fpc_EasyEDA_Pro_Import.zip) | **嘉立创 EDA 专业版 KiCad-8 导入包（领免费券推荐）**：`DRC Unconn=0, Errors=0`；导入后请把 `User.1` 尾部 `2.50 × 3.50 mm` 补强设为 `Top Stiffener Layer (0.20mm PI)` 并确认 `Polyimide 0.12mm` |
-| [`nfc_antenna_fpc.epro2`](nfc_antenna_fpc.epro2) | ⚠️ **旧版档案（2026-12-09）**：含已淘汰的 `U_KEY` 双线圈旧设计，**切勿直接用于下单** |
+| [`nfc_antenna_fpc.epro2`](nfc_antenna_fpc.epro2) | ✅ **最新直开工程（2026-12-16）**：已配置 `0.12 mm` Polyimide 双层与 **`Top Stiffener Layer` `0.20 mm PI` 补强**（与 `B.Cu` 金手指异面），可直接打开领券下单 |
 | [`BOM_JLCSMT_NFC_FPC.csv`](BOM_JLCSMT_NFC_FPC.csv) / [`CPL_JLCSMT_NFC_FPC.csv`](CPL_JLCSMT_NFC_FPC.csv) | 空表头（**0 SMT 贴片物料**，纯无源天线） |
 | [`Gerber_NFC_FPC.zip`](Gerber_NFC_FPC.zip) / [`gerber/`](gerber/) | 纯净 10 文件下单 Gerber、钻孔与 PI 补强层（已清理旧版 `Paste`/`Fab` 残留） |
 
