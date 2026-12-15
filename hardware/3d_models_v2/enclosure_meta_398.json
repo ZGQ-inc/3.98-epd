@@ -1,0 +1,202 @@
+{
+  "name": "3.98epd_SlimBadge_C6",
+  "pcb_step": "C:\\Users\\ZGQ\\.gemini\\antigravity\\brain\\9ae0bf93-9008-410c-9c5b-cd056f9ca71a\\scratch\\pcb_398_pro.step",
+  "pcb_transform": {
+    "tx": -47.6,
+    "ty": 34.1,
+    "tz": 2.3,
+    "rot_y": 0
+  },
+  "total_size": [
+    103.0,
+    74.0,
+    7.449999999999999
+  ],
+  "parts": [
+    "case_front_0.7glass",
+    "case_middle_L_frame",
+    "case_back_slim",
+    "switch_cap_slim",
+    "button_cap_sw2",
+    "button_cap_sw3",
+    "lanyard_pin",
+    "light_pipe_front_led1",
+    "light_pipe_rear_leds"
+  ],
+  "fps_key": {
+    "J1": {
+      "ref": "J1",
+      "val": "TYPE-C16PIN",
+      "layer": "F.Cu",
+      "pcb_x": 26.0,
+      "pcb_y": 2.4,
+      "rot": 180.0,
+      "cx": -21.6,
+      "cy": 31.700000000000003
+    },
+    "J2": {
+      "ref": "J2",
+      "val": "GT-A1002WRS-102SBT01",
+      "layer": "F.Cu",
+      "pcb_x": 4.5,
+      "pcb_y": 7.0,
+      "rot": 0.0,
+      "cx": -43.1,
+      "cy": 27.1
+    },
+    "J_TF1": {
+      "ref": "J_TF1",
+      "val": "JBL-102316832",
+      "layer": "F.Cu",
+      "pcb_x": 55.0,
+      "pcb_y": 7.65,
+      "rot": 180.0,
+      "cx": 7.399999999999999,
+      "cy": 26.450000000000003
+    },
+    "SW1": {
+      "ref": "SW1",
+      "val": "MSK12C02",
+      "layer": "F.Cu",
+      "pcb_x": 74.0,
+      "pcb_y": 2.05,
+      "rot": 180.0,
+      "cx": 26.4,
+      "cy": 32.050000000000004
+    },
+    "SW2": {
+      "ref": "SW2",
+      "val": "TSC4A",
+      "layer": "F.Cu",
+      "pcb_x": 13.5,
+      "pcb_y": 1.65,
+      "rot": 180.0,
+      "cx": -34.1,
+      "cy": 32.45
+    },
+    "SW3": {
+      "ref": "SW3",
+      "val": "TSC4A",
+      "layer": "F.Cu",
+      "pcb_x": 41.8,
+      "pcb_y": 1.65,
+      "rot": 180.0,
+      "cx": -5.800000000000004,
+      "cy": 32.45
+    },
+    "SW4": {
+      "ref": "SW4",
+      "val": "GT-TC024S-H0060-L1",
+      "layer": "F.Cu",
+      "pcb_x": 7.1,
+      "pcb_y": 60.0,
+      "rot": 0.0,
+      "cx": -40.5,
+      "cy": -25.9
+    },
+    "BZ1": {
+      "ref": "BZ1",
+      "val": "MLT-5020",
+      "layer": "F.Cu",
+      "pcb_x": 3.2,
+      "pcb_y": 56.2,
+      "rot": 0.0,
+      "cx": -44.4,
+      "cy": -22.1,
+      "body_cx": -44.4,
+      "body_cy": -20.800000000000004
+    },
+    "M1": {
+      "ref": "M1",
+      "val": "LCM0720A3134F",
+      "layer": "F.Cu",
+      "pcb_x": 10.8,
+      "pcb_y": 5.7,
+      "rot": 0.0,
+      "cx": -36.8,
+      "cy": 28.400000000000002,
+      "body_cx": -36.8,
+      "body_cy": 23.900000000000002
+    },
+    "LED1": {
+      "ref": "LED1",
+      "val": "SK6805-EC15",
+      "layer": "B.Cu",
+      "pcb_x": -1.2,
+      "pcb_y": 19.3,
+      "rot": 180.0,
+      "cx": -48.800000000000004,
+      "cy": 14.8
+    },
+    "LED2": {
+      "ref": "LED2",
+      "val": "GL0603UR01",
+      "layer": "F.Cu",
+      "pcb_x": 33.7,
+      "pcb_y": 3.8,
+      "rot": 90.0,
+      "cx": -13.899999999999999,
+      "cy": 30.3
+    },
+    "LED3": {
+      "ref": "LED3",
+      "val": "NCD0603G1",
+      "layer": "F.Cu",
+      "pcb_x": 35.3,
+      "pcb_y": 3.8,
+      "rot": 90.0,
+      "cx": -12.300000000000004,
+      "cy": 30.3
+    },
+    "LED4": {
+      "ref": "LED4",
+      "val": "NCD0603W1",
+      "layer": "F.Cu",
+      "pcb_x": 36.9,
+      "pcb_y": 3.8,
+      "rot": 90.0,
+      "cx": -10.700000000000003,
+      "cy": 30.3
+    },
+    "LED5": {
+      "ref": "LED5",
+      "val": "NCD0603B1",
+      "layer": "F.Cu",
+      "pcb_x": 38.5,
+      "pcb_y": 3.8,
+      "rot": 90.0,
+      "cx": -9.100000000000001,
+      "cy": 30.3
+    },
+    "U7": {
+      "ref": "U7",
+      "val": "CHT40MEMS",
+      "layer": "B.Cu",
+      "pcb_x": -1.2,
+      "pcb_y": 52.0,
+      "rot": 180.0,
+      "cx": -48.800000000000004,
+      "cy": -17.9
+    },
+    "U8": {
+      "ref": "U8",
+      "val": "LTR-303ALS-01",
+      "layer": "B.Cu",
+      "pcb_x": -1.2,
+      "pcb_y": 49.4,
+      "rot": 0.0,
+      "cx": -48.800000000000004,
+      "cy": -15.299999999999997
+    },
+    "U1": {
+      "ref": "U1",
+      "val": "ESP32-C6-MINI-1-H8",
+      "layer": "F.Cu",
+      "pcb_x": 86.0,
+      "pcb_y": 8.0,
+      "rot": -90.0,
+      "cx": 38.4,
+      "cy": 26.1
+    }
+  }
+}

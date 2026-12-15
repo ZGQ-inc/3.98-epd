@@ -39,7 +39,7 @@ hardware/
 
 ## 🖨️ V3.2 主线外壳 3D 打印参数推荐 ([`hardware/stl/`](stl/) · 共 9 件)
 
-> 整机装配总尺寸 **`103.0 × 74.0 × 7.00 mm`**（前框 `1.60` + 中框 `4.40` + 后盖板厚 `1.00 mm`）；全 18 份装配/平放 STL 经 OpenCASCADE 实测 `watertight = True`，且与 PCB、电池及全部 17 颗器件 3D STEP 模型零碰撞。
+> 整机装配总尺寸 **`103.0 × 74.0 × 7.45 mm`**（前框 `1.60` + 中框 `4.85` + 后盖 `1.00 mm`，由 [`scripts/build_enclosure_398_b123d.py`](scripts/build_enclosure_398_b123d.py) 直接读取 `.kicad_pcb` 参数化生成）；全 9 份水密 STL 与 STEP 经 `325` 个真实 KiCad PCB 实体 + `M1` + 电池 + 玻璃实测 **0 碰撞**（成品/透视/剖面/爆炸图见 [`renders/enclosure_b123d_*.png`](renders/)）。
 
 | 打印部件 | 平放尺寸 (`X × Y × Z mm`) | 推荐层高 | 填充率 | 支撑设置 | 推荐材料与打印方向 |
 | :--- | :---: | :---: | :---: | :---: | :--- |
