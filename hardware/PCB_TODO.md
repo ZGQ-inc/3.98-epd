@@ -5,7 +5,9 @@
 
 ---
 
-## 1. 已完成封装重构、电路连线与外壳联动核对（✅ 全部完成）
+> **说明**：第 1~3 节为早期 Rev 2.2 改版记录（其中 `FSV8023`、`SK-3390A-L0`、`GSC4317YA`、`U_KEY` 随后已在第 4 节最终替换为 `NT3H2111W0FHKH`、`MSK12C02`、`MLT-5020` 与无源单线圈 FPC，请以第 4 节为准）。
+
+## 1. 早期封装重构、电路连线与外壳联动核对（✅ 已完成并由第 4 节迭代定稿）
 
 | 位号 | 改版选型 | 实际落地参数与验证记录 | 状态 |
 | :--- | :--- | :--- | :---: |
@@ -65,12 +67,13 @@
   - `QMI8658A` (`C3021082`)：修正为 QST 原厂 4+3+4+3 **`Bosch_LGA-14_3x2.5mm_P0.5mm`** 与 3D 模型，`SA0=GND → 0x6B`，`Pin 10=VCC_3V3`, `Pin 11=NC`。
   - `R5` 由 `1kΩ` 改为 **`100kΩ (C25741)`** 以消除深睡关闭 `Q_SD` 时 TF 卡 `DAT0` 寄生漏电；同步修正 `src/c6/src/{pins.rs,power/sy6970.rs,main.rs,bsp.rs}` 地址与注释。
 - [x] **FreeRouting（6 线程）收敛 + `Pro` / `Lite` 双板全绿**：`epd_c6_slimbadge_pro.kicad_pcb` 与克隆布线后的 `epd_c6_slimbadge_lite.kicad_pcb` 均实测 **`DRC Violations=0 / Parity=0 / Unconnected=0 / ERC Errors=0`**，`M+`/`M-` 与 `TP1..TP8` 丝印清晰无碰撞，各生成 14 文件 Gerber。
+- [x] **全工况网表级电气逻辑仿真**：解析 `pro`/`lite` `.kicad_pcb` 全网表，确认 7 颗 I²C 器件地址唯一零冲突（`0x29/0x44/0x51/0x55/0x5B/0x6A/0x6B`）、`Q_CHG_EN/INV/DIS/STAT_INV` 关机充/满与开机静音逻辑、`D_RTC` `VDD_RTC` 切换、`D2` 唤醒隔离、`D_BZ`/`D_MOT` 续流极性、`U11` `P1_0..P1_5` 与 `pins.rs` 1:1 对齐、USB CC `5.1kΩ` 下拉及 `TH1` DNP 约束全部通过。
 - [x] **EasyEDA Pro KiCad-8 导入包、BOM/CPL 与全套文档同步**：已更新 `eda_pro/` 下 3 个导入包（`pro`/`lite`/`nfc_fpc`，全部 `ERC=0 / DRC Unconn=0, Errors=0`）、对齐 `BOM_SZLCSC` / `BOM_JLCSMT` / `CPL`（`Pro: 49/120, CPL 119`；`Lite: 36/83, CPL 83`；`NFC FPC: 0 SMT`）并更新 README/BOM/PRICE_REFERENCE。
 
 ---
 
 ## 5. 实物打样与装机后待人工验证项（实物收到后执行）
 
-- [ ] **3D 打印装机公差**：实测 V3.2 `case_front/middle/back` 0.55mm 倒角握持手感、`0.7mm` 玻璃嵌入、`SK-3390A-L0` 1mm 推钮行程、`TSC4A` 侧键回弹与右侧 `lanyard_pin` 锁紧强度。
+- [ ] **3D 打印装机公差**：实测 V3.2 `case_front/middle/back` 0.55mm 倒角握持手感、`0.7mm` 玻璃嵌入、`MSK12C02`（`1.0–1.5mm` 拨柄公差）推钮行程、`TSC4A` 侧键回弹、`MLT-5020` 背面声孔对齐与右侧 `lanyard_pin` 锁紧强度。
 - [ ] **MagSafe 磁吸与 NFC 抗金属调谐**：实装 `45×53×0.5mm` 磁环 + `16×6mm` 定位条测试吸附手机摄像头避让，以及在 NFC FPC 背面贴 `0.10mm` 铁氧体吸波片后 `13.56MHz` 读卡谐振与灵敏度。
 - [ ] **实板电气测验**：检查 `SW1=OFF` 下 `SY6970` 充电电流与红/绿指示自动切换、`BAV70` 关机 `VDD_RTC` 漏电流、`AW9523B` 关断外设后的整机深睡静态功耗、`BZ1` 蜂鸣音量及 4 色墨水屏刷新显示。
