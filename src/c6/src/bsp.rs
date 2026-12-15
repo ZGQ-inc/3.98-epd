@@ -1,5 +1,5 @@
 // src/bsp.rs — Project SlimBadge C6 Board Support Package (BSP)
-// Target MCU: ESP32-C6 (ESP32-C6-MINI-1-N4)
+// Target MCU: ESP32-C6 (ESP32-C6-MINI-1-H8)
 // Standardized hardware definitions, I2C bus management, and GPIO control.
 
 use esp_idf_hal::gpio::{Input, Output, PinDriver, Pull};
@@ -164,22 +164,22 @@ impl<'d> Bsp<'d> {
             if res_sy { "  DETECTED [✓]   " } else { "  NOT DETECTED   " }
         );
 
-        // Check QMI8658
+        // Check QMI8658A (0x6B, SA0=GND)
         let res_imu = self.i2c.write(pins::i2c_bus::ADDR_QMI8658, &[], timeout).is_ok();
         report.qmi8658_found = res_imu;
         if res_imu { report.total_devices_found += 1; }
         println!(
-            "|  0x{:02X}   | QMI8658C 6-Axis Motion IMU     | {} |",
+            "|  0x{:02X}   | QMI8658A 6-Axis Motion IMU     | {} |",
             pins::i2c_bus::ADDR_QMI8658,
             if res_imu { "  DETECTED [✓]   " } else { "  NOT DETECTED   " }
         );
 
-        // Check SHT40
+        // Check CHT40MEMS (SHT40-compatible 0x44)
         let res_sht = self.i2c.write(pins::i2c_bus::ADDR_SHT40, &[], timeout).is_ok();
         report.sht40_found = res_sht;
         if res_sht { report.total_devices_found += 1; }
         println!(
-            "|  0x{:02X}   | SHT40 Temp & Humidity Sensor   | {} |",
+            "|  0x{:02X}   | CHT40MEMS Temp & Humidity      | {} |",
             pins::i2c_bus::ADDR_SHT40,
             if res_sht { "  DETECTED [✓]   " } else { "  NOT DETECTED   " }
         );
@@ -194,23 +194,23 @@ impl<'d> Bsp<'d> {
             if res_als { "  DETECTED [✓]   " } else { "  NOT DETECTED   " }
         );
 
-        // Check PCF8563
+        // Check BM8563EHA (PCF8563-compatible 0x51)
         let res_rtc = self.i2c.write(pins::i2c_bus::ADDR_PCF8563, &[], timeout).is_ok();
         report.pcf8563_found = res_rtc;
         if res_rtc { report.total_devices_found += 1; }
         println!(
-            "|  0x{:02X}   | PCF8563 Ultra-Low Power RTC    | {} |",
+            "|  0x{:02X}   | BM8563EHA Ultra-Low Power RTC  | {} |",
             pins::i2c_bus::ADDR_PCF8563,
             if res_rtc { "  DETECTED [✓]   " } else { "  NOT DETECTED   " }
         );
 
-        // Check ST25DV
-        let res_nfc = self.i2c.write(pins::i2c_bus::ADDR_ST25DV, &[], timeout).is_ok();
+        // Check NT3H2111W0FHKH (0x55)
+        let res_nfc = self.i2c.write(pins::i2c_bus::ADDR_NT3H2111, &[], timeout).is_ok();
         report.st25dv_found = res_nfc;
         if res_nfc { report.total_devices_found += 1; }
         println!(
-            "|  0x{:02X}   | ST25DV04K Dynamic NFC Tag      | {} |",
-            pins::i2c_bus::ADDR_ST25DV,
+            "|  0x{:02X}   | NT3H2111W0FHKH Dynamic NFC Tag | {} |",
+            pins::i2c_bus::ADDR_NT3H2111,
             if res_nfc { "  DETECTED [✓]   " } else { "  NOT DETECTED   " }
         );
 

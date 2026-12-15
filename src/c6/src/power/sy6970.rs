@@ -3,7 +3,7 @@
 
 use embedded_hal::blocking::i2c::{Write, WriteRead};
 
-pub const SY6970_I2C_ADDR: u8 = 0x6B;
+pub const SY6970_I2C_ADDR: u8 = 0x6A;
 
 // Key Registers
 pub const REG_INPUT_CURRENT_LIMIT: u8 = 0x00;

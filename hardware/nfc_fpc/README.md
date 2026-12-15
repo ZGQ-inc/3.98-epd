@@ -1,15 +1,19 @@
 # 3.98" NFC 天线柔性软板 (`hardware/nfc_fpc`)
 
-本目录存放 **3.98-EPD SlimBadge C6** 使用的独立 2 层聚酰亚胺（Polyimide）NFC 天线软板工程与贴片生产文件，适配 **Pro** 主板上的 `J_NFC1` 接口（Lite 版已裁剪 NFC 相关电路）。
+本目录存放 **3.98-EPD SlimBadge C6** 使用的独立 2 层聚酰亚胺（Polyimide）13.56 MHz 无源 NFC 天线软板工程与打板文件，接入 **Pro** 主板上的 `J_NFC1`（`F0504-H-04-10G-R`, `C510961`, 0.5 mm 4P 下接翻盖座），配合主板 **`U10` (`NT3H2111W0FHKH`, `C710403`, 内置 `Ci = 50 pF`)** 工作；Lite 版已裁剪 NFC 相关电路。
+
+> **架构说明（Rev 2.7）**：`NT3H2111W0FHKH` 原生支持关机状态 ISO 14443-A（NFC Forum Type 2）无源直读，**已彻底取消旧版外置 `U_KEY`（NTAG216/213）芯片及第二层钥匙线圈**；本软板为 **0 贴片物料（纯无源线圈）**。
 
 ---
 
 ## 📐 关键规格
 
-- **尺寸**：`62.0 × 44.0 mm`
-- **层数与厚度**：2 层 FPC（`F.Cu` / `B.Cu`），基材厚 **`0.12 mm`**，金手指端背面带 **`0.20 mm`** PI 补强（`Stiffener`）
-- **接口**：`J_COIL` — `0.5 mm` 间距 4-Pin 金手指排线尾（接入主板 `J_NFC1`）
-- **板载芯片**：`U_KEY` — **NTAG216** (`DFN-2 1.2×0.8mm`；**注意**：立创通用 SMT 库无直配 2-Pin DFN 封装，原 `C2836262` 为误填 IMU 料号已从 BOM 清除，打样 SMT 时请勿贴或自备对应 DFN-2 芯片)，用于手机贴近碰一碰快速识别与扩展双天线功能
+- **尺寸**：主体 **`62.0 × 38.0 mm`**（含底部 `6.0 mm` 插接排线尾总高 `44.0 mm`，颈部 `R1.0` 防撕裂圆角）
+- **线圈参数**：`B.Cu` 单面 5 匝平面矩形螺旋（`56.0 × 32.0 mm`，线宽 `0.40 mm` / 线距 `0.40 mm` / 节距 `0.80 mm`）+ `F.Cu` 回流跨接（2 颗过孔 `0.60 / 0.30 mm`）
+- **电感与谐振估算**：Mohan 含 `0.10 mm` 铁氧体背衬估算 **`L ≈ 2.54 µH`**（不含铁氧体约 `2.27 µH`；电流片模型约 `2.86 µH`）；按 `50 pF + 4 pF 寄生 = 54 pF` 计算 **`f0 ≈ 13.59 MHz`**（装机贴合铁氧体后建议用 VNA 复测谐振点）
+- **层数与厚度**：2 层 FPC（`F.Cu` / `B.Cu`），基材 **`0.12 mm` Polyimide**，尾部金手指背面（`F.Cu` 侧）带 **`0.20 mm` PI 补强**（`2.50 × 3.50 mm`）
+- **接口**：`J_COIL` — `0.5 mm` 间距 4-Pin `B.Cu` ENIG 金手指（`Pin 1-2: AC0`、`Pin 3-4: AC1`）
+- **DRC 状态**：`kicad-cli pcb drc --severity-all` 实测 **`Errors = 0 / Warnings = 0 / Unconn = 0`**
 
 ---
 
@@ -18,17 +22,16 @@
 | 文件 / 目录 | 说明 |
 | :--- | :--- |
 | [`nfc_antenna_fpc.kicad_pcb`](nfc_antenna_fpc.kicad_pcb) / [`.kicad_pro`](nfc_antenna_fpc.kicad_pro) | KiCad 10 (`20260206`) FPC 工程文件（`Polyimide` 基材） |
-| [`nfc_antenna_fpc.epro2`](nfc_antenna_fpc.epro2) | **嘉立创 EDA 专业版工程（推荐直接打开用于领券下单）**：已将补强迁移至官方 `Top Stiffener Layer (layer 58, 0.20mm Polyimide)`、修正 `Polyimide` 叠层并移出 `J_COIL` 金手指 BOM 占用 |
-| [`BOM_JLCSMT_NFC_FPC.csv`](BOM_JLCSMT_NFC_FPC.csv) | 嘉立创 SMT 物料清单（含 `U_KEY` NTAG216） |
-| [`CPL_JLCSMT_NFC_FPC.csv`](CPL_JLCSMT_NFC_FPC.csv) | 嘉立创 SMT 元件贴片坐标 |
-| [`Gerber_NFC_FPC.zip`](Gerber_NFC_FPC.zip) / [`gerber/`](gerber/) | 嘉立创 FPC 下单用 Gerber、钻孔与 PI 补强层 |
-| [`nfc_antenna_fpc.zip`](nfc_antenna_fpc.zip) | KiCad / 嘉立创 EDA 专业版完整工程打包（含 Gerber 与工程文件） |
+| [`../eda_pro/nfc_antenna_fpc_EasyEDA_Pro_Import.zip`](../eda_pro/nfc_antenna_fpc_EasyEDA_Pro_Import.zip) | **嘉立创 EDA 专业版 KiCad-8 导入包（领免费券推荐）**：`DRC Unconn=0, Errors=0`；导入后请把 `User.1` 尾部 `2.50 × 3.50 mm` 补强设为 `Top Stiffener Layer (0.20mm PI)` 并确认 `Polyimide 0.12mm` |
+| [`nfc_antenna_fpc.epro2`](nfc_antenna_fpc.epro2) | ⚠️ **旧版档案（2026-12-09）**：含已淘汰的 `U_KEY` 双线圈旧设计，**切勿直接用于下单** |
+| [`BOM_JLCSMT_NFC_FPC.csv`](BOM_JLCSMT_NFC_FPC.csv) / [`CPL_JLCSMT_NFC_FPC.csv`](CPL_JLCSMT_NFC_FPC.csv) | 空表头（**0 SMT 贴片物料**，纯无源天线） |
+| [`Gerber_NFC_FPC.zip`](Gerber_NFC_FPC.zip) / [`gerber/`](gerber/) | 纯净 10 文件下单 Gerber、钻孔与 PI 补强层（已清理旧版 `Paste`/`Fab` 残留） |
 
 ---
 
 ## 🏭 嘉立创 FPC 下单建议
 
-1. **省钱避坑**：务必使用嘉立创 EDA 专业版打开 [`nfc_antenna_fpc.epro2`](nfc_antenna_fpc.epro2) 下单（直接传 KiCad Gerber 会被拒用券），并将**数量选为 `5片`**以叠加 **`FPC 1-2层 5片 0元体验券 / 免费券`**（实测选 `20片` 会失去免费券资格并产生 ¥105 喷镀费 + 板费共 ¥144.74）。
-2. 工艺选择 **FPC 软板**，层数 **2 层**，基材 **Polyimide**，成品板厚 **`0.12 mm`**，铜厚 **`1/3 oz`**，覆盖膜建议黄色 (`Amber`) 或黑色 (`Black`) PI。
-3. 补强选择：**仅金手指区域添加 `0.20 mm` PI 补强**（`J_COIL` 位于 Bottom 层，`.epro2` 已内置在 `Top Stiffener Layer` `2.50 × 3.50 mm` 区域，压合总厚约 `0.32 mm` 刚好锁紧 0.5mm 翻盖座）。
-4. 表面处理：**沉金（ENIG）**；如选 SMT，仅 `U_KEY`（NTAG216）需贴装（立创库暂无该 DFN-2 芯片时可取消贴片并手焊）。
+1. **领券下单**：直接上传 KiCad Gerber 会提示 `-27 非 EDA 文件` 无法用券。请用嘉立创 EDA 专业版导入 [`../eda_pro/nfc_antenna_fpc_EasyEDA_Pro_Import.zip`](../eda_pro/nfc_antenna_fpc_EasyEDA_Pro_Import.zip)，确认 **`0.20 mm` PI 补强放在 `Top Stiffener Layer`（与 `B.Cu` 金手指异面）**、基材设为 **`Polyimide 0.12 mm`**，并将**数量选为 `5 片`**以叠加 **`FPC 1-2 层 5 片免费 / 0 元体验券`**。
+2. **工艺参数**：**FPC 软板 · 2 层 · Polyimide · `0.12 mm` · 铜厚 `1/3 oz` · 覆盖膜黄色（Amber）或黑色 PI · 表面处理沉金（ENIG）**。
+3. **贴片选项**：**无需 SMT 贴片**（纯无源线圈）。
+4. **装机抗金属处理**：因后壳带 MagSafe 磁环，务必在 FPC 背面（`B.Cu` 线圈面）贴合 **`0.10 mm` 铁氧体吸波磁片**。

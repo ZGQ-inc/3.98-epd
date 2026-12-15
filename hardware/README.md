@@ -1,6 +1,6 @@
 # 3D 打印外壳与硬件结构设计指南 (Hardware & Enclosure)
 
-本目录包含 **3.98 英寸四色电子墨水屏随身伴侣 (`SlimBadge-C6`)** 的全部 PCB/FPC KiCad 工程、生产用 Gerber/BOM/CPL、V2.8 即用型 3D 打印外壳 STL (`stl/`)、CAD 源码与历史 v1 归档 (`3d_models/`)。
+本目录包含 **3.98 英寸四色电子墨水屏随身伴侣 (`SlimBadge-C6 Rev 2.2`)** 的全部 PCB/FPC KiCad 工程、EasyEDA Pro KiCad-8 兼容导入包 (`eda_pro/`)、生产用 Gerber/BOM/CPL、**V3.2 即用型 3D 打印外壳 STL (`stl/`)**、CAD 源码与历史 v1 归档 (`3d_models/`)。
 
 ---
 
@@ -8,27 +8,26 @@
 
 ```text
 hardware/
-├── README.md                   # 本指南（目录索引、3D 打印参数、历史 v1 接线及组装）
-├── BOM.md                      # v2 硬件物料清单与 Pro / Lite 差异对照（已移除 Std 档位）
-├── PRICE_REFERENCE.md          # 顶配 (Pro) 硬件成本与单套采购参考价格 (含逐行 BOM 报价)
-├── PCB_TODO.md                 # 下周 PCB 封装/原理图/外壳同步改版精确尺寸清单
-├── pcb_pro/                    # SlimBadge-C6 Pro 纯国产全功能旗舰版 (4 层主板 + .epro2 + Gerber_PCB_pro.zip)
-├── pcb_lite/                   # SlimBadge-C6 Lite 极致精简版 (裁剪传感/TF/NFC + Gerber_PCB_lite.zip)
-├── nfc_fpc/                    # 独立 2 层 NFC 天线 FPC 软板 (62.0 × 44.0 × 0.12mm + .epro2 + U_KEY NTAG216)
-├── stl/                        # 🎯 独立即打 V2.8 水密 STL (平放 Z>=0，共 7 个零件)
-│   ├── case_front_0.7glass.stl # 0.7mm 强化玻璃视窗专用窄边前框 (带下沉传感器光窗与 LED1 导光孔)
-│   ├── case_middle_L_frame.stl # 一体 L 形中框主体 (侧边隐藏挂绳孔、双 Type-C/TF 开口)
-│   ├── case_back_slim.stl      # 超薄磁吸后盖 (4 沉头磁铁避让位 + 后盖导光安装位)
-│   ├── button_cap_sw2.stl      # 圆润弧顶 SW2 功能按键帽
-│   ├── switch_cap_slim.stl     # 圆润微型防脱落电源滑动推钮
+├── README.md                   # 本指南（目录索引、3D 打印参数、打样下单及历史 v1 接线说明）
+├── BOM.md                      # Rev 2.2 硬件物料清单与 Pro / Lite 差异对照（已移除 Std 档位）
+├── PRICE_REFERENCE.md          # 顶配 (Pro) 硬件成本基准与 Rev 2.2 新增物料说明
+├── PCB_TODO.md                 # Rev 2.2 PCB/原理图 & V3.2 外壳改版规格与完成核对清单
+├── pcb_pro/                    # SlimBadge-C6 Pro 纯国产旗舰版 (4 层主板 + .epro2 + Gerber_PCB_pro.zip)
+├── pcb_lite/                   # SlimBadge-C6 Lite 精简版 (4 层主板 + Gerber_PCB_lite.zip)
+├── nfc_fpc/                    # 独立 2 层无源 NFC 天线 FPC (62.0 × 38.0mm + 6mm 尾, 0 贴片, 适配 NT3H2111)
+├── eda_pro/                    # KiCad 8 清洗兼容 EasyEDA Pro 导入包 (Pro / Lite / NFC FPC 均 0 错误通过)
+├── stl/                        # 🎯 独立即打 V3.2 水密 STL (平放 Z>=0，共 9 个零件)
+│   ├── case_front_0.7glass.stl # 0.7mm 强化玻璃视窗前框 (0.55mm 防刮手整体倒角 + 光窗 + LED1 导光孔)
+│   ├── case_middle_L_frame.stl # 一体 L 形中框 (板上卧贴 Type-C 口 / Push-Push TF 槽 / U1 天线让位 / 右侧挂绳槽 / SW4 复位孔 / BZ1 声孔)
+│   ├── case_back_slim.stl      # V3.2 超薄磁吸后盖 (内置 0.55mm MagSafe 磁环+定位条凹槽、N52 避让孔、4柱导光条位)
+│   ├── button_cap_sw2.stl      # V3.2 紧凑倒角 SW2 (BOOT) 侧按帽
+│   ├── button_cap_sw3.stl      # V3.2 紧凑倒角 SW3 (功能键) 侧按帽
+│   ├── switch_cap_slim.stl     # V3.2 紧凑倒角 MSK12C02 (1.0–1.5mm 柄公差适配) 防脱落电源推钮
+│   ├── lanyard_pin.stl         # 右侧壁居中隐藏式沙漏型挂绳锁销 (对齐 2.13epd 结构)
 │   ├── light_pipe_front_led1.stl # 正面 LED1 (SK6805) 透明 PETG 导光柱
-│   └── light_pipe_rear_leds.stl  # 背面三颗状态灯透明 PETG 一体三柱导光柱
-├── 3d_models/                  # V2.8 MultiPart 3MF / OpenSCAD 源码 / 预览模型 / v1 历史归档
-│   ├── SlimBadge_C6_MultiPart.3mf
-│   ├── epd_case_v2.scad
-│   ├── assembly/               # 装配坐标对齐参考 STL
-│   ├── preview/                # 整机/爆炸预览 STL
-│   └── v1_legacy/              # v1 分体开发板方案旧版 STL、3MF、SCAD 与 BOM_v1.md
+│   └── light_pipe_rear_leds.stl  # C 口旁 LED2~LED5 四色辅助灯透明 PETG 一体 4 柱导光条
+├── 3d_models_v2/               # FreeCAD 1.1 生成目录 (装配坐标 STL、print_ready/ 平放 STL 及 SlimBadge_C6_MultiPart.3mf)
+├── 3d_models/                  # 同步版 MultiPart 3MF / OpenSCAD 参考 / 装配与预览 STL / v1_legacy/ 归档
 ├── renders/                    # 高清 PCB / NFC FPC 3D 硬件渲染图
 └── fpc_adapter/                # 屏幕供应商 0.8mm 转 0.5mm 45° 辅助转接板归档资料 (含 EasyEDA Pro 导入包)
 ```
@@ -38,15 +37,19 @@ hardware/
 
 ---
 
-## 🖨️ V2.8 主线外壳 3D 打印参数推荐 ([`hardware/stl/`](stl/))
+## 🖨️ V3.2 主线外壳 3D 打印参数推荐 ([`hardware/stl/`](stl/) · 共 9 件)
 
-| 打印部件 | 尺寸 (`X × Y × Z mm`) | 推荐层高 | 填充率 | 支撑设置 | 推荐材料与打印方向 |
+> 整机装配总尺寸 **`103.0 × 74.0 × 7.00 mm`**（前框 `1.60` + 中框 `4.40` + 后盖板厚 `1.00 mm`）；全 18 份装配/平放 STL 经 OpenCASCADE 实测 `watertight = True`，且与 PCB、电池及全部 17 颗器件 3D STEP 模型零碰撞。
+
+| 打印部件 | 平放尺寸 (`X × Y × Z mm`) | 推荐层高 | 填充率 | 支撑设置 | 推荐材料与打印方向 |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| [`case_front_0.7glass.stl`](stl/case_front_0.7glass.stl) | `103.0 × 74.0 × 1.6` | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂；正面朝下贴紧纹理 PEI 板 |
-| [`case_middle_L_frame.stl`](stl/case_middle_L_frame.stl) | `103.0 × 74.0 × 4.0` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | PETG / ABS / 树脂；底面平放，顶部开孔少量树状支撑 |
-| [`case_back_slim.stl`](stl/case_back_slim.stl) | `103.0 × 74.0 × 2.95` | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂；外背面朝下平放 |
-| [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) / [`button_cap_sw2.stl`](stl/button_cap_sw2.stl) | `9.8×3.05×5.14` / `9.9×2.87×3.35` | 0.08 - 0.12 mm | 100% | 无需支撑 | PETG / 高韧性树脂；直接按预设平放方向打印 |
-| [`light_pipe_front_led1.stl`](stl/light_pipe_front_led1.stl) / [`light_pipe_rear_leds.stl`](stl/light_pipe_rear_leds.stl) | `3.2×3.2×1.53` / `4.4×10.8×2.78` | 0.08 - 0.12 mm | 100% (无气隙) | 无需支撑 | **须使用透明 PETG** 打印，卡入对应指示灯位；`LTR-303ALS-01` 光照窗口为纯下沉斜坡不装导光柱 |
+| [`case_front_0.7glass.stl`](stl/case_front_0.7glass.stl) | `103.00 × 74.00 × 1.60` | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂；正面朝下贴紧纹理 PEI 板 |
+| [`case_middle_L_frame.stl`](stl/case_middle_L_frame.stl) | `103.00 × 74.00 × 4.40` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | PETG / ABS / 树脂；底面平放，侧口适量轻支撑 |
+| [`case_back_slim.stl`](stl/case_back_slim.stl) | `103.00 × 74.00 × 2.60` | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂；外背面朝下平放（含内凹 `0.55 mm` MagSafe 槽，外留 `0.45 mm` 底壁） |
+| [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) | `6.60 × 2.85 × 4.29` | 0.08 - 0.12 mm | 100% | 无需支撑 | PETG / 高韧性树脂；直接按预设平放方向打印 |
+| [`button_cap_sw2.stl`](stl/button_cap_sw2.stl) / [`button_cap_sw3.stl`](stl/button_cap_sw3.stl) | `6.60 × 2.15 × 3.17` | 0.08 - 0.12 mm | 100% | 无需支撑 | PETG / 高韧性树脂；直接按预设平放方向打印 |
+| [`lanyard_pin.stl`](stl/lanyard_pin.stl) | `2.48 × 6.56 × 2.68` | 0.08 - 0.12 mm | 100% | 无需支撑 | PETG / 尼龙 / 高韧性树脂；卡入中框右侧壁挂绳槽 |
+| [`light_pipe_front_led1.stl`](stl/light_pipe_front_led1.stl) / [`light_pipe_rear_leds.stl`](stl/light_pipe_rear_leds.stl) | `3.20×3.20×1.53` / `8.80×3.40×2.80` | 0.08 - 0.12 mm | 100% (无气隙) | 无需支撑 | **须使用透明 PETG** 打印；后盖为一体 4 柱条对应 C 口旁 `LED2~LED5`；光窗保持净空不装导光柱 |
 
 > 若打印 **v1 历史分体方案外壳**（`3d_models/v1_legacy/case_front.stl` 等，尺寸 103×74×11mm 搭配 1.5mm 亚克力视窗），可同样采用外表面朝下、0.12–0.16 mm 层高与 100% 填充，按下方 v1 飞线及组装步骤制作。
 
@@ -57,30 +60,30 @@ hardware/
 > [!TIP]
 > **用 `.epro2` 领 EDA 优惠券 vs 直接传 Gerber ZIP**
 >
-> 直接上传第三方 KiCad `Gerber_PCB_*.zip` 到嘉立创下单会提示 **`-27（非 EDA 设计文件）`**，无法使用 EDA 免费打样券 / FPC 0 元体验券。**进度说明**：`BOM_JLCSMT_*.csv` 与 `BOM_SZLCSC_*.csv` 已按纯国产降本方案更新（已移除 `Std`）；下周将按 [`PCB_TODO.md`](PCB_TODO.md) 同步更新 KiCad PCB 封装 (`J_TF1`/`U10`/`U7`/`SW2`) 与外壳槽位，并重新导出最新 `.epro2` 与 `Gerber_PCB_{pro,lite}.zip`。
+> 直接上传第三方 KiCad `Gerber_PCB_*.zip` 到嘉立创下单会提示 **`-27（非 EDA 设计文件）`**，无法使用 EDA 免费打样券 / FPC 0 元体验券。若要使用嘉立创 EDA 免费打样券，**请导入 [`eda_pro/`](eda_pro/) 目录下的 KiCad 8 清洗兼容 zip 包**（已通过立创专业版导入与完整 DRC=0 / Parity=0 / ERC 0 Error 检查）。
 
 ### 1. 4 层主控板下单参数（`pcb_pro` / `pcb_lite`）
 
 | 参数项 | 推荐选项 | 说明 / 省钱避坑 |
 | :--- | :--- | :--- |
-| **EDA 工程 / Gerber** | [`epd_c6_slimbadge_pro.epro2`](pcb_pro/epd_c6_slimbadge_pro.epro2) 或 `Gerber_PCB_{pro,lite}.zip` | Pro 版 `.epro2` 下周改版重编后同步导出（当前 `.epro2` 仍为改封装前版本，请待下周同步后再下单） |
+| **EDA 导入包 / Gerber** | [`eda_pro/epd_c6_slimbadge_pro_EasyEDA_Pro_Import.zip`](eda_pro/epd_c6_slimbadge_pro_EasyEDA_Pro_Import.zip) 或 `Gerber_PCB_{pro,lite}.zip` | 使用 [`eda_pro/`](eda_pro/) 导入立创专业版即可领券下单；免领券直接打样可直接传 `Gerber_PCB_{pro,lite}.zip` |
 | **板子层数 / 尺寸** | **4 层**（`99.0 × 62.0 mm`） | 满足 `< 100×100 mm` 4 层免费券尺寸上限；层序 `F.Cu / In1.Cu(GND) / In2.Cu(PWR) / B.Cu` |
 | **层压顺序 / 结构** | **我的文件中已有层压顺序** · **`JLC04081H-7628 (免费)`** | 免费 `0.8 mm` 板厚阻抗层压结构 |
-| **成品板厚** | **`0.8 mm`** | ⚠️ 必须选 `0.8 mm` 以匹配 V2.8 超薄中框装配公差 |
-| **最小孔径 / 外径** | **`0.3mm (免费) (外径 0.4/0.45)`** | V2.8 全系列 (`Pro/Lite`) 过孔已统一升级为 `0.30 mm` 钻孔（`0.55 mm` 外径）；⚠️ **切勿误选 `0.25mm`**，否则系统会强制加收高难度工艺费与「四线低阻全部测试」费 |
-| **焊盘喷镀** | **`无铅 OSP (免费)`** / **`有铅喷锡 (免费)`** / **`沉金 (ENIG)`** | `无铅 OSP (免费)` 最省钱；因主板边缘带 `J_EPD1` 0.8mm 24P 屏幕焊接金手指，若配合 `.epro2` + EDA 沉金优惠券则推荐 `沉金 (ENIG)`（防氧化、更易平整回流焊） |
+| **成品板厚** | **`0.8 mm`** | ⚠️ 必须选 `0.8 mm` 以匹配 V3.2 超薄中框装配公差 |
+| **最小孔径 / 外径** | **`0.3mm (免费) (外径 0.4/0.45)`** | Rev 2.2 全系列 (`Pro/Lite`) 过孔已统一规范为 `0.30 mm` 钻孔（`0.50 mm` 外径，与板边保持 `≥0.42 mm` 禁布）；⚠️ **切勿误选 `0.25mm`**，否则系统会加收高难度工艺与四线低阻测试费 |
+| **焊盘喷镀** | **`无铅 OSP (免费)`** / **`有铅喷锡 (免费)`** / **`沉金 (ENIG)`** | `无铅 OSP (免费)` 最省钱；因主板边缘带 `J_EPD1` 0.8mm 24P 屏幕焊接金手指，若配合 EDA 沉金优惠券则推荐 `沉金 (ENIG)`（防氧化、更易平整回流焊） |
 | **SMT 贴片** | 对应版本 `BOM_JLCSMT_*.csv` + `CPL_JLCSMT_*.csv` | 推荐使用 **Pro**（已全面采用低成本纯国产核心器件与 Push-Push TF 卡座） |
 
-### 2. 2 层 NFC 天线 FPC 下单参数（`nfc_fpc/nfc_antenna_fpc.epro2`）
+### 2. 2 层 NFC 天线 FPC 下单参数（`eda_pro/nfc_antenna_fpc_EasyEDA_Pro_Import.zip`）
 
 | 参数项 | 推荐选项 | 说明 / 省钱避坑 |
 | :--- | :--- | :--- |
-| **EDA 工程** | [`nfc_antenna_fpc.epro2`](nfc_fpc/nfc_antenna_fpc.epro2) | 已将原本误放在普通图层 `77` 的尾部补强迁移至官方 **`Top Stiffener Layer` (Layer 58, `0.20mm Polyimide`)**（对应 `J_COIL` 金手指位于 Bottom 层）、将基材从 `FR4` 更正为 **`Polyimide` (`0.12 mm`)** 并排除 `J_COIL` 金手指进 BOM |
-| **工艺 / 层数 / 数量** | **FPC 软板 · 2 层 · `5 片`** | ⚠️ **务必选 `5 片`**：实测选 `20 片` 会失去体验券资格并叠加 `喷镀费 ¥105.46 + 板费 ¥39.28 = ¥144.74`；打开 `.epro2` 选 `5 片` 可叠加 **`FPC 1-2 层 5 片 0 元体验券 / 免费券`** |
-| **基材 / 板厚 / 铜厚** | **Polyimide · `0.12 mm` · `1/3 oz`** | `.epro2` 叠层 `0.018 + 0.084 + 0.018 = 0.120 mm`；`1/3 oz` 为免费常规铜厚 |
-| **覆盖膜颜色** | **黄色 (Amber)** 或黑色 PI | 仅开窗露出 Bottom 侧 4P 金手指与 Top 侧 `U_KEY` 双焊盘 |
-| **补强（关键）** | **仅金手指处 `0.20 mm` PI 聚酰亚胺补强** | 补强尺寸 `2.50 × 3.50 mm` 已设置于 `Top Stiffener Layer`，压合后尾部总厚约 `0.32 mm` 刚好锁紧主板 `J_NFC1` 0.5mm 翻盖座 |
-| **表面处理 / SMT** | **`ENIG 沉金`** · 手工自焊 `U_KEY` | 立创基础库暂无 `NTAG216` (`DFN-2 1.2×0.8mm`)，贴片下单时建议取消 `U_KEY` 或仅空板打样后自行焊接 |
+| **EDA 导入包 / Gerber** | [`eda_pro/nfc_antenna_fpc_EasyEDA_Pro_Import.zip`](eda_pro/nfc_antenna_fpc_EasyEDA_Pro_Import.zip) 或 [`Gerber_NFC_FPC.zip`](nfc_fpc/Gerber_NFC_FPC.zip) | **旧 `nfc_antenna_fpc.epro2`（2026-12-09）含已淘汰的 `U_KEY` 双线圈，切勿下单**；新版为 `NT3H2111` 单线圈无源 FPC（0 贴片，Clean 10 文件 Gerber，`DRC 0/0/0`） |
+| **工艺 / 层数 / 数量** | **FPC 软板 · 2 层 · `5 片`** | ⚠️ **务必选 `5 片`**：选 `20 片` 会失去免费体验券资格并产生百元以上喷镀与板费；导入专业版选 `5 片` 可叠加 **`FPC 1-2 层 5 片 0 元体验券 / 免费券`** |
+| **基材 / 板厚 / 铜厚** | **Polyimide · `0.12 mm` · `1/3 oz`** | 叠层 `0.018 + 0.084 + 0.018 = 0.120 mm`；`1/3 oz` 为免费常规铜厚 |
+| **覆盖膜颜色** | **黄色 (Amber)** 或黑色 PI | 仅开窗露出 Bottom 侧 4P 金手指（`Pin 1-2: AC0 / 3-4: AC1`） |
+| **补强（关键）** | **仅金手指处 `0.20 mm` PI 聚酰亚胺补强** | 导入后确认尾部 `2.50 × 3.50 mm` 补强位于 **`Top Stiffener Layer`**（与 `B.Cu` 金手指异面），压合后尾部总厚约 `0.32 mm` 锁紧主板 `J_NFC1` |
+| **表面处理 / SMT** | **`ENIG 沉金`** · **无需贴片（0 SMT）** | 纯无源 5T 单线圈（`L≈2.54 µH` 直谐 `NT3H2111` `50 pF`）；装机背面贴 `0.10 mm` 铁氧体吸波片 |
 
 ---
 

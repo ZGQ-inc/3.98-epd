@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.1"
     },
-    "CreationDate": "2026-12-10T00:04:47+08:00"
+    "CreationDate": "2026-12-16T01:36:49+08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -28,7 +28,7 @@
       "PadToPad": 0.1,
       "PadToTrack": 0.1,
       "TrackToTrack": 0.1,
-      "MinLineWidth": 0.12,
+      "MinLineWidth": 0.125,
       "TrackToRegion": 0.2,
       "RegionToRegion": 0.2
     },
@@ -37,6 +37,7 @@
       "PadToPad": 0.1,
       "PadToTrack": 0.1,
       "TrackToTrack": 0.1,
+      "MinLineWidth": 0.125,
       "TrackToRegion": 0.22,
       "RegionToRegion": 0.22
     }
@@ -101,6 +102,7 @@
   "MaterialStackup": [
     {
       "Type": "Legend",
+      "Color": "White",
       "Name": "Top Silk Screen"
     },
     {
@@ -170,6 +172,7 @@
     },
     {
       "Type": "Legend",
+      "Color": "White",
       "Name": "Bottom Silk Screen"
     }
   ]

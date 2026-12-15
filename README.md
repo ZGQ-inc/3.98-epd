@@ -35,12 +35,11 @@
    - 🎒 **兽聚痛卡 / 角色挂件 (Anime Ita-Bag Charm)**: 配合外壳双挂绳孔，相册选图、自由缩放/旋转、4色微粒抖动还原，个性台词题字。
    - 📝 **随身便签 / 留言板 (Memo & Checklist)**: 超大字号待办清单，方框复选框，磁吸/挂绳一目了然。
    - 🎨 **4色像素手绘画板 (BWRY Paint Canvas)**: 黑/白/红/黄 4色调色盘，画笔、矩形、圆形、题字、橡皮与撤销功能。
-5. **极客级 3D 打印三明治外壳设计 (Optimized Enclosure)**:
-   - **三明治三层坚固架构**: 前盖 + 中框 + 后盖独立分层，8 颗 M2 热熔铜螺母高强度锁合（前盖 4 颗 + 中框 4 颗）。
-   - **防脱落滑动按键推钮**: 外露手按长度 1.5mm，加厚 7.0mm，四边 45° 倒角，内部防脱咬合卡块卡死后盖限位槽，杜绝脱落丢失。
-   - **双挂绳孔**: 屏幕 FPC 一侧居中打 2 个穿绳孔（孔径 1.5mm，孔距 6mm），并带内部穿绳导引沉槽。
-   - **前后双 NFC 贴片槽**: 中框正中心 + 后盖屏幕排线侧半边居中，适配 **NTAG216** (25mm 直径) 888 字节大容量贴片。
-   - **4 颗强力吸附磁铁**: 后盖内壁预留 4 个 N52 钕铁硼磁铁沉孔（直径 6.0mm），可直接吸附在金属痛包或冰箱表面。
+5. **极客级 3D 打印 V3.2 超薄磁吸外壳设计 (Optimized Enclosure)**:
+   - **三明治三层倒角架构 (`103.0 × 74.0 × 7.00 mm`)**: 前盖 + 中框 + 后盖全外棱均做 `0.55mm` 舒适倒角，8 颗 M2 热熔铜螺母锁合；支持 `0.7mm` 玻璃视窗与全套 9 个独立水密 STL。
+   - **紧凑双侧键与拨动开关滑帽**: 配备 `SW2/SW3` 双侧按微动帽、`MSK12C02` 紧凑拨动开关推钮（适配 `1.0–1.5mm` 拨柄公差），以及背面隐藏复位针孔 (`SW4`) 与蜂鸣器三微孔声道 (`BZ1 MLT-5020`)。
+   - **右侧居中隐藏挂绳槽**: 迁至屏幕排线对侧（右侧壁中心），齐平开口配合内部沙漏型 `lanyard_pin.stl` 锁销，不硌手、不外凸。
+   - **后壳 MagSafe + 定位条凹槽 & 4 颗 N52 磁铁**: 后盖内壁预设深 `0.55mm` MagSafe 磁吸环与竖向定位条凹槽（外留 `0.45mm` 底壁且顶部留边距 `2.40mm` 避让手机摄像头模组），外侧另避让 4 颗 N52 强力磁铁沉孔，并配合 `NT3H2111W0FHKH` 单线圈无源 NFC FPC、内壁 NFC 贴片预留槽与 C 口旁 4 色辅助灯一体导光条。
 
 ---
 
@@ -54,14 +53,16 @@
 │
 ├── hardware/                 # 全部硬件工程、3D 打印 STL、嘉立创打样与 EDA Pro 导入包
 │   ├── README.md             # 硬件总览、嘉立创打样/省钱下单指南、3D 打印与组装教程
-│   ├── BOM.md                # v2 SlimBadge-C6 物料清单与版本选型索引 (v1 归档见 3d_models/v1_legacy/)
-│   ├── PRICE_REFERENCE.md    # 顶配 (Pro) 单套硬件成本与立创/淘宝逐行报价参考
-│   ├── PCB_TODO.md           # 下周 PCB 封装/原理图/外壳改版规格书核对清单
-│   ├── pcb_pro/              # SlimBadge-C6 Pro 纯国产全功能旗舰版 KiCad / .epro2 工程、BOM/CPL 与 Gerber 包
+│   ├── BOM.md                # Rev 2.2 硬件物料清单与 Pro / Lite 差异对照 (v1 归档见 3d_models/v1_legacy/)
+│   ├── PRICE_REFERENCE.md    # 顶配 (Pro) 单套硬件成本基准与 Rev 2.2 新增物料说明
+│   ├── PCB_TODO.md           # Rev 2.2 PCB/原理图/V3.2 外壳改版规格与完成核对清单
+│   ├── pcb_pro/              # SlimBadge-C6 Pro 纯国产旗舰版 KiCad / .epro2 工程、BOM/CPL 与 Gerber 包
 │   ├── pcb_lite/             # SlimBadge-C6 Lite 精简版 KiCad 工程、BOM/CPL 与 Gerber 包
 │   ├── nfc_fpc/              # 独立 2 层 NFC 天线 FPC 软板 KiCad / .epro2 工程、SMT 清单与 Gerber 包
-│   ├── stl/                  # 独立即打水密 STL 目录 (7 个平放 Z>=0 可切片模型)
-│   ├── 3d_models/            # v2 MultiPart 3MF / OpenSCAD 源码 / 预览装配模型与 v1_legacy/ 归档
+│   ├── eda_pro/              # KiCad 8 清洗兼容 EasyEDA Pro 导入包 (Pro / Lite / NFC FPC)
+│   ├── stl/                  # 独立即打 V3.2 水密 STL 目录 (9 个平放 Z>=0 可切片模型)
+│   ├── 3d_models_v2/         # V3.2 FreeCAD 导出目录 (装配 STL、print_ready/ 与 MultiPart 3MF)
+│   ├── 3d_models/            # 同步版 MultiPart 3MF / OpenSCAD 参考 / 预览模型与 v1_legacy/ 归档
 │   ├── renders/              # KiCad PCB / NFC FPC 3D 硬件渲染图
 │   └── fpc_adapter/          # v1 屏幕 0.8mm 转 0.5mm 45° 转接板历史归档工程 (含 .epro / 导入包)
 │
@@ -105,7 +106,7 @@
 
 ## 📋 硬件物料清单 (BOM)
 
-关于器件的具体选型背景（**20~25 元华为生态四色墨水屏手机壳尾货捡漏实录**、高压驱动电压避坑、**663032 750mAh 锂电池**选型、**三明治 8 颗 M2 铜螺母锁固**及 NTAG216 智能名片细节），请直接参阅独立的硬件物料清单文档：
+关于器件的具体选型背景（**20~25 元华为生态四色墨水屏手机壳尾货捡漏实录**、高压驱动电压避坑、**663032 750mAh 锂电池**选型、**三明治 8 颗 M2 铜螺母锁固**及 `NT3H2111W0FHKH` 无源 NFC 方案），请直接参阅独立的硬件物料清单文档：
 
 👉 **[硬件物料README](hardware/README.md)** · **[BOM 选型清单 (`hardware/BOM.md`)](hardware/BOM.md)** · **[顶配 (`Pro`) 单套价格参考 (`hardware/PRICE_REFERENCE.md`)](hardware/PRICE_REFERENCE.md)**
 
