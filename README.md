@@ -1,7 +1,12 @@
 # 3.98" BWRY 墨水屏随身伴侣 · Open E-Badge & Ita-Bag
 
 <p align="center">
-  <img src="hardware/enclosure_vector_mockup.svg" width="380" alt="3.98英寸 4色墨水屏外壳与随身工牌矢量图">
+  <img src="hardware/renders/product_spec_sheet.png" width="840" alt="3.98英寸 SlimBadge C6 参数总览与正交三视图">
+</p>
+
+<p align="center">
+  <img src="hardware/renders/enclosure_b123d_assembled.png" width="420" alt="3.98英寸 产品多角度渲染">
+  <img src="hardware/renders/enclosure_b123d_exploded.png" width="420" alt="3.98英寸 爆炸装配分解图">
 </p>
 
 <p align="center">
@@ -35,11 +40,11 @@
    - 🎒 **兽聚痛卡 / 角色挂件 (Anime Ita-Bag Charm)**: 配合外壳双挂绳孔，相册选图、自由缩放/旋转、4色微粒抖动还原，个性台词题字。
    - 📝 **随身便签 / 留言板 (Memo & Checklist)**: 超大字号待办清单，方框复选框，磁吸/挂绳一目了然。
    - 🎨 **4色像素手绘画板 (BWRY Paint Canvas)**: 黑/白/红/黄 4色调色盘，画笔、矩形、圆形、题字、橡皮与撤销功能。
-5. **极客级 3D 打印 V3.2 超薄磁吸外壳设计 (Optimized Enclosure)**:
-   - **三明治三层倒角架构 (`103.0 × 74.0 × 7.00 mm`)**: 前盖 + 中框 + 后盖全外棱均做 `0.55mm` 舒适倒角，8 颗 M2 热熔铜螺母锁合；支持 `0.7mm` 玻璃视窗与全套 9 个独立水密 STL。
-   - **紧凑双侧键与拨动开关滑帽**: 配备 `SW2/SW3` 双侧按微动帽、`MSK12C02` 紧凑拨动开关推钮（适配 `1.0–1.5mm` 拨柄公差），以及背面隐藏复位针孔 (`SW4`) 与蜂鸣器三微孔声道 (`BZ1 MLT-5020`)。
+5. **工业级 `build123d` V3.2 超薄磁吸外壳 (`103.00 × 74.00 × 7.45 mm`)**:
+   - **三层三明治 `R0.85mm` 圆角架构**: 前框 `1.60mm`（完整表皮 + 4 根向下 M2 螺柱防熔痕）+ L 形中框 `4.85mm`（完全包络 `J1 C393939`）+ 后盖 `1.00mm`，接缝带 `0.45mm` 企口止口，**`0/325` 实体零碰撞**、全 9 件 STL 水密。
+   - **垂直 U 型 `SW1` 卡槽与双侧键**: 配备 `SW2/SW3` 双侧按帽、`MSK12C02` 垂直直落滑帽（兼容 `1.0–1.5mm` 拨柄公差，全行程 `0.000mm³` 干涉），以及背面 `SW4` 针孔复位与 `BZ1 (MLT-5020)` 三微孔声道。
    - **右侧居中隐藏挂绳槽**: 迁至屏幕排线对侧（右侧壁中心），齐平开口配合内部沙漏型 `lanyard_pin.stl` 锁销，不硌手、不外凸。
-   - **后壳 MagSafe + 定位条凹槽 & 4 颗 N52 磁铁**: 后盖内壁预设深 `0.55mm` MagSafe 磁吸环与竖向定位条凹槽（外留 `0.45mm` 底壁且顶部留边距 `2.40mm` 避让手机摄像头模组），外侧另避让 4 颗 N52 强力磁铁沉孔，并配合 `NT3H2111W0FHKH` 单线圈无源 NFC FPC、内壁 NFC 贴片预留槽与 C 口旁 4 色辅助灯一体导光条。
+   - **内凹 MagSafe + 内置 NFC 槽 + 四腔遮光**: 后盖内壁预设深 `0.55mm` MagSafe 磁环与定位条凹槽（外留 `0.45mm` 底壁、顶部边距 `2.40mm` 避让手机摄像头），内环中央另留 `27×27×0.50mm` NFC 贴片槽与 4 颗外置 N52 磁铁；C 口旁 4 色辅助灯采用 `0.70mm` 独立隔光坝与一体透明 PETG 导光条。
 
 ---
 
@@ -108,7 +113,7 @@
 
 关于器件的具体选型背景（**20~25 元华为生态四色墨水屏手机壳尾货捡漏实录**、高压驱动电压避坑、**663032 750mAh 锂电池**选型、**三明治 8 颗 M2 铜螺母锁固**及 `NT3H2111W0FHKH` 无源 NFC 方案），请直接参阅独立的硬件物料清单文档：
 
-👉 **[硬件物料README](hardware/README.md)** · **[BOM 选型清单 (`hardware/BOM.md`)](hardware/BOM.md)** · **[顶配 (`Pro`) 单套价格参考 (`hardware/PRICE_REFERENCE.md`)](hardware/PRICE_REFERENCE.md)**
+👉 **[PCB 与外壳设计巧思详析 (`hardware/DESIGN.md`)](hardware/DESIGN.md)** · **[硬件总览与下单指南 (`hardware/README.md`)](hardware/README.md)** · **[BOM 选型清单 (`hardware/BOM.md`)](hardware/BOM.md)** · **[顶配 (`Pro`) 价格参考 (`hardware/PRICE_REFERENCE.md`)](hardware/PRICE_REFERENCE.md)**
 
 ---
 
