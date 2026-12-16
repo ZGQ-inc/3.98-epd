@@ -1,0 +1,45 @@
+{
+  "board": {
+    "design_settings": {
+      "rule_severities": {
+        "clearance": "error",
+        "shorting_items": "error",
+        "tracks_crossing": "error",
+        "unconnected_items": "error",
+        "copper_edge_clearance": "error",
+        "hole_clearance": "error",
+        "via_dangling": "error",
+        "track_dangling": "error",
+        "lib_footprint_issues": "ignore",
+        "lib_footprint_mismatch": "ignore",
+        "silk_over_copper": "warning",
+        "silk_overlap": "warning"
+      },
+      "rules": {
+        "min_clearance": 0.12,
+        "min_copper_edge_clearance": 0.25,
+        "min_track_width": 0.15,
+        "min_via_diameter": 0.45,
+        "min_via_drill": 0.25,
+        "min_through_hole_diameter": 0.25,
+        "min_hole_clearance": 0.25,
+        "min_text_height": 0.6
+      }
+    }
+  },
+  "meta": {
+    "filename": "nfc_antenna_universal_12up_panel.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.12,
+        "track_width": 0.25,
+        "via_diameter": 0.5,
+        "via_drill": 0.25
+      }
+    ]
+  }
+}

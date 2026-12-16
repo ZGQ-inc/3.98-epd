@@ -2,7 +2,8 @@
 
 本目录包含 **3.98 英寸四色电子墨水屏随身伴侣 (`SlimBadge-C6 Rev 2.2`)** 的全部 PCB/FPC KiCad 工程、2026-12-16 最新 `.epro2` 直开工程与 EasyEDA Pro 导入包、生产 Gerber/BOM/CPL、**`build123d` 参数化水密外壳 STL (`stl/`)**、产品级渲染图 (`renders/`) 与历史 v1 归档 (`3d_models/`)。
 
-> 📘 **深入阅读电路与结构巧思**：详见 **[`DESIGN.md`](DESIGN.md)**（涵盖 L 型双耳布局、`SY6970` NVDC 旁路供电与弃用 `CH224K` 效率取舍、`SW1` 逻辑硬断电、`D2` 唤醒解耦、`AW9523B` POR 防误触、`R5=100kΩ` 防漏电、`NT3H2111` 单线圈调谐、MagSafe 凹槽与光学隔光坝、以及已知局限）。
+> 📘 **深入阅读电路与结构巧思**：详见 **[`DESIGN.md`](DESIGN.md)**（涵盖 L 型双耳布局、`SY6970` NVDC 旁路供电与弃用 `CH224K` 效率取舍、`SW1` 逻辑硬断电、`D2` 唤醒解耦、`AW9523B` POR 防误触、`R5=100kΩ` 防漏电、`NT3H2111` 单线圈调谐、MagSafe 凹槽与光学隔光坝、以及已知局限）。  
+> 🧩 **跨版本通用附件**：**[通用 NFC 天线 FPC & 12 拼版 (`nfc_fpc_universal/`)](nfc_fpc_universal/README.md)**（`98.8×98.8mm` 12 拼、单片 `29.6×19.5mm` `2×4T` `13.52MHz`、通配 `3.98` & `2.13`） · **[通用齿轮倒 V 充电底座 (`universal_v_stand/`)](universal_v_stand/README.md)**（`64×35×15.7mm`、`24T` 齿轮 + `0.8mm` 锡丝轴、`0°–90°` 七档、支持 `ADT-Link` 5cm FPC 或 `4P/6P` 飞线小板）。
 
 ## 🖼️ 最新硬件与外壳渲染画廊 (`renders/`)
 
