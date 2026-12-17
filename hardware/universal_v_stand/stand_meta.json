@@ -2,20 +2,19 @@
   "folded_size_mm": [
     64.0,
     35.0,
-    18.85
+    9.95
   ],
   "hinge_yz": [
-    11.2,
-    12.6
+    12.1,
+    5.75
   ],
-  "pin_bore_d": 1.12,
   "gear_teeth": 24,
-  "gear_od_mm": 10.64,
-  "ballast_bay_mm": [
-    56.0,
-    25.4,
-    4.2
-  ],
-  "recommended_weight": "55x25x4.0mm steel (~43g) or brass (~47g) bar, or 4x-6x 5g tire weights (19x12x3.8mm)",
-  "usb_c_sku": "瑞佰昌 4P Type-C 公母焊线配套小板 (G/+/-/V, ¥5.61/10套)"
+  "gear_od_mm": 7.16,
+  "ballast_blocks": {
+    "type_A_x2": "12.0 x 20.0 x 3.0 mm (steel ~5.65g ea / brass ~6.1g ea)",
+    "type_B_x1": "30.0 x 20.0 x 2.0 mm (steel ~9.42g / brass ~10.2g)"
+  },
+  "wire_tunnel": "6.2 x 1.0 mm enclosed center tunnel (Z=4.0..5.0mm) + snap-fit wire cover over rear 4P PCB",
+  "magnets": "4x Ø6.0 x 0.8-1.0 mm N52 disc inside bottom cover (0.50mm outer skin)",
+  "rubber_feet": "4x Ø6.0 x 0.50 mm recesses on exterior bottom cover"
 }
