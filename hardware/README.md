@@ -31,7 +31,8 @@ hardware/
 ├── PCB_TODO.md                 # Rev 2.2 PCB/原理图 & V3.2 外壳改版规格与完成核对清单
 ├── pcb_pro/                    # SlimBadge-C6 Pro 纯国产旗舰版 (4 层主板 + .epro2 + Gerber_PCB_pro.zip)
 ├── pcb_lite/                   # SlimBadge-C6 Lite 精简版 (4 层主板 + Gerber_PCB_lite.zip)
-├── nfc_fpc/                    # 独立 2 层无源 NFC 天线 FPC (62.0 × 38.0mm + 6mm 尾, 0 贴片, 适配 NT3H2111)
+├── nfc_fpc/                    # [非必要/可选增强] 3.98 专用 2 层无源 NFC 天线 FPC (62×38mm, 体验券/大面积保底)
+├── nfc_fpc_universal/          # 🎯 [推荐主方案] 通用 2 层 NFC 天线 FPC v3 (29.6×19.5mm + 12 拼版, 共用 2.13)
 ├── eda_pro/                    # KiCad 8 清洗兼容 EasyEDA Pro 导入包 (Pro / Lite / NFC FPC 均 0 错误通过)
 ├── stl/                        # 🎯 独立即打 V3.2 水密 STL (平放 Z>=0，共 9 个零件)
 │   ├── case_front_0.7glass.stl # 0.7mm 强化玻璃视窗前框 (0.55mm 防刮手整体倒角 + 光窗 + LED1 导光孔)
