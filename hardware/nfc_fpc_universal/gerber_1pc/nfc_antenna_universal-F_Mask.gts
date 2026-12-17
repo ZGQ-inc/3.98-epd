@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.1*%
-%TF.CreationDate,2026-12-17T03:46:46+08:00*%
+%TF.CreationDate,2026-12-17T16:13:59+08:00*%
 %TF.ProjectId,nfc_antenna_universal,6e66635f-616e-4746-956e-6e615f756e69,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.1) date 2026-12-17 03:46:46*
+G04 Created by KiCad (PCBNEW 10.0.1) date 2026-12-17 16:13:59*
 %MOMM*%
 %LPD*%
 G01*
@@ -33,9 +33,9 @@ G04 Aperture macros list end*
 G04 APERTURE END LIST*
 D10*
 %TO.C,P1*%
-X15650000Y-29150000D03*
-X16150000Y-29150000D03*
-X16650000Y-29150000D03*
-X17150000Y-29150000D03*
+X15450000Y-29150000D03*
+X15950000Y-29150000D03*
+X16450000Y-29150000D03*
+X16950000Y-29150000D03*
 %TD*%
 M02*

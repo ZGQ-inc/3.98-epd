@@ -2,27 +2,20 @@
   "folded_size_mm": [
     64.0,
     35.0,
-    15.73
+    18.85
   ],
   "hinge_yz": [
-    12.9,
-    8.6
+    11.2,
+    12.6
   ],
   "pin_bore_d": 1.12,
   "gear_teeth": 24,
-  "gear_step_deg": 15.0,
-  "gear_od_mm": 14.26,
-  "angles_deg": [
-    0,
-    15,
-    30,
-    45,
-    60,
-    75,
-    90
+  "gear_od_mm": 10.64,
+  "ballast_bay_mm": [
+    56.0,
+    25.4,
+    4.2
   ],
-  "gear_xs": [
-    -24.6,
-    24.6
-  ]
+  "recommended_weight": "55x25x4.0mm steel (~43g) or brass (~47g) bar, or 4x-6x 5g tire weights (19x12x3.8mm)",
+  "usb_c_sku": "瑞佰昌 4P Type-C 公母焊线配套小板 (G/+/-/V, ¥5.61/10套)"
 }
