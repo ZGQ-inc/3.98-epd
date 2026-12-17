@@ -11,10 +11,10 @@
   "gear_teeth": 24,
   "gear_od_mm": 7.16,
   "ballast_blocks": {
-    "type_A_x2": "12.0 x 20.0 x 3.0 mm (steel ~5.65g ea / brass ~6.1g ea)",
-    "type_B_x1": "30.0 x 20.0 x 2.0 mm (steel ~9.42g / brass ~10.2g)"
+    "type_A_x2_Fe5": "11.19 x 18.92 x 3.0 mm (~5.0g ea, tape peeled) -> pocket 11.80 x 19.60 x 3.25 mm",
+    "type_B_x1_Fe10": "23.19 x 18.92 x 3.0 mm (~10.0g, or 2x Fe5 = 22.38mm) -> pocket 23.80 x 19.60 x 3.25 mm"
   },
-  "wire_tunnel": "6.2 x 1.0 mm enclosed center tunnel (Z=4.0..5.0mm) + snap-fit wire cover over rear 4P PCB",
+  "wire_tunnel": "2.70 x 2.20 mm enclosed tunnel between B & A_R (X=12.7..15.4, Z=2.6..4.8) + cross-channels",
   "magnets": "4x Ø6.0 x 0.8-1.0 mm N52 disc inside bottom cover (0.50mm outer skin)",
   "rubber_feet": "4x Ø6.0 x 0.50 mm recesses on exterior bottom cover"
 }
