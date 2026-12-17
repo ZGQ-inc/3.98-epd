@@ -41,7 +41,7 @@ hardware/
 │   ├── button_cap_sw3.stl      # V3.2 紧凑倒角 SW3 (功能键) 侧按帽
 │   ├── switch_cap_slim.stl     # V3.2 紧凑倒角 MSK12C02 (1.0–1.5mm 柄公差适配) 防脱落电源推钮
 │   ├── lanyard_pin.stl         # 右侧壁居中隐藏式沙漏型挂绳锁销 (对齐 2.13epd 结构)
-│   ├── light_pipe_front_led1.stl # 正面 LED1 (SK6805) 透明 PETG 导光柱
+│   ├── light_pipe_front_led1.stl # 正面 LED1 (WS2812B-1313-V6) 透明 PETG 导光柱
 │   └── light_pipe_rear_leds.stl  # C 口旁 LED2~LED5 四色辅助灯透明 PETG 一体 4 柱导光条
 ├── 3d_models_v2/               # FreeCAD 1.1 生成目录 (装配坐标 STL、print_ready/ 平放 STL 及 SlimBadge_C6_MultiPart.3mf)
 ├── 3d_models/                  # 同步版 MultiPart 3MF / OpenSCAD 参考 / 装配与预览 STL / v1_legacy/ 归档
