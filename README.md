@@ -63,7 +63,9 @@
 │   ├── PCB_TODO.md           # Rev 2.2 PCB/原理图/V3.2 外壳改版规格与完成核对清单
 │   ├── pcb_pro/              # SlimBadge-C6 Pro 纯国产旗舰版 KiCad / .epro2 工程、BOM/CPL 与 Gerber 包
 │   ├── pcb_lite/             # SlimBadge-C6 Lite 精简版 KiCad 工程、BOM/CPL 与 Gerber 包
-│   ├── nfc_fpc/              # 独立 2 层 NFC 天线 FPC 软板 KiCad / .epro2 工程、SMT 清单与 Gerber 包
+│   ├── panel_pro_2up/        # Pro 单设计 180° 阴阳 2 拼版 (99.0×80.0mm, 3 文件工程包 + Gerber)
+│   ├── nfc_fpc/              # [可选] 独立 2 层 NFC 天线 FPC 软板 KiCad / .epro2 工程、SMT 清单与 Gerber 包
+│   ├── nfc_fpc_universal/    # [推荐] 通用 NFC 天线 FPC v3 与 12 拼版 (98.8×98.8mm, 共用 2.13)
 │   ├── eda_pro/              # KiCad 8 清洗兼容 EasyEDA Pro 导入包 (Pro / Lite / NFC FPC)
 │   ├── stl/                  # 独立即打 V3.2 水密 STL 目录 (9 个平放 Z>=0 可切片模型)
 │   ├── 3d_models_v2/         # V3.2 FreeCAD 导出目录 (装配 STL、print_ready/ 与 MultiPart 3MF)
