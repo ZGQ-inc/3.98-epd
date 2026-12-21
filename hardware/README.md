@@ -29,16 +29,23 @@ hardware/
 ├── BOM.md                      # Rev 2.2 硬件物料清单与 Pro / Lite 差异对照（已移除 Std 档位）
 ├── PRICE_REFERENCE.md          # 顶配 (Pro) 硬件成本基准与 Rev 2.2 新增物料说明
 ├── PCB_TODO.md                 # Rev 2.2 PCB/原理图 & V3.2 外壳改版规格与完成核对清单
-├── pcb_pro/                    # SlimBadge-C6 Pro 纯国产旗舰版 (4 层主板 + .epro2 + Gerber_PCB_pro.zip)
+├── pcb_pro/                    # [基线保留] SlimBadge-C6 Pro Rev 2.2 (4 层主板 + .epro2 + Gerber_PCB_pro.zip)
+├── pcb_pro_v2/                 # 🎯 [当前主线 Rev 2.3] CW2217(含C_FG_VDD) + OTG_EN + 330Ω ILIM + PPTC/J_EXT (DRC 0/0/0)
+│   ├── README.md
+│   ├── epd_c6_slimbadge_pro_v2.kicad_{pcb,pro,prl}
+│   ├── epd_c6_slimbadge_pro_v2.zip # 3 文件 KiCad 工程包
+│   ├── BOM_SZLCSC_SlimBadge_C6_pro_v2.csv / BOM_JLCSMT_SlimBadge_C6_pro_v2.csv  # 57 行 / 134 颗
+│   ├── CPL_JLCSMT_SlimBadge_C6_pro_v2.csv # 133 颗贴片坐标
+│   └── Gerber_PCB_pro_v2.zip   # 一键下单 Gerber 压缩包 (13 文件)
 ├── pcb_lite/                   # SlimBadge-C6 Lite 精简版 (4 层主板 + Gerber_PCB_lite.zip)
-├── panel_pro_2up/              # 🎯 Pro 单设计 180° 阴阳 2 拼版 (99.0×80.0mm, DRC 0/0/0)
+├── panel_pro_2up/              # 🎯 Pro v2 单设计 180° 阴阳 2 拼版 (99.0×80.0mm, DRC 0/0/0)
 │   ├── epd_panel_pro_2up.kicad_{pcb,pro,prl}
 │   ├── epd_panel_pro_2up.zip   # 3 文件 KiCad 工程包 (.kicad_pcb / .kicad_prl / .kicad_pro)
 │   ├── Gerber_Panel_Pro_2UP.zip # 一键下单 Gerber 压缩包 (13 文件)
 │   └── renders/                # 拼板正反面与等轴测 3D 渲染图
 ├── nfc_fpc/                    # [非必要/可选增强] 3.98 专用 2 层无源 NFC 天线 FPC (62×38mm, 体验券/大面积保底)
 ├── nfc_fpc_universal/          # 🎯 [推荐主方案] 通用 2 层 NFC 天线 FPC v3 (29.6×19.5mm + 12 拼版, 98.8×98.8mm, 共用 2.13)
-├── eda_pro/                    # KiCad 8 清洗兼容 EasyEDA Pro 导入包 (Pro / Lite / NFC FPC 均 0 错误通过)
+├── eda_pro/                    # KiCad 8 清洗 EasyEDA Pro 导入包 (pro_v2 / panel_pro_2up 均 DRC=0/0/0，不含新 .epro2)
 ├── stl/                        # 🎯 独立即打 V3.2 水密 STL (平放 Z>=0，共 9 个零件)
 │   ├── case_front_0.7glass.stl # 0.7mm 强化玻璃视窗前框 (0.55mm 防刮手整体倒角 + 光窗 + LED1 导光孔)
 │   ├── case_middle_L_frame.stl # 一体 L 形中框 (板上卧贴 Type-C 口 / Push-Push TF 槽 / U1 天线让位 / 右侧挂绳槽 / SW4 复位孔 / BZ1 声孔)
@@ -89,7 +96,7 @@ hardware/
 
 | 拼版类型 | 目录与生产包 | 尺寸与排列 | 验证与分板提示 |
 | :--- | :--- | :--- | :--- |
-| **3.98 Pro 阴阳 2 拼版 (`panel_pro_2up`)** | [`panel_pro_2up/epd_panel_pro_2up.zip`](panel_pro_2up/epd_panel_pro_2up.zip) / [`Gerber_Panel_Pro_2UP.zip`](panel_pro_2up/Gerber_Panel_Pro_2UP.zip) | **`99.00 × 80.00 mm`**；2× **完全相同** `epd_c6_slimbadge_pro` 180° 阴阳咬合（`B1:0°` / `B2:180°`），`2.0 mm` 内间隙、2 处 `5.0 mm` 邮票孔连筋 + 两侧 `1.6 mm` 工艺边（每桥居中 `1×Ø0.55 mm` NPTH，5 片 = 10 块板） | **`loops=6, bad_deg=0`、`DRC 0/0/0`**、两端天线 4 层 0 漏铜；**建议先剪开分板再焊接 `U1`**（避免天线伸出端碰伤），分板请用斜口钳剪断连筋而非手掰 |
+| **3.98 Pro v2 阴阳 2 拼版 (`panel_pro_2up`)** | [`panel_pro_2up/epd_panel_pro_2up.zip`](panel_pro_2up/epd_panel_pro_2up.zip) / [`Gerber_Panel_Pro_2UP.zip`](panel_pro_2up/Gerber_Panel_Pro_2UP.zip) | **`99.00 × 80.00 mm`**；2× **完全相同** `epd_c6_slimbadge_pro_v2` 180° 阴阳咬合（`B1:0°` / `B2:180°`），`2.0 mm` 内间隙、2 处 `5.0 mm` 邮票孔连筋 + 两侧 `1.6 mm` 工艺边（每桥居中 `1×Ø0.55 mm` NPTH，5 片 = 10 块板） | **`loops=6, bad_deg=0`、`DRC 0/0/0`**、两端天线 4 层 0 漏铜；导入包 [`eda_pro/epd_panel_pro_2up_EasyEDA_Pro_Import.zip`](eda_pro/epd_panel_pro_2up_EasyEDA_Pro_Import.zip)；**建议先剪开分板再焊接 `U1`**，分板用斜口钳剪断连筋而非手掰 |
 | **通用 NFC 天线 12 拼版 (`nfc_fpc_universal`)** | [`nfc_fpc_universal/Gerber_NFC_Universal_12up_Panel.zip`](nfc_fpc_universal/Gerber_NFC_Universal_12up_Panel.zip) / [`nfc_antenna_universal_12up_panel_EasyEDA_Pro_Import.zip`](nfc_fpc_universal/nfc_antenna_universal_12up_panel_EasyEDA_Pro_Import.zip) | **`98.8 × 98.8 mm`**；`3×4 = 12` 颗通用零交叉 v3 线圈（`29.6 × 19.5 mm`），`0.80 mm` 无铜 PI 断裂桥（5 片 = 60 颗），`3.98` / `2.13` 双平台通用 | **`DRC 0/0/0`**、全匝同心圆角、无 V-CUT，到货剪断 PI 桥即分 |
 
 ### 1. 4 层 0.8 mm PCB 推荐下单工艺（最低成本 + 免费项全勾）

@@ -1,14 +1,19 @@
 # 3.98" BWRY 墨水屏 MicroPython 原型验证 Demo (Prototype)
 
-本目录包含了项目初期用于验证 3.98 英寸四色墨水屏（SSD1683 控制器，768×552 分辨率）硬件管脚、SPI 通信、微粒抖动算法与刷新波形的核心 MicroPython 驱动与测试例程。
+本目录包含了项目初期用于验证 3.98 英寸四色墨水屏（`SE0398NZ07-FNG-A0/A1`，私有 OTP 四色 BWRY 协议，768×552 分辨率）硬件管脚、SPI 通信、微粒抖动算法与刷新加速/局部窗口的核心 MicroPython 驱动与测试例程。
 
 ---
 
 ## 📁 文件清单
 
 - **`epd3in98.py`**:
-  - 3.98 英寸 4 色电子墨水屏 (BWRY) 的 MicroPython 底层驱动库。
-  - 封装了 SSD1683 的 SPI 初始化序列、寄存器控制、2bpp (2-bit per pixel) 显存管理、全刷/局刷控制及低功耗休眠指令。
+  - 3.98 英寸 4 色电子墨水屏 (`SE0398NZ07-FNG-A0/A1`) 的 MicroPython 底层驱动库（飞线推荐 `8 MHz` SPI，实测 `20 MHz` 飞线会出现边沿锯齿）。
+  - 支持 **`0x30` PLL 提速档位**（`quality` ~15.3s / `balanced` ~11.7s / `fast` ~10.1s 默认 / `turbo` ~8.9s / `draft` ~7.6s / `max` ~6.4s）及 **`0x83` 2D 硬件窗口局部刷新** `display_partial(x, y, w, h, speed=...)`（框外不动不闪，框内仍走 OTP 闪烁波形）。
+  - *(注：实测未发现公开自定义 LUT 绕过 OTP 入口；`0x20` 带参数写入会锁死 `BUSY` 直至 `RST`。)*
+- **`demo_partial.py`**:
+  - 2D 局部窗口单色演示：依次在独立窗口刷新 **黑白 (`fast`) / 黄白 (`balanced`) / 红白 (`quality`)**，对比发色与耗时。
+- **`demo_dither_partial.py`**:
+  - 复刻并对比前端 [dither.js](../cf_pages/js/dither.js) 与 [canvas.js](../cf_pages/js/canvas.js) 预设调色板（增加灰阶锁与纯粉禁黄锁修复泛黄/泛橙问题），在非对称三栏（宽 `220 / 276 / 208`）`0x83` 局部窗口内呈现 `14` 修复预设色 + `24` 精确比例无接缝混色 + `OLD dither.js vs FIXED` 对比。
 - **`demo.py`**:
   - 基础硬件与图像测试脚本。
   - 演示了四色基础几何图形绘制、文字排版题字以及将 RAW 二进制图像推送至墨水屏物理刷新的完整流程。
