@@ -5,15 +5,15 @@
 > 📘 **深入阅读电路与结构巧思**：详见 **[`DESIGN.md`](DESIGN.md)**（涵盖 L 型双耳布局、`SY6970` NVDC 旁路供电与弃用 `CH224K` 效率取舍、`SW1` 逻辑硬断电、`D2` 唤醒解耦、`AW9523B` POR 防误触、`R5=100kΩ` 防漏电、`NT3H2111` 单线圈调谐、MagSafe 凹槽与光学隔光坝、以及已知局限）。  
 > 🧩 **跨版本通用附件**：**[通用 NFC 天线 FPC v3 & 12 拼版 (`nfc_fpc_universal/`)](nfc_fpc_universal/README.md)**（零交叉 `0.35/0.40mm` 全同心 `R` 圆角、`98.8×98.8mm` 12 拼） · **[通用超薄磁吸配重底座 v3 (`universal_v_stand/`)](universal_v_stand/README.md)**（`64×35×9.95mm ≤1cm`、适配 `Fe5×2+Fe10` 汽车铁块、独立侧暗线隧道、`4×N52` 墙面磁吸、`4×Ø6×0.5mm` 脚垫）。
 
-## 🖼️ 最新硬件与外壳渲染画廊 (`renders/`)
+## 🖼️ 最新硬件与外壳渲染画廊
 
-| Pro 主板正面 (`F.Cu`) | Pro 主板背面 (`B.Cu`) | Lite 主板正面 (`F.Cu`) | Lite 主板背面 (`B.Cu`) |
+| `pro_v2` 主板正面 (`F.Cu`) | `pro_v2` 主板背面 (`B.Cu`) | `pro_v2` 等轴测 (`ISO`) | 阴阳 2 拼版 (`panel_pro_2up`) |
 | :---: | :---: | :---: | :---: |
-| <img src="renders/slimbadge_c6_pro_top.png" width="210" alt="3.98 Pro Top"> | <img src="renders/slimbadge_c6_pro_bottom.png" width="210" alt="3.98 Pro Bottom"> | <img src="renders/slimbadge_c6_lite_top.png" width="210" alt="3.98 Lite Top"> | <img src="renders/slimbadge_c6_lite_bottom.png" width="210" alt="3.98 Lite Bottom"> |
+| <img src="pcb_pro_v2/renders/pro_v2_top.png" width="210" alt="3.98 Pro v2 Top"> | <img src="pcb_pro_v2/renders/pro_v2_bottom.png" width="210" alt="3.98 Pro v2 Bottom"> | <img src="pcb_pro_v2/renders/pro_v2_iso.png" width="210" alt="3.98 Pro v2 ISO"> | <img src="panel_pro_2up/renders/panel_pro_2up_top.png" width="210" alt="3.98 2-UP Panel"> |
 
-| Pro 等轴测 (`ISO`) | Pro 空板背面 (`Bare`) | NFC FPC 背面线圈 | NFC FPC 等轴测 |
+| Lite 主板正面 (`F.Cu`) | Lite 主板背面 (`B.Cu`) | NFC FPC 背面线圈 | NFC FPC 等轴测 |
 | :---: | :---: | :---: | :---: |
-| <img src="renders/slimbadge_c6_iso3d.png" width="210" alt="3.98 Pro ISO"> | <img src="renders/slimbadge_c6_bare_bottom.png" width="210" alt="3.98 Bare Bottom"> | <img src="renders/nfc_antenna_fpc_bottom_3d.png" width="210" alt="3.98 NFC Bottom"> | <img src="renders/nfc_antenna_fpc_iso.png" width="210" alt="3.98 NFC ISO"> |
+| <img src="renders/slimbadge_c6_lite_top.png" width="210" alt="3.98 Lite Top"> | <img src="renders/slimbadge_c6_lite_bottom.png" width="210" alt="3.98 Lite Bottom"> | <img src="renders/nfc_antenna_fpc_bottom_3d.png" width="210" alt="3.98 NFC Bottom"> | <img src="renders/nfc_antenna_fpc_iso.png" width="210" alt="3.98 NFC ISO"> |
 
 | 内部结构与巧思特写 | X-Ray 装配透视 | 精确剖面图 | 参数总览与三视图 |
 | :---: | :---: | :---: | :---: |
