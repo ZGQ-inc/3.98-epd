@@ -32,7 +32,7 @@
   - BOM / CPL：[`BOM_SZLCSC_SlimBadge_C6_pro_v2.csv`](BOM_SZLCSC_SlimBadge_C6_pro_v2.csv) · [`BOM_JLCSMT_SlimBadge_C6_pro_v2.csv`](BOM_JLCSMT_SlimBadge_C6_pro_v2.csv)（**57 行 / 134 颗**，去重 LCSC 码 56 种；`BOM - PCB = []`）· [`CPL_JLCSMT_SlimBadge_C6_pro_v2.csv`](CPL_JLCSMT_SlimBadge_C6_pro_v2.csv)（**133 颗**贴片，排除 `M1`/`J_EPD1`/`J_EXT`/`TH1`/`TP*`）。
   - Gerber / KiCad 3 文件包：[`Gerber_PCB_pro_v2.zip`](Gerber_PCB_pro_v2.zip)（13 文件）· [`epd_c6_slimbadge_pro_v2.zip`](epd_c6_slimbadge_pro_v2.zip)。
   - EasyEDA Pro 导入包（KiCad 8 清洗、无 `.epro2`）：[`../eda_pro/epd_c6_slimbadge_pro_v2_EasyEDA_Pro_Import.zip`](../eda_pro/epd_c6_slimbadge_pro_v2_EasyEDA_Pro_Import.zip) · 拼板导入包 [`../eda_pro/epd_panel_pro_2up_EasyEDA_Pro_Import.zip`](../eda_pro/epd_panel_pro_2up_EasyEDA_Pro_Import.zip)（均 **`0/0/0`**）。
-  - 渲染图：[`renders/pro_v2_top.png`](renders/pro_v2_top.png)、[`renders/pro_v2_bottom.png`](renders/pro_v2_bottom.png)、[`renders/pro_v2_iso.png`](renders/pro_v2_iso.png)。
+  - 渲染图（`3168×2166` 高清大图 + 无元件裸板）：[`renders/pro_v2_top.png`](renders/pro_v2_top.png)、[`renders/pro_v2_bottom.png`](renders/pro_v2_bottom.png)、[`renders/pro_v2_iso.png`](renders/pro_v2_iso.png)、[`renders/pro_v2_bare_top.png`](renders/pro_v2_bare_top.png)、[`renders/pro_v2_bare_bottom.png`](renders/pro_v2_bare_bottom.png)、[`renders/pro_v2_bare_iso.png`](renders/pro_v2_bare_iso.png)。
 
 ## 正式投板前说明
 

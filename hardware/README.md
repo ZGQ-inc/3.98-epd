@@ -11,13 +11,17 @@
 | :---: | :---: | :---: | :---: |
 | <img src="pcb_pro_v2/renders/pro_v2_top.png" width="210" alt="3.98 Pro v2 Top"> | <img src="pcb_pro_v2/renders/pro_v2_bottom.png" width="210" alt="3.98 Pro v2 Bottom"> | <img src="pcb_pro_v2/renders/pro_v2_iso.png" width="210" alt="3.98 Pro v2 ISO"> | <img src="panel_pro_2up/renders/panel_pro_2up_top.png" width="210" alt="3.98 2-UP Panel"> |
 
-| Lite 主板正面 (`F.Cu`) | Lite 主板背面 (`B.Cu`) | NFC FPC 背面线圈 | NFC FPC 等轴测 |
+| `pro_v2` 裸板正面 (`bare`) | `pro_v2` 裸板背面 (`bare`) | `pro_v2` 裸板等轴测 (`bare`) | NFC FPC 等轴测 |
 | :---: | :---: | :---: | :---: |
-| <img src="renders/slimbadge_c6_lite_top.png" width="210" alt="3.98 Lite Top"> | <img src="renders/slimbadge_c6_lite_bottom.png" width="210" alt="3.98 Lite Bottom"> | <img src="renders/nfc_antenna_fpc_bottom_3d.png" width="210" alt="3.98 NFC Bottom"> | <img src="renders/nfc_antenna_fpc_iso.png" width="210" alt="3.98 NFC ISO"> |
+| <img src="pcb_pro_v2/renders/pro_v2_bare_top.png" width="210" alt="3.98 Pro v2 Bare Top"> | <img src="pcb_pro_v2/renders/pro_v2_bare_bottom.png" width="210" alt="3.98 Pro v2 Bare Bottom"> | <img src="pcb_pro_v2/renders/pro_v2_bare_iso.png" width="210" alt="3.98 Pro v2 Bare ISO"> | <img src="renders/nfc_antenna_fpc_iso.png" width="210" alt="3.98 NFC ISO"> |
 
-| 内部结构与巧思特写 | X-Ray 装配透视 | 精确剖面图 | 参数总览与三视图 |
+| Lite 主板正面 (`F.Cu`) | Lite 主板背面 (`B.Cu`) | NFC FPC 背面线圈 | 内部结构与巧思特写 |
 | :---: | :---: | :---: | :---: |
-| <img src="renders/enclosure_b123d_interior.png" width="210" alt="3.98 Interior"> | <img src="renders/enclosure_b123d_xray.png" width="210" alt="3.98 X-Ray"> | <img src="renders/enclosure_b123d_sections.png" width="210" alt="3.98 Sections"> | <img src="renders/product_spec_sheet.png" width="210" alt="3.98 Spec Sheet"> |
+| <img src="renders/slimbadge_c6_lite_top.png" width="210" alt="3.98 Lite Top"> | <img src="renders/slimbadge_c6_lite_bottom.png" width="210" alt="3.98 Lite Bottom"> | <img src="renders/nfc_antenna_fpc_bottom_3d.png" width="210" alt="3.98 NFC Bottom"> | <img src="renders/enclosure_b123d_interior.png" width="210" alt="3.98 Interior"> |
+
+| X-Ray 装配透视 | 精确剖面图 | 参数总览与三视图 | — |
+| :---: | :---: | :---: | :---: |
+| <img src="renders/enclosure_b123d_xray.png" width="210" alt="3.98 X-Ray"> | <img src="renders/enclosure_b123d_sections.png" width="210" alt="3.98 Sections"> | <img src="renders/product_spec_sheet.png" width="210" alt="3.98 Spec Sheet"> | — |
 
 ---
 
