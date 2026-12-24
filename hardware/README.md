@@ -38,7 +38,7 @@ hardware/
 │   ├── README.md
 │   ├── epd_c6_slimbadge_pro_v2.kicad_{pcb,pro,prl}
 │   ├── epd_c6_slimbadge_pro_v2.zip # 3 文件 KiCad 工程包
-│   ├── BOM_SZLCSC_SlimBadge_C6_pro_v2.csv / BOM_JLCSMT_SlimBadge_C6_pro_v2.csv  # 57 行 / 134 颗
+│   ├── BOM_SZLCSC_SlimBadge_C6_pro_v2.csv / BOM_JLCSMT_SlimBadge_C6_pro_v2.csv  # 56 行 / 134 颗
 │   ├── CPL_JLCSMT_SlimBadge_C6_pro_v2.csv # 133 颗贴片坐标
 │   └── Gerber_PCB_pro_v2.zip   # 一键下单 Gerber 压缩包 (13 文件)
 ├── pcb_lite/                   # SlimBadge-C6 Lite 精简版 (4 层主板 + Gerber_PCB_lite.zip)
