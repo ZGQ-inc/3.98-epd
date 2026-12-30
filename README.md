@@ -58,20 +58,16 @@
 │
 ├── hardware/                 # 全部硬件工程、3D 打印 STL、嘉立创打样与 EDA Pro 导入包
 │   ├── README.md             # 硬件总览、嘉立创打样/省钱下单指南、3D 打印与组装教程
-│   ├── BOM.md                # Rev 2.2 硬件物料清单与 Pro / Lite 差异对照 (v1 归档见 3d_models/v1_legacy/)
-│   ├── PRICE_REFERENCE.md    # 顶配 (Pro) 单套硬件成本基准与 Rev 2.2 新增物料说明
-│   ├── PCB_TODO.md           # Rev 2.2 PCB/原理图/V3.2 外壳改版规格与完成核对清单
-│   ├── pcb_pro/              # SlimBadge-C6 Pro 纯国产旗舰版 KiCad / .epro2 工程、BOM/CPL 与 Gerber 包
-│   ├── pcb_lite/             # SlimBadge-C6 Lite 精简版 KiCad 工程、BOM/CPL 与 Gerber 包
-│   ├── panel_pro_2up/        # Pro 单设计 180° 阴阳 2 拼版 (99.0×80.0mm, 3 文件工程包 + Gerber)
-│   ├── nfc_fpc/              # [可选] 独立 2 层 NFC 天线 FPC 软板 KiCad / .epro2 工程、SMT 清单与 Gerber 包
-│   ├── nfc_fpc_universal/    # [推荐] 通用 NFC 天线 FPC v3 与 12 拼版 (98.8×98.8mm, 共用 2.13)
-│   ├── eda_pro/              # KiCad 8 清洗兼容 EasyEDA Pro 导入包 (Pro / Lite / NFC FPC)
-│   ├── stl/                  # 独立即打 V3.2 水密 STL 目录 (9 个平放 Z>=0 可切片模型)
-│   ├── 3d_models_v2/         # V3.2 FreeCAD 导出目录 (装配 STL、print_ready/ 与 MultiPart 3MF)
-│   ├── 3d_models/            # 同步版 MultiPart 3MF / OpenSCAD 参考 / 预览模型与 v1_legacy/ 归档
-│   ├── renders/              # KiCad PCB / NFC FPC 3D 硬件渲染图
-│   └── fpc_adapter/          # v1 屏幕 0.8mm 转 0.5mm 45° 转接板历史归档工程 (含 .epro / 导入包)
+│   ├── BOM.md                # 硬件物料清单 (历史归档见 hardware/old/)
+│   ├── PRICE_REFERENCE.md    # 硬件成本基准与物料说明
+│   ├── PCB_TODO.md           # PCB/原理图/外壳改版核对清单
+│   ├── pcb_398/              # 🎯 3.98" 唯一主线主板（原 pcb_pro_v2，CHT40MEMS 已修焊盘，DRC 0/0/0）
+│   ├── nfc_fpc_universal/    # 🎯 通用 NFC 天线 FPC v3 与 12 拼版 (98.8×98.8mm, 共用 2.13)
+│   ├── eda_pro/              # 主线 EasyEDA Pro 导入包 (pcb_398 + 通用 NFC 12 拼)
+│   ├── stl/                  # 🎯 独立即打 V3.2 水密 STL 目录 (9 个平放 Z>=0 可切片模型)
+│   ├── 3d_models/            # 同步版 MultiPart 3MF / OpenSCAD 参考 / 预览模型与 components/ 3D 库
+│   ├── renders/              # 当前 V3.2 外壳与产品渲染图
+│   └── old/                  # 已废弃工程归档（pcb_lite / pcb_pro / pcb_std / panel_pro_2up / nfc_fpc / fpc_adapter / universal_v_stand / 3d_models_v2 / enclosure_v1_legacy 等）
 │
 ├── cf_pages/               # 部署至 Cloudflare Pages 的 100% 离线独立 PWA 控制端
 │   ├── README.md           # Cloudflare Pages 部署说明

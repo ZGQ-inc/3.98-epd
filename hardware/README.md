@@ -3,25 +3,21 @@
 本目录包含 **3.98 英寸四色电子墨水屏随身伴侣 (`SlimBadge-C6 Rev 2.2`)** 的全部 PCB/FPC KiCad 工程、2026-12-16 最新 `.epro2` 直开工程与 EasyEDA Pro 导入包、生产 Gerber/BOM/CPL、**`build123d` 参数化水密外壳 STL (`stl/`)**、产品级渲染图 (`renders/`) 与历史 v1 归档 (`3d_models/`)。
 
 > 📘 **深入阅读电路与结构巧思**：详见 **[`DESIGN.md`](DESIGN.md)**（涵盖 L 型双耳布局、`SY6970` NVDC 旁路供电与弃用 `CH224K` 效率取舍、`SW1` 逻辑硬断电、`D2` 唤醒解耦、`AW9523B` POR 防误触、`R5=100kΩ` 防漏电、`NT3H2111` 单线圈调谐、MagSafe 凹槽与光学隔光坝、以及已知局限）。  
-> 🧩 **跨版本通用附件**：**[通用 NFC 天线 FPC v3 & 12 拼版 (`nfc_fpc_universal/`)](nfc_fpc_universal/README.md)**（零交叉 `0.35/0.40mm` 全同心 `R` 圆角、`98.8×98.8mm` 12 拼） · **[通用超薄磁吸配重底座 v3 (`universal_v_stand/`)](universal_v_stand/README.md)**（`64×35×9.95mm ≤1cm`、适配 `Fe5×2+Fe10` 汽车铁块、独立侧暗线隧道、`4×N52` 墙面磁吸、`4×Ø6×0.5mm` 脚垫）。
+> 🧩 **当前保留主线模块**：**[3.98" 主体 PCB (`pcb_398/`)](pcb_398/README.md)**（原 `pcb_pro_v2`，`CHT40MEMS` 焊盘已修复，DRC `0/0/0`） · **[通用 NFC 天线 FPC v3 (`nfc_fpc_universal/`)](nfc_fpc_universal/README.md)**（`98.8×98.8mm` 12 拼，共用 `2.13`） · 配套底座/手柄维护于 `2.13-epd` 仓库 `hardware/dock_213/`、`hardware/pad_213/`。**`pcb_lite`、`pcb_pro`、`pcb_std`、`panel_pro_2up`、`fpc_adapter`、`nfc_fpc`、`universal_v_stand` 及旧外壳已全部废弃归档至 [`old/`](old/README.md)。**
 
 ## 🖼️ 最新硬件与外壳渲染画廊
 
-| `pro_v2` 主板正面 (`F.Cu`) | `pro_v2` 主板背面 (`B.Cu`) | `pro_v2` 等轴测 (`ISO`) | 阴阳 2 拼版 (`panel_pro_2up`) |
+| `pcb_398` 主板正面 (`F.Cu`) | `pcb_398` 主板背面 (`B.Cu`) | `pcb_398` 等轴测 (`ISO`) | 内部结构与巧思特写 |
 | :---: | :---: | :---: | :---: |
-| <img src="pcb_pro_v2/renders/pro_v2_top.png" width="210" alt="3.98 Pro v2 Top"> | <img src="pcb_pro_v2/renders/pro_v2_bottom.png" width="210" alt="3.98 Pro v2 Bottom"> | <img src="pcb_pro_v2/renders/pro_v2_iso.png" width="210" alt="3.98 Pro v2 ISO"> | <img src="panel_pro_2up/renders/panel_pro_2up_top.png" width="210" alt="3.98 2-UP Panel"> |
+| <img src="pcb_398/renders/pro_v2_top.png" width="210" alt="pcb_398 Top"> | <img src="pcb_398/renders/pro_v2_bottom.png" width="210" alt="pcb_398 Bottom"> | <img src="pcb_398/renders/pro_v2_iso.png" width="210" alt="pcb_398 ISO"> | <img src="renders/enclosure_b123d_interior.png" width="210" alt="3.98 Interior"> |
 
-| `pro_v2` 裸板正面 (`bare`) | `pro_v2` 裸板背面 (`bare`) | `pro_v2` 裸板等轴测 (`bare`) | NFC FPC 等轴测 |
+| `pcb_398` 裸板正面 (`bare`) | `pcb_398` 裸板背面 (`bare`) | `pcb_398` 裸板等轴测 (`bare`) | X-Ray 装配透视 |
 | :---: | :---: | :---: | :---: |
-| <img src="pcb_pro_v2/renders/pro_v2_bare_top.png" width="210" alt="3.98 Pro v2 Bare Top"> | <img src="pcb_pro_v2/renders/pro_v2_bare_bottom.png" width="210" alt="3.98 Pro v2 Bare Bottom"> | <img src="pcb_pro_v2/renders/pro_v2_bare_iso.png" width="210" alt="3.98 Pro v2 Bare ISO"> | <img src="renders/nfc_antenna_fpc_iso.png" width="210" alt="3.98 NFC ISO"> |
+| <img src="pcb_398/renders/pro_v2_bare_top.png" width="210" alt="pcb_398 Bare Top"> | <img src="pcb_398/renders/pro_v2_bare_bottom.png" width="210" alt="pcb_398 Bare Bottom"> | <img src="pcb_398/renders/pro_v2_bare_iso.png" width="210" alt="pcb_398 Bare ISO"> | <img src="renders/enclosure_b123d_xray.png" width="210" alt="3.98 X-Ray"> |
 
-| Lite 主板正面 (`F.Cu`) | Lite 主板背面 (`B.Cu`) | NFC FPC 背面线圈 | 内部结构与巧思特写 |
+| 精确剖面图 | 参数总览与三视图 | — | — |
 | :---: | :---: | :---: | :---: |
-| <img src="renders/slimbadge_c6_lite_top.png" width="210" alt="3.98 Lite Top"> | <img src="renders/slimbadge_c6_lite_bottom.png" width="210" alt="3.98 Lite Bottom"> | <img src="renders/nfc_antenna_fpc_bottom_3d.png" width="210" alt="3.98 NFC Bottom"> | <img src="renders/enclosure_b123d_interior.png" width="210" alt="3.98 Interior"> |
-
-| X-Ray 装配透视 | 精确剖面图 | 参数总览与三视图 | — |
-| :---: | :---: | :---: | :---: |
-| <img src="renders/enclosure_b123d_xray.png" width="210" alt="3.98 X-Ray"> | <img src="renders/enclosure_b123d_sections.png" width="210" alt="3.98 Sections"> | <img src="renders/product_spec_sheet.png" width="210" alt="3.98 Spec Sheet"> | — |
+| <img src="renders/enclosure_b123d_sections.png" width="210" alt="3.98 Sections"> | <img src="renders/product_spec_sheet.png" width="210" alt="3.98 Spec Sheet"> | — | — |
 
 ---
 
@@ -33,23 +29,16 @@ hardware/
 ├── BOM.md                      # Rev 2.2 硬件物料清单与 Pro / Lite 差异对照（已移除 Std 档位）
 ├── PRICE_REFERENCE.md          # 顶配 (Pro) 硬件成本基准与 Rev 2.2 新增物料说明
 ├── PCB_TODO.md                 # Rev 2.2 PCB/原理图 & V3.2 外壳改版规格与完成核对清单
-├── pcb_pro/                    # [基线保留] SlimBadge-C6 Pro Rev 2.2 (4 层主板 + .epro2 + Gerber_PCB_pro.zip)
-├── pcb_pro_v2/                 # 🎯 [当前主线 Rev 2.3] CW2217(含C_FG_VDD) + OTG_EN + 330Ω ILIM + PPTC/J_EXT (DRC 0/0/0)
+├── pcb_398/                    # 🎯 [唯一主线 Rev 2.3] 原 pcb_pro_v2：CW2217 + OTG_EN + 330Ω ILIM + PPTC/J_EXT + CHT40MEMS 焊盘修复 (DRC 0/0/0)
 │   ├── README.md
 │   ├── epd_c6_slimbadge_pro_v2.kicad_{pcb,pro,prl}
 │   ├── epd_c6_slimbadge_pro_v2.zip # 3 文件 KiCad 工程包
 │   ├── BOM_SZLCSC_SlimBadge_C6_pro_v2.csv / BOM_JLCSMT_SlimBadge_C6_pro_v2.csv  # 56 行 / 134 颗
 │   ├── CPL_JLCSMT_SlimBadge_C6_pro_v2.csv # 133 颗贴片坐标
-│   └── Gerber_PCB_pro_v2.zip   # 一键下单 Gerber 压缩包 (13 文件)
-├── pcb_lite/                   # SlimBadge-C6 Lite 精简版 (4 层主板 + Gerber_PCB_lite.zip)
-├── panel_pro_2up/              # 🎯 Pro v2 单设计 180° 阴阳 2 拼版 (99.0×80.0mm, DRC 0/0/0)
-│   ├── epd_panel_pro_2up.kicad_{pcb,pro,prl}
-│   ├── epd_panel_pro_2up.zip   # 3 文件 KiCad 工程包 (.kicad_pcb / .kicad_prl / .kicad_pro)
-│   ├── Gerber_Panel_Pro_2UP.zip # 一键下单 Gerber 压缩包 (13 文件)
-│   └── renders/                # 拼板正反面与等轴测 3D 渲染图
-├── nfc_fpc/                    # [非必要/可选增强] 3.98 专用 2 层无源 NFC 天线 FPC (62×38mm, 体验券/大面积保底)
-├── nfc_fpc_universal/          # 🎯 [推荐主方案] 通用 2 层 NFC 天线 FPC v3 (29.6×19.5mm + 12 拼版, 98.8×98.8mm, 共用 2.13)
-├── eda_pro/                    # KiCad 8 清洗 EasyEDA Pro 导入包 (pro_v2 / panel_pro_2up 均 DRC=0/0/0，不含新 .epro2)
+│   ├── epd_c6_slimbadge_pro_v2_ibom.html # 深色模式交互式 BOM
+│   └── Gerber_PCB_pro_v2.zip   # 一键下单 Gerber 压缩包
+├── nfc_fpc_universal/          # 🎯 通用 2 层 NFC 天线 FPC v3 (29.6×19.5mm + 12 拼版, 98.8×98.8mm, 共用 2.13)
+├── eda_pro/                    # 当前主线 EasyEDA Pro 导入包（pcb_398 + 通用 NFC 12 拼）
 ├── stl/                        # 🎯 独立即打 V3.2 水密 STL (平放 Z>=0，共 9 个零件)
 │   ├── case_front_0.7glass.stl # 0.7mm 强化玻璃视窗前框 (0.55mm 防刮手整体倒角 + 光窗 + LED1 导光孔)
 │   ├── case_middle_L_frame.stl # 一体 L 形中框 (板上卧贴 Type-C 口 / Push-Push TF 槽 / U1 天线让位 / 右侧挂绳槽 / SW4 复位孔 / BZ1 声孔)
@@ -60,14 +49,13 @@ hardware/
 │   ├── lanyard_pin.stl         # 右侧壁居中隐藏式沙漏型挂绳锁销 (对齐 2.13epd 结构)
 │   ├── light_pipe_front_led1.stl # 正面 LED1 (WS2812B-1313-V6) 透明 PETG 导光柱
 │   └── light_pipe_rear_leds.stl  # C 口旁 LED2~LED5 四色辅助灯透明 PETG 一体 4 柱导光条
-├── 3d_models_v2/               # FreeCAD 1.1 生成目录 (装配坐标 STL、print_ready/ 平放 STL 及 SlimBadge_C6_MultiPart.3mf)
-├── 3d_models/                  # 同步版 MultiPart 3MF / OpenSCAD 参考 / 装配与预览 STL / v1_legacy/ 归档
-├── renders/                    # 高清 PCB / NFC FPC 3D 硬件渲染图
-└── fpc_adapter/                # 屏幕供应商 0.8mm 转 0.5mm 45° 辅助转接板归档资料 (含 EasyEDA Pro 导入包)
+├── 3d_models/                  # 同步版 MultiPart 3MF / OpenSCAD 参考 / 预览模型与 components/ 3D 库
+├── renders/                    # 当前 V3.2 外壳与装配渲染图
+└── old/                        # 废弃工程归档（pcb_lite / pcb_pro / pcb_std / panel_pro_2up / nfc_fpc / fpc_adapter / universal_v_stand / 3d_models_v2 / enclosure_v1_legacy 等，见 old/README.md）
 ```
 
-> ⚠️ **关于转接板作废归档说明**：  
-> 原自制 45° FPC 转接排线工程仅完成物理引脚间距转换（0.8mm 转 0.5mm），而 3.98" 四色屏（`SE0398NZ07`）需要高达 +22V / -20V / +15V 物理驱动偏压，普通驱动板无法正常工作。因此自制转接板已归档至 [`fpc_adapter/`](fpc_adapter/)，新版整机推荐使用自带完整高压升压电路的 [`pcb_pro/`](pcb_pro/README.md) / [`pcb_lite/`](pcb_lite/README.md)，分体手焊方案可参考立创开源硬件平台 [@flamj0 的墨水屏 FPC 转接板](https://oshwhub.com/flamj0/mo-shui-ping-fpc-zhuan-jie-ban)。
+> ⚠️ **废弃归档说明**：  
+> `pcb_lite/`、`pcb_pro/`、`pcb_std/`、`panel_pro_2up/`、`fpc_adapter/`、`nfc_fpc/`、`universal_v_stand/`、`3d_models_v2/` 及 `enclosure_v1_legacy/` 已全部移入 [`old/`](old/README.md)。当前请仅使用 [`pcb_398/`](pcb_398/README.md) 与 [`nfc_fpc_universal/`](nfc_fpc_universal/README.md)（`old/panel_pro_2up/` 未同步 `CHT40MEMS` 焊盘修复，请勿直接下单）。
 
 ---
 
@@ -100,12 +88,13 @@ hardware/
 
 | 拼版类型 | 目录与生产包 | 尺寸与排列 | 验证与分板提示 |
 | :--- | :--- | :--- | :--- |
-| **3.98 Pro v2 阴阳 2 拼版 (`panel_pro_2up`)** | [`panel_pro_2up/epd_panel_pro_2up.zip`](panel_pro_2up/epd_panel_pro_2up.zip) / [`Gerber_Panel_Pro_2UP.zip`](panel_pro_2up/Gerber_Panel_Pro_2UP.zip) | **`99.00 × 80.00 mm`**；2× **完全相同** `epd_c6_slimbadge_pro_v2` 180° 阴阳咬合（`B1:0°` / `B2:180°`），`2.0 mm` 内间隙、2 处 `5.0 mm` 邮票孔连筋 + 两侧 `1.6 mm` 工艺边（每桥居中 `1×Ø0.55 mm` NPTH，5 片 = 10 块板） | **`loops=6, bad_deg=0`、`DRC 0/0/0`**、两端天线 4 层 0 漏铜；导入包 [`eda_pro/epd_panel_pro_2up_EasyEDA_Pro_Import.zip`](eda_pro/epd_panel_pro_2up_EasyEDA_Pro_Import.zip)；**建议先剪开分板再焊接 `U1`**，分板用斜口钳剪断连筋而非手掰 |
+| **3.98 主体单板 (`pcb_398`)** | [`pcb_398/epd_c6_slimbadge_pro_v2.zip`](pcb_398/epd_c6_slimbadge_pro_v2.zip) / [`Gerber_PCB_pro_v2.zip`](pcb_398/Gerber_PCB_pro_v2.zip) | 当前唯一主线，`U7 CHT40MEMS` 已修复官方 `1.4×0.8mm` 焊盘与底部净空 | **`DRC 0/0/0`** |
+| **3.98 历史 2 拼版 (`old/panel_pro_2up`)** | [`old/panel_pro_2up/epd_panel_pro_2up.zip`](old/panel_pro_2up/epd_panel_pro_2up.zip) | 旧版 `99.00 × 80.00 mm` 归档（未同步 `CHT40MEMS` 修复） | 勿直接下单 |
 | **通用 NFC 天线 12 拼版 (`nfc_fpc_universal`)** | [`nfc_fpc_universal/Gerber_NFC_Universal_12up_Panel.zip`](nfc_fpc_universal/Gerber_NFC_Universal_12up_Panel.zip) / [`nfc_antenna_universal_12up_panel_EasyEDA_Pro_Import.zip`](nfc_fpc_universal/nfc_antenna_universal_12up_panel_EasyEDA_Pro_Import.zip) | **`98.8 × 98.8 mm`**；`3×4 = 12` 颗通用零交叉 v3 线圈（`29.6 × 19.5 mm`），`0.80 mm` 无铜 PI 断裂桥（5 片 = 60 颗），`3.98` / `2.13` 双平台通用 | **`DRC 0/0/0`**、全匝同心圆角、无 V-CUT，到货剪断 PI 桥即分 |
 
 ### 1. 4 层 0.8 mm PCB 推荐下单工艺（最低成本 + 免费项全勾）
 
-以下为当前成本最低且已勾选全部免费项的嘉立创实测参数（适用于 `pcb_pro`、`pcb_lite`、`panel_pro_2up`）：
+以下为当前成本最低且已勾选全部免费项的嘉立创实测参数（适用于 `pcb_398`）：
 
 | 工艺项 | 推荐选项 | 工艺项 | 推荐选项 |
 | :--- | :--- | :--- | :--- |
@@ -154,7 +143,7 @@ hardware/
 
 ---
 
-## 🔌 v1 分体手焊电气接线指南 (Legacy Wiring & Soldering Guide, 见 [`3d_models/v1_legacy/`](3d_models/v1_legacy/))
+## 🔌 v1 分体手焊电气接线指南 (Legacy Wiring & Soldering Guide, 见 [`old/enclosure_v1_legacy/`](old/enclosure_v1_legacy/))
 
 整机电气系统由 **3.98" 四色墨水屏**、**高压转接驱动板**、**ESP32-C3 SuperMini 核心板**、**TP4056 充电保护板**、**3.7V 聚合物锂电池** 以及 **微型滑动开关** 组成。
 
@@ -301,7 +290,7 @@ flowchart TD
 
 ---
 
-## 🔧 v1 分体手焊装配步骤示意 (`3d_models/v1_legacy/`)
+## 🔧 v1 分体手焊装配步骤示意 (`old/enclosure_v1_legacy/`)
 
 1. **热熔螺母安装**:
    - 取 8 颗 M2 铜螺母（外径 3.2mm，高 3.0~3.5mm），使用电烙铁压头（温度 260~280℃）分别垂直压入 `3d_models/v1_legacy/case_front.stl` 背面的 4 个定位孔与 `3d_models/v1_legacy/case_middle.stl` 背面的 4 个沉孔座，轻压热熔至与塑料表面平齐。
