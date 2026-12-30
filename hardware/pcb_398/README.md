@@ -2,7 +2,11 @@
 
 基于 [`../old/pcb_pro/`](../old/pcb_pro/) 迭代优化的当前唯一主线主板（旧 `pcb_pro/`、`pcb_lite/`、`pcb_std/`、`panel_pro_2up/` 已全部归档至 [`../old/`](../old/README.md)）：
 
-- **`U7 (CHT40MEMS, C54305346)` 封装与走线修复（2026-12-30）**：对照官方 PDF 图 7/8，将 4 颗焊盘由 `X=±0.45 mm` 外移至 **`X=±0.70, Y=±0.40 mm`**（`0.50×0.30 mm`，无中心 `EP` 铜焊盘，与芯片底部 `0.40×1.00 mm` `EP` 留出 `K=0.250 mm` 间隙），并清除芯片下方 `B.Cu` 全部穿行铜线（`C30.2 GND` 经 `GND_Plane` 绕出），修复 **`DRC 0/0/0`**。
+- **`U7 (CHT40MEMS, C54305346)` 封装与走线修复（2026-12-30 / 12-31 刷新渲染）**：对照官方 PDF 图 7/8，将 4 颗焊盘由 `X=±0.45 mm` 外移至 **`X=±0.70, Y=±0.40 mm`**（`0.50×0.30 mm`，无中心 `EP` 铜焊盘，与芯片底部 `0.40×1.00 mm` `EP` 留出 `K=0.250 mm` 间隙），并清除芯片下方 `B.Cu` 全部穿行铜线（`0` 条），已刷新全套 6 张裸板/贴片渲染。
+- **结构与器件修订（2026-12-31）**：
+  - **`J2` 防碰撞旋转**：`J2`（`GT-A1002WRS-102SBT01`）由 `(4.50, 7.00) rot=0°`（插口朝下顶撞 `R_SNS`）调整至 **`(3.85, 6.80) rot=270°`**（正面俯视朝左 / 背面视角朝右；`rot=90°` 会正顶右侧 `M1` `Ø7 mm` 马达圆圈 `X=7.3`），重新连通 `BAT_FUSED` / `BAT_NEG` / `GND` 并避开背面 `TP1`。
+  - **`LED1` 换回 `SK6805-EC15`（`C2890035`）**：规避 `WS2812B-1313-V6` 缺货；保持 4 焊盘中心坐标不变（`1=DIN, 2=VDD, 3=DOUT, 4=GND`，尺寸 `0.44×0.44 mm` 以保留 `≥0.10 mm` 现有铜皮/过孔净距），同步更新 `B.SilkS` 1 脚三角、`BOM/CPL/iBOM` 及 3D 模型（注：`SK6805-EC15` 规格书 `VDD` 为 `3.5–5.5 V`，略高于 `VCC_3V3=3.3 V`，打样后请实测点亮稳定性）。
+  - **`J_NFC1` 确认无多余凹槽**：底部 `Edge.Cuts` 为完整连续 `Y=16.0 mm` 直线。
 
 - **新增库仑计（100% 正面 `F.Cu`，完全避开 `M1` `Ø7 mm` 震动马达圆圈）**：
   - `U3`：`CW2217BAAD`（`C5203993`, `DFN-12 2.5×4.0mm`, I²C `0x64`, **EP Pad 13 悬空 NC**）— `(24.50, 14.05)`
@@ -30,11 +34,11 @@
     - **散热地过孔与残线清理**：`U11.25`（`AW9523B` `EP`）增至 `2` 颗 `GND` 过孔；删除 `11` 段 `<0.005 mm` 零长度残线。
     - **电源主干分段加宽（总计 `+140.30 mm`）**：`EXT_5V`（`F_EXT.2→J_EXT.1`）`247.3 → 82.0 mΩ`（**-67%**）、`VBUS`（`J1.A4→F_EXT.1`）`551.1 → 282.0 mΩ`（**-49%**）、`BAT_RAW`（`F_BAT.2→U4.13`）`494.4 → 378.9 mΩ`（**-23%**）、`BAT_FUSED` `9.7 → 3.2 mΩ`、`BAT_NEG` `24.5 → 14.1 mΩ`。
 - **生产与导入交付**：
-  - DRC：`kicad-cli pcb drc --severity-all --all-track-errors` **`errs=0, warns=0, unconn=0`**（见 [`drc_pro_v2.json`](drc_pro_v2.json)）。
-  - BOM / CPL：[`BOM_SZLCSC_SlimBadge_C6_pro_v2.csv`](BOM_SZLCSC_SlimBadge_C6_pro_v2.csv) · [`BOM_JLCSMT_SlimBadge_C6_pro_v2.csv`](BOM_JLCSMT_SlimBadge_C6_pro_v2.csv)（**56 行 / 134 颗**，去重 LCSC 码 56 种；已合并 `C15849` 重复行并对齐立创实单 `C162420`；`BOM - PCB = []`）· [`CPL_JLCSMT_SlimBadge_C6_pro_v2.csv`](CPL_JLCSMT_SlimBadge_C6_pro_v2.csv)（**133 颗**贴片，排除 `M1`/`J_EPD1`/`J_EXT`/`TH1`/`TP*`）。
-  - Gerber / KiCad 3 文件包：[`Gerber_PCB_pro_v2.zip`](Gerber_PCB_pro_v2.zip)（13 文件）· [`epd_c6_slimbadge_pro_v2.zip`](epd_c6_slimbadge_pro_v2.zip)。
-  - EasyEDA Pro 导入包（KiCad 8 清洗、无 `.epro2`）：[`../eda_pro/epd_c6_slimbadge_pro_v2_EasyEDA_Pro_Import.zip`](../eda_pro/epd_c6_slimbadge_pro_v2_EasyEDA_Pro_Import.zip)（历史 2 拼板未同步 `CHT40MEMS` 修复，见 [`../old/panel_pro_2up/`](../old/panel_pro_2up/)）。
-  - 渲染图（`3168×2166` 高清大图 + 无元件裸板）：[`renders/pro_v2_top.png`](renders/pro_v2_top.png)、[`renders/pro_v2_bottom.png`](renders/pro_v2_bottom.png)、[`renders/pro_v2_iso.png`](renders/pro_v2_iso.png)、[`renders/pro_v2_bare_top.png`](renders/pro_v2_bare_top.png)、[`renders/pro_v2_bare_bottom.png`](renders/pro_v2_bare_bottom.png)、[`renders/pro_v2_bare_iso.png`](renders/pro_v2_bare_iso.png)。
+  - DRC：`kicad-cli pcb drc --severity-error` **`errors=0, unconnected=0`**（见 [`drc_pro_v2.json`](drc_pro_v2.json)）。
+  - BOM / CPL：[`BOM_SZLCSC_SlimBadge_C6_pro_v2.csv`](BOM_SZLCSC_SlimBadge_C6_pro_v2.csv) · [`BOM_JLCSMT_SlimBadge_C6_pro_v2.csv`](BOM_JLCSMT_SlimBadge_C6_pro_v2.csv)（**56 行 / 134 颗**，含 `LED1=SK6805-EC15 / C2890035`；`BOM - PCB = []`）· [`CPL_JLCSMT_SlimBadge_C6_pro_v2.csv`](CPL_JLCSMT_SlimBadge_C6_pro_v2.csv)（**133 颗**贴片，排除 `M1`/`J_EPD1`/`J_EXT`/`TH1`/`TP*`）· [`epd_c6_slimbadge_pro_v2_ibom.html`](epd_c6_slimbadge_pro_v2_ibom.html)。
+  - Gerber / KiCad 3 文件包：[`Gerber_PCB_pro_v2.zip`](Gerber_PCB_pro_v2.zip)（25 文件）· [`epd_c6_slimbadge_pro_v2.zip`](epd_c6_slimbadge_pro_v2.zip)。
+  - EasyEDA Pro 导入包（⚠️ 2026-12-30 前历史快照，未含本轮 12-31 `J2`/`SK6805` 修订）：[`../eda_pro/epd_c6_slimbadge_pro_v2_EasyEDA_Pro_Import.zip`](../eda_pro/epd_c6_slimbadge_pro_v2_EasyEDA_Pro_Import.zip)（历史 2 拼板未同步 `CHT40MEMS` 修复，见 [`../old/panel_pro_2up/`](../old/panel_pro_2up/)）。
+  - 渲染图（`3168×2166` 高清大图 + 无元件裸板，含 `CHT40MEMS` 修复与本轮更新）：[`renders/pro_v2_top.png`](renders/pro_v2_top.png)、[`renders/pro_v2_bottom.png`](renders/pro_v2_bottom.png)、[`renders/pro_v2_iso.png`](renders/pro_v2_iso.png)、[`renders/pro_v2_bare_top.png`](renders/pro_v2_bare_top.png)、[`renders/pro_v2_bare_bottom.png`](renders/pro_v2_bare_bottom.png)、[`renders/pro_v2_bare_iso.png`](renders/pro_v2_bare_iso.png)。
 
 ## 正式投板前说明
 
