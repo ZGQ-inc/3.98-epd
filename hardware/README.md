@@ -39,17 +39,16 @@ hardware/
 │   └── Gerber_PCB_pro_v2.zip   # 一键下单 Gerber 压缩包
 ├── nfc_fpc_universal/          # 🎯 通用 2 层 NFC 天线 FPC v3 (29.6×19.5mm + 12 拼版, 98.8×98.8mm, 共用 2.13)
 ├── eda_pro/                    # 当前主线 EasyEDA Pro 导入包（pcb_398 + 通用 NFC 12 拼）
-├── stl/                        # 🎯 独立即打 V3.3 水密 STL (平放 Z>=0，共 10 个零件)
+├── stl/                        # 🎯 独立即打 V3.3 水密 STL (平放 Z>=0，共 9 个零件)
 │   ├── case_front_0.7glass.stl # 0.7mm 强化玻璃前框 (U8 亚克力槽 + LED1 Ø3.4 柔光罩台阶孔 + U7 错位透气槽，企口避让顶边接口)
-│   ├── case_middle_L_frame.stl # 一体 L 形中框 (4.85mm, 80.8×44.8mm 电池限位围栏, SW1..3 T 型滑槽, Type-C/TF/右侧挂绳槽)
-│   ├── case_back_slim.stl      # V3.3 超薄磁吸后盖 (完整 1.00mm J1 顶壁, SW1..3 下探锁止顶, 4 根 PCB 压紧柱, MagSafe+NFC 内槽, 4 腔隔光坝)
+│   ├── case_middle_L_frame.stl # 一体 L 形中框 (4.85mm, 1.0mm 低电池定位边, BZ1 左侧长条出声槽, LED2..5 顶边水平直槽侧发光, SW1..3 T 型滑槽)
+│   ├── case_back_slim.stl      # V3.3 纯平超薄磁吸后盖 (背面无灯孔/无音孔不挡 MagSafe, 完整 1.00mm J1 顶壁, SW1..3 锁止顶, 4 根 PCB 压紧柱)
 │   ├── button_cap_sw2.stl      # V3.3 T 型滑槽 SW2 (BOOT) 侧按帽 (合盖锁止)
-│   ├── button_cap_sw3.stl      # V3.3 T 型滑槽 SW3 (功能键) 侧按帽 (合盖锁止)
+│   ├── button_cap_sw3.stl      # V3.3 T 型滑槽 SW3 (功能键) 侧按帽 (合盖锁止，左翼收窄避让 LED5)
 │   ├── switch_cap_slim.stl     # V3.3 T 型滑槽 MSK12C02 (1.0–1.5mm 柄公差适配) 防脱电源推钮
 │   ├── lanyard_pin.stl         # 右侧壁居中隐藏式沙漏型挂绳锁销
 │   ├── diffuser_rgb_led1.stl   # 共用 LED1 (SK6805-EC15) Ø3.32mm 微弧柔光罩 (乳白/半透，与 2.13 共用)
-│   ├── acrylic_als_window.stl  # 共用 U8 (LTR-303ALS-01) 3.40×3.40×0.80mm (R0.35) 亚克力透光片参考件 (与 2.13 共用)
-│   └── light_pipe_rear_leds.stl # C 口旁 LED2~LED5 四色辅助灯透明 4 柱导光条 (亦支持直接滴注透明 UV 胶)
+│   └── acrylic_als_window.stl  # 共用 U8 (LTR-303ALS-01) 3.40×3.40×0.80mm (R0.35) 亚克力透光片参考件 (与 2.13 共用)
 ├── 3d_models/                  # 同步版 MultiPart 3MF / OpenSCAD 参考 / 预览模型与 components/ 3D 库
 ├── renders/                    # 当前 V3.2 外壳与装配渲染图
 └── old/                        # 废弃工程归档（pcb_lite / pcb_pro / pcb_std / panel_pro_2up / nfc_fpc / fpc_adapter / universal_v_stand / 3d_models_v2 / enclosure_v1_legacy 等，见 old/README.md）
@@ -60,21 +59,20 @@ hardware/
 
 ---
 
-## 🖨️ V3.3 主线外壳 3D 打印参数推荐 ([`hardware/stl/`](stl/) · 共 10 件)
+## 🖨️ V3.3 主线外壳 3D 打印参数推荐 ([`hardware/stl/`](stl/) · 共 9 件)
 
-> 整机装配总尺寸 **`103.0 × 74.0 × 7.45 mm`**（前框 `1.60` + 中框 `4.85` + 后盖 `1.00 mm`，由 [`scripts/build_enclosure_398_b123d.py`](scripts/build_enclosure_398_b123d.py) 直接读取 Rev25 `epd_c6_slimbadge_pro_v2.kicad_pcb` 参数化生成）；全 10 件水密 STL 与 STEP 经 **`356` 个真实 KiCad PCB 实体 + `M1` + 电池 + 玻璃**校验 **0 碰撞**、**15/15 光学/声学/`J1` 顶壁射线通过**、**12/12 `manifold3d` 运动干涉通过**（成品/透视/剖面/爆炸图见 [`renders/enclosure_b123d_*.png`](renders/)）。
+> 整机装配总尺寸 **`103.0 × 74.0 × 7.45 mm`**（前框 `1.60` + 中框 `4.85` + 后盖 `1.00 mm`，由 [`scripts/build_enclosure_398_b123d.py`](scripts/build_enclosure_398_b123d.py) 直接读取 Rev25 `epd_c6_slimbadge_pro_v2.kicad_pcb` 参数化生成）；全 9 件水密 STL 与 STEP 经 **`356` 个真实 KiCad PCB 实体 + `M1` + 电池 + 玻璃**校验 **0 碰撞**、光学/侧发光/侧出声/`J1` 顶壁射线与 `manifold3d` 运动干涉全通过（渲染图见 [`renders/enclosure_b123d_*.png`](renders/)）。
 
 | 打印部件 | 平放实测尺寸 (`X × Y × Z mm`) | 推荐层高 | 填充率 | 支撑设置 | 推荐材料与打印方向 |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | [`case_front_0.7glass.stl`](stl/case_front_0.7glass.stl) | `103.00 × 74.00 × 3.80` | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂；正面朝下平放（含 `U8` 亚克力槽、`LED1` `Ø3.4` 柔光罩槽与向下 M2 支柱） |
-| [`case_middle_L_frame.stl`](stl/case_middle_L_frame.stl) | `103.00 × 74.00 × 5.27` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | PETG / ABS / 树脂；底面平放（含 `80.8×44.8mm` 电池限位围栏、`SW1..3` T 型滑槽及企口避让） |
-| [`case_back_slim.stl`](stl/case_back_slim.stl) | `103.00 × 74.00 × 4.30` | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂；外背面朝下平放（完整 `1.00mm` `J1` 顶壁、`SW1..3` 锁止顶、4 根 PCB 压紧柱、MagSafe+NFC 内槽） |
+| [`case_middle_L_frame.stl`](stl/case_middle_L_frame.stl) | `103.00 × 74.00 × 5.27` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | PETG / ABS / 树脂；含 **`1.0mm` 低电池定位边**（无压筋便于贴胶固定）、**`BZ1` 左侧长条出声槽**、**`LED2..5` 顶边水平直槽**与 T 型滑槽 |
+| [`case_back_slim.stl`](stl/case_back_slim.stl) | `103.00 × 74.00 × 4.30` | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂；**背面无灯孔/无音孔**（磁吸不遮挡）、完整 `1.00mm` `J1` 顶壁、`SW1..3` 锁止顶、MagSafe+NFC 内槽 |
 | [`switch_cap_slim.stl`](stl/switch_cap_slim.stl) | `5.80 × 2.99 × 2.81` | 0.08 - 0.12 mm | 100% | 无需支撑 | PETG / 高韧性树脂；T 型翼片滑入中框，合盖由后盖锁止 |
-| [`button_cap_sw2.stl`](stl/button_cap_sw2.stl) / [`button_cap_sw3.stl`](stl/button_cap_sw3.stl) | `5.80 × 2.85 × 3.25` | 0.08 - 0.12 mm | 100% | 无需支撑 | PETG / 高韧性树脂；T 型翼片滑入中框，合盖由后盖锁止 |
+| [`button_cap_sw2.stl`](stl/button_cap_sw2.stl) / [`button_cap_sw3.stl`](stl/button_cap_sw3.stl) | `5.80/5.10 × 2.85 × 3.25` | 0.08 - 0.12 mm | 100% | 无需支撑 | PETG / 高韧性树脂；T 型翼片滑入中框（`SW3` 左翼收窄留隔光墙避让 `LED5`） |
 | [`lanyard_pin.stl`](stl/lanyard_pin.stl) | `2.48 × 6.56 × 2.64` | 0.08 - 0.12 mm | 100% | 无需支撑 | PETG / 尼龙 / 高韧性树脂；卡入中框右侧壁挂绳槽 |
 | [`diffuser_rgb_led1.stl`](stl/diffuser_rgb_led1.stl) | `3.32 × 3.32 × 0.93` | 0.08 - 0.10 mm | 100% | 无需支撑 | **乳白/半透明 PETG 或光敏树脂**；卡入前框 `LED1` `Ø3.40mm` 台阶窗（与 `2.13` 共用） |
 | [`acrylic_als_window.stl`](stl/acrylic_als_window.stl) | `3.40 × 3.40 × 0.80` | — | — | 激光切割参考 | **透明 PMMA 亚克力片**（`3.40×3.40×0.80 mm, R0.35`）压入 `U8` 压筋槽（与 `2.13` 共用） |
-| [`light_pipe_rear_leds.stl`](stl/light_pipe_rear_leds.stl) | `5.82 × 1.90 × 3.37` | 0.08 - 0.12 mm | 100% (无气隙) | 无需支撑 | **透明 PETG** 打印（亦可在背面 4 腔内贴胶带直接灌注透明 UV 胶固化） |
 
 > 若打印 **v1 历史分体方案外壳**（`3d_models/v1_legacy/case_front.stl` 等，尺寸 103×74×11mm 搭配 1.5mm 亚克力视窗），可同样采用外表面朝下、0.12–0.16 mm 层高与 100% 填充，按下方 v1 飞线及组装步骤制作。
 

@@ -32,8 +32,7 @@
     "button_cap_sw3",
     "lanyard_pin",
     "diffuser_rgb_led1",
-    "acrylic_als_window",
-    "light_pipe_rear_leds"
+    "acrylic_als_window"
   ],
   "fps_key": {
     "J1": {
