@@ -2,10 +2,16 @@
 
 基于 [`../old/pcb_pro/`](../old/pcb_pro/) 迭代优化的当前唯一主线主板（旧 `pcb_pro/`、`pcb_lite/`、`pcb_std/`、`panel_pro_2up/` 已全部归档至 [`../old/`](../old/README.md)）：
 
-- **`U7 (CHT40MEMS, C54305346)` 封装与走线修复（2026-12-30 / 12-31 刷新渲染）**：对照官方 PDF 图 7/8，将 4 颗焊盘由 `X=±0.45 mm` 外移至 **`X=±0.70, Y=±0.40 mm`**（`0.50×0.30 mm`，无中心 `EP` 铜焊盘，与芯片底部 `0.40×1.00 mm` `EP` 留出 `K=0.250 mm` 间隙），并清除芯片下方 `B.Cu` 全部穿行铜线（`0` 条），已刷新全套 6 张裸板/贴片渲染。
+- **`U7 (CHT40MEMS, C54305346)` 封装与走线修复（2026-12-30 / 12-31 修订）**：对照官方 PDF 图 1/图 7（底部暴露焊盘 `D2=1.00×E2=0.40 mm`、`K=0.25 REF`）与图 8（旋转 90° 后 4 颗信号焊盘 `X=±0.70, Y=±0.40 mm`、`0.50×0.30 mm`），**补回居中 Pin 5 (`GND`) 暴露焊盘 `0.40×1.00 mm`**（`K=0.25 mm` 净距，`B.Paste` 缩窗 `-0.08 mm/边` ≈ 50% 钢网率防锡膏浮高），由上方 `B.Cu` 短线引出至 `GND` 走线（无盘内过孔），并刷新 6 张高清渲染图。
 - **结构与器件修订（2026-12-31）**：
-  - **`J2` 防碰撞旋转**：`J2`（`GT-A1002WRS-102SBT01`）由 `(4.50, 7.00) rot=0°`（插口朝下顶撞 `R_SNS`）调整至 **`(3.85, 6.80) rot=270°`**（正面俯视朝左 / 背面视角朝右；`rot=90°` 会正顶右侧 `M1` `Ø7 mm` 马达圆圈 `X=7.3`），重新连通 `BAT_FUSED` / `BAT_NEG` / `GND` 并避开背面 `TP1`。
-  - **`LED1` 换回 `SK6805-EC15`（`C2890035`）**：规避 `WS2812B-1313-V6` 缺货；保持 4 焊盘中心坐标不变（`1=DIN, 2=VDD, 3=DOUT, 4=GND`，尺寸 `0.44×0.44 mm` 以保留 `≥0.10 mm` 现有铜皮/过孔净距），同步更新 `B.SilkS` 1 脚三角、`BOM/CPL/iBOM` 及 3D 模型（注：`SK6805-EC15` 规格书 `VDD` 为 `3.5–5.5 V`，略高于 `VCC_3V3=3.3 V`，打样后请实测点亮稳定性）。
+  - **`J2` 改回朝右（`rot=90°`）**：`J2`（`GT-A1002WRS-102SBT01`）置于 **`(4.50, 7.00) rot=90°`**（插口朝右 `+X`；装配顺序为先焊 `M1` 引线、插好电池后再贴固定马达），重布 `BAT_FUSED`/`BAT_NEG`/`GND`；`ON` 丝印移至 `(76.0, 1.32)` 避开 `C4.2`/`SW1.SH1`/`R1.1`。
+  - **`LED1 (SK6805-EC15, C2890035)` 切换 `5V PMID` 供电与 3.3V→5V 电平转换**：
+    - 电源改接 `PMID`（`U4.23`：USB/OTG 态 `5.0 V`，电池态 `3.7–4.2 V`）；
+    - 新增 **`Q_RGB_INV`（`AO3400A`, `C347475`, `F.Cu (18.60, 1.90)`）** + **`R_RGB_PU`（`100k`, `C25741`, `F.Cu (5.80, 18.25)`）**，将 `R10 (10k)` 改接 `GND`、`Q2.1` 改接 `RGB_GATE`、`Q2.2` 改接 `PMID`，隔离 `AW9523B P1_5`（`3.3 V` 上限）并确保复位默认关断；
+    - ⚠️ **固件极性反转**：新版板 **`P1_5 = 1` 导通点亮 `LED1`**、**`P1_5 = 0`/高阻关断**；
+    - 新增 **`U_RGB_LS`（`SN74LV1T34DCKR`, `C78541`, `SOT-353_SC-70-5`, `F.Cu (1.99, 11.18)`）**，`VCC` 接 `RGB_VDD`（`I_off` 掉电隔离），将 `U1.20 (RGB_DIN_3V3)` 升至 `RGB_DIN`。
+  - **外壳同步更新重建**：[`../scripts/build_enclosure_398_b123d.py`](../scripts/build_enclosure_398_b123d.py) 已修正 PCB 路径至 `pcb_398` 并扩大 `J2` 朝右让位槽（`6.60×6.20 mm`）；重建全部 9 个水密 STL/STEP（含 `case_back_slim.stl`），对最新导出 **356 实体 + 马达/电池/盖板虚拟件** 碰撞审计为 **`TOTAL CLASHES: 0`**。
+  - **DRC**：经 FreeRouting + 4 层 A* 收尾与残线清理达成 **`errors=0, unconnected=0`**（见 [`drc_pro_v2.json`](drc_pro_v2.json)）。
   - **`J_NFC1` 确认无多余凹槽**：底部 `Edge.Cuts` 为完整连续 `Y=16.0 mm` 直线。
 
 - **新增库仑计（100% 正面 `F.Cu`，完全避开 `M1` `Ø7 mm` 震动马达圆圈）**：
@@ -35,7 +41,7 @@
     - **电源主干分段加宽（总计 `+140.30 mm`）**：`EXT_5V`（`F_EXT.2→J_EXT.1`）`247.3 → 82.0 mΩ`（**-67%**）、`VBUS`（`J1.A4→F_EXT.1`）`551.1 → 282.0 mΩ`（**-49%**）、`BAT_RAW`（`F_BAT.2→U4.13`）`494.4 → 378.9 mΩ`（**-23%**）、`BAT_FUSED` `9.7 → 3.2 mΩ`、`BAT_NEG` `24.5 → 14.1 mΩ`。
 - **生产与导入交付**：
   - DRC：`kicad-cli pcb drc --severity-error` **`errors=0, unconnected=0`**（见 [`drc_pro_v2.json`](drc_pro_v2.json)）。
-  - BOM / CPL：[`BOM_SZLCSC_SlimBadge_C6_pro_v2.csv`](BOM_SZLCSC_SlimBadge_C6_pro_v2.csv) · [`BOM_JLCSMT_SlimBadge_C6_pro_v2.csv`](BOM_JLCSMT_SlimBadge_C6_pro_v2.csv)（**56 行 / 134 颗**，含 `LED1=SK6805-EC15 / C2890035`；`BOM - PCB = []`）· [`CPL_JLCSMT_SlimBadge_C6_pro_v2.csv`](CPL_JLCSMT_SlimBadge_C6_pro_v2.csv)（**133 颗**贴片，排除 `M1`/`J_EPD1`/`J_EXT`/`TH1`/`TP*`）· [`epd_c6_slimbadge_pro_v2_ibom.html`](epd_c6_slimbadge_pro_v2_ibom.html)。
+  - BOM / CPL：[`BOM_SZLCSC_SlimBadge_C6_pro_v2.csv`](BOM_SZLCSC_SlimBadge_C6_pro_v2.csv) · [`BOM_JLCSMT_SlimBadge_C6_pro_v2.csv`](BOM_JLCSMT_SlimBadge_C6_pro_v2.csv)（**59 行 / 137 颗**，含 `LED1=SK6805-EC15`、`Q_RGB_INV`、`R_RGB_PU` 与 `U_RGB_LS=SN74LV1T34DCKR / C78541`；`BOM - PCB = []`）· [`CPL_JLCSMT_SlimBadge_C6_pro_v2.csv`](CPL_JLCSMT_SlimBadge_C6_pro_v2.csv)（**136 颗**贴片，排除 `M1`/`J_EPD1`/`J_EXT`/`TH1`/`TP*`）· [`epd_c6_slimbadge_pro_v2_ibom.html`](epd_c6_slimbadge_pro_v2_ibom.html)。
   - Gerber / KiCad 3 文件包：[`Gerber_PCB_pro_v2.zip`](Gerber_PCB_pro_v2.zip)（25 文件）· [`epd_c6_slimbadge_pro_v2.zip`](epd_c6_slimbadge_pro_v2.zip)。
   - EasyEDA Pro 导入包（⚠️ 2026-12-30 前历史快照，未含本轮 12-31 `J2`/`SK6805` 修订）：[`../eda_pro/epd_c6_slimbadge_pro_v2_EasyEDA_Pro_Import.zip`](../eda_pro/epd_c6_slimbadge_pro_v2_EasyEDA_Pro_Import.zip)（历史 2 拼板未同步 `CHT40MEMS` 修复，见 [`../old/panel_pro_2up/`](../old/panel_pro_2up/)）。
   - 渲染图（`3168×2166` 高清大图 + 无元件裸板，含 `CHT40MEMS` 修复与本轮更新）：[`renders/pro_v2_top.png`](renders/pro_v2_top.png)、[`renders/pro_v2_bottom.png`](renders/pro_v2_bottom.png)、[`renders/pro_v2_iso.png`](renders/pro_v2_iso.png)、[`renders/pro_v2_bare_top.png`](renders/pro_v2_bare_top.png)、[`renders/pro_v2_bare_bottom.png`](renders/pro_v2_bare_bottom.png)、[`renders/pro_v2_bare_iso.png`](renders/pro_v2_bare_iso.png)。
