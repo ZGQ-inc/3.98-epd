@@ -42,13 +42,13 @@
 - **生产与导入交付**：
   - DRC：`kicad-cli pcb drc --severity-error` **`errors=0, unconnected=0`**（见 [`drc_pro_v2.json`](drc_pro_v2.json)）。
   - BOM / CPL：[`BOM_SZLCSC_SlimBadge_C6_pro_v2.csv`](BOM_SZLCSC_SlimBadge_C6_pro_v2.csv) · [`BOM_JLCSMT_SlimBadge_C6_pro_v2.csv`](BOM_JLCSMT_SlimBadge_C6_pro_v2.csv)（**60 行 / 138 颗**，含 `LED1=SK6805-EC15`、`Q_RGB_INV`、`R_RGB_PU` 与 `U_RGB_LS=SN74LV1T34DCKR / C78541`；`BOM - PCB = []`）· [`CPL_JLCSMT_SlimBadge_C6_pro_v2.csv`](CPL_JLCSMT_SlimBadge_C6_pro_v2.csv)（**136 颗**贴片，排除 `M1`/`J_EPD1`/`J_EXT`/`TH1`/`TP*`）· [`epd_c6_slimbadge_pro_v2_ibom.html`](epd_c6_slimbadge_pro_v2_ibom.html)。
-  - Gerber / KiCad 3 文件包：[`Gerber_PCB_pro_v2.zip`](Gerber_PCB_pro_v2.zip)（25 文件）· [`epd_c6_slimbadge_pro_v2.zip`](epd_c6_slimbadge_pro_v2.zip)。
+  - Gerber / KiCad 4 文件工程包：[`Gerber_PCB_pro_v2.zip`](Gerber_PCB_pro_v2.zip)（25 文件）· [`epd_c6_slimbadge_pro_v2.zip`](epd_c6_slimbadge_pro_v2.zip)（含与 PCB 网表 100% 一致的 [`epd_c6_slimbadge_pro_v2.kicad_sch`](epd_c6_slimbadge_pro_v2.kicad_sch)）。
   - EasyEDA Pro 导入包（⚠️ 2026-12-30 前历史快照，未含本轮 12-31 `J2`/`SK6805` 修订）：[`../eda_pro/epd_c6_slimbadge_pro_v2_EasyEDA_Pro_Import.zip`](../eda_pro/epd_c6_slimbadge_pro_v2_EasyEDA_Pro_Import.zip)（历史 2 拼板未同步 `CHT40MEMS` 修复，见 [`../old/panel_pro_2up/`](../old/panel_pro_2up/)）。
   - 渲染图（`3168×2166` 高清大图 + 无元件裸板，含 `CHT40MEMS` 修复与本轮更新）：[`renders/pro_v2_top.png`](renders/pro_v2_top.png)、[`renders/pro_v2_bottom.png`](renders/pro_v2_bottom.png)、[`renders/pro_v2_iso.png`](renders/pro_v2_iso.png)、[`renders/pro_v2_bare_top.png`](renders/pro_v2_bare_top.png)、[`renders/pro_v2_bare_bottom.png`](renders/pro_v2_bare_bottom.png)、[`renders/pro_v2_bare_iso.png`](renders/pro_v2_bare_iso.png)。
 
 ## 正式投板前说明
 
-1. 原理图（`.kicad_sch`）与固件未在本轮同步，导入包仅包含已验证零错误的 PCB 与 BOM/CPL；`.epro2` 由用户在 EasyEDA Pro 导入后自行保存。
+1. 已基于当前零错误 PCB 生成与网表 **100% 一致**的 KiCad 10 原理图 [`epd_c6_slimbadge_pro_v2.kicad_sch`](epd_c6_slimbadge_pro_v2.kicad_sch)（`148` 器件，`0` 失配、`0` ERC 错误，已同步打包进 `epd_c6_slimbadge_pro_v2.zip`）；历史 EasyEDA Pro 导入包尚未重导，`.epro2` 由用户在 EasyEDA Pro 导入后自行保存。
 2. 全部新增器件均在正面 `F.Cu` 且低于 `J1/J2/J_TF1`，背面 `J_EXT` 为齐平裸焊盘，现有 V3.2 外壳无需改动。
 3. `J1` `CC1/CC2` 仍为标准 `5.1 kΩ Rd`、`SBU` 与 `SY6970` `D+/D-` / `QON#` 悬空：支持 `J_EXT` 与无源 `C-to-A / A-to-C` OTG，不支持 `C-to-C` 直连手机/平板反向协商（DRP）。
 4. **`BAT_RAW` 仍受 `PWR_Plane` 局部 `0.10 mm` 段制约（`378.9 mΩ`）**：建议固件将 `SY6970` 快充电流限制在 **`≤500–600 mA`**（亦匹配 `300–600 mAh` 超薄电芯），降低压降与温升；`C17` 距 `U4.1` 偏远（`13.8 mm`），首版请实测快充与 OTG 纹波。
