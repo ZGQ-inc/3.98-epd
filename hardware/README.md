@@ -65,7 +65,7 @@ hardware/
 | [`case_front_0.7glass.stl`](stl/case_front_0.7glass.stl) | `103.00 × 74.00 × 3.80` | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂；正面朝下平放（含 `U8` 亚克力槽、`LED1` `Ø3.4` 柔光罩槽与向下 M2 支柱） |
 | [`case_middle_L_frame.stl`](stl/case_middle_L_frame.stl) | `103.00 × 74.00 × 5.27` | 0.12 - 0.16 mm | 100% | 局部轻支撑 | PETG / ABS / 树脂；**8979.2 mm³**，已移除右/底两条冗余电池限位边、放宽 `SW1` 左侧槽位，含**右侧加粗一体挂绳柱**、`BZ1` 左侧槽、`LED2..5` 敞口 U 型槽 |
 | [`case_back_slim.stl`](stl/case_back_slim.stl) | `103.00 × 74.00 × 3.35` | 0.12 - 0.16 mm | 100% | 无需支撑 | PETG / PLA+ / 树脂；**6521.5 mm³**，内伸 **`SW4` `Ø2.70/Ø1.25mm` 防歪导管**，上沿开关封边抬至 `Z=5.90mm`，完整 `1.00mm` `J1` 顶壁 |
-| [`switch_button_frame.stl`](stl/switch_button_frame.stl) | `74.32 × 12.30 × 2.42` | 0.10 - 0.12 mm | 100% | 无需支撑 | PETG；**304.3 mm³**，倒扣平放 `Z=0` 零支撑（**装配时平底朝上/背向 PCB、卡罩朝下**）；`2.40×1.00mm` 刚性背梁绕过 `J1`/`LED2..5`/`M1` 连成一体，含 `+0.50mm` 微动余量与放宽卡槽（`bodies=1`） |
+| [`switch_button_frame.stl`](stl/switch_button_frame.stl) | `74.32 × 12.67 × 2.42` | 0.10 - 0.12 mm | 100% | 无需支撑 | PETG；**311.6 mm³**，平底背梁朝下平放 `Z=0` 零支撑（**装配时平底朝上/背向 PCB、卡罩开口朝下**）；`2.40×1.00mm` 刚性背梁绕过 `J1`/`LED2..5`/`M1` 连成一体，含 `+0.50mm` 微动余量、按键外壁加长 `+0.50mm`（理论外凸 `1.07mm`）与放宽卡槽（`bodies=1`） |
 | [`diffuser_rgb_led1.stl`](stl/diffuser_rgb_led1.stl) | `3.32 × 3.32 × 0.93` | 0.08 - 0.10 mm | 100% | 无需支撑 | **乳白/半透明 PETG 或光敏树脂**；卡入前框 `LED1` `Ø3.40mm` 台阶窗（与 `2.13` 共用） |
 | [`acrylic_als_window.stl`](stl/acrylic_als_window.stl) | `3.40 × 3.40 × 0.80` | — | — | 激光切割参考 | **透明 PMMA 亚克力片**（`3.40×3.40×0.80 mm, R0.35`）压入 `U8` 压筋槽（与 `2.13` 共用） |
 
