@@ -589,7 +589,7 @@
       "include_excluded_from_bom": true,
       "name": "Default Editing",
       "sort_asc": true,
-      "sort_field": "\u4f4d\u53f7"
+      "sort_field": "位号"
     },
     "bus_aliases": {},
     "connection_grid_size": 50.0,
@@ -627,9 +627,9 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "epd_c6_slimbadge_pro.kicad_sch",
+        "filename": "epd_c6_slimbadge_pro_v2.kicad_sch",
         "name": "Root",
-        "uuid": "4597a5e6-55c0-4ee7-a57c-cf007ba9b4d8"
+        "uuid": "1bbea17e-ee59-5134-90ee-7037354b6dde"
       }
     ],
     "used_designators": "",
@@ -637,7 +637,7 @@
   },
   "sheets": [
     [
-      "4597a5e6-55c0-4ee7-a57c-cf007ba9b4d8",
+      "1bbea17e-ee59-5134-90ee-7037354b6dde",
       "Root"
     ]
   ],

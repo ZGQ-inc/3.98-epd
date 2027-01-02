@@ -41,5 +41,20 @@
         "via_drill": 0.25
       }
     ]
-  }
+  },
+  "schematic": {
+    "top_level_sheets": [
+      {
+        "filename": "nfc_antenna_universal.kicad_sch",
+        "name": "Root",
+        "uuid": "f901a68b-dd35-5428-a971-4edbcedd24cd"
+      }
+    ]
+  },
+  "sheets": [
+    [
+      "f901a68b-dd35-5428-a971-4edbcedd24cd",
+      "Root"
+    ]
+  ]
 }
